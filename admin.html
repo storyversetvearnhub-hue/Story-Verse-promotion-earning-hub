@@ -1,8 +1,11 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>StoryVerse Admin Dashboard</title><style>
+<title>StoryVerse Admin Dashboard</title>
+
+<style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f1f5f9;color:#1e293b}
 header{background:linear-gradient(135deg,#111827,#2563eb);color:white;padding:22px 15px;text-align:center}
@@ -52,23 +55,45 @@ header h1{font-size:19px}
 .container{padding:9px}
 .card{padding:13px}
 }
-</style></head><body><header>
+</style>
+</head>
+
+<body>
+
+<header>
 <h1>🚀 StoryVerse Admin Dashboard</h1>
 <p>Promotion & Earning Hub Administration</p>
-</header><div id="loginBox" class="card">
+</header>
+
+<div id="loginBox" class="card">
 <h2>🔐 Administrator Login</h2>
-<p class="small">Use your authorised Firebase administrator account.</p>
-<input type="email" id="adminEmailInput" placeholder="Admin email">
-<input type="password" id="adminPasswordInput" placeholder="Password">
-<button class="btn" style="width:100%" id="loginButton">Login</button>
+<p class="small">Authorised administrator account only.</p>
+
+<input type="email" id="adminEmailInput"
+placeholder="Admin email"
+value="storyversetvearnhub@gmail.com">
+
+<input type="password" id="adminPasswordInput"
+placeholder="Password">
+
+<button class="btn" style="width:100%" id="loginButton">
+Login
+</button>
+
 <div id="loginMessage"></div>
-</div><div id="dashboard" class="hidden">
-<div class="container"><div class="card">
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="container">
+
+<div class="card">
 <p>Administrator: <strong id="signedInEmail"></strong></p>
 <button class="red" id="logoutButton">Logout</button>
 <button class="gray" id="refreshButton">🔄 Refresh Dashboard</button>
 <div id="pageMessage"></div>
-</div><nav>
+</div>
+
+<nav>
 <button class="active" data-page="overview">Overview</button>
 <button data-page="users">Users</button>
 <button data-page="tasks">Tasks</button>
@@ -77,22 +102,29 @@ header h1{font-size:19px}
 <button data-page="promotions">Promotions</button>
 <button data-page="withdrawals">Withdrawals</button>
 <button data-page="notifications">Notifications</button>
-</nav><!-- OVERVIEW --><section id="overview" class="section active">
+</nav>
+
+<section id="overview" class="section active">
 <div class="grid">
 <div class="stat"><span>Registered Users</span><strong id="countUsers">0</strong></div>
 <div class="stat"><span>Task Submissions</span><strong id="countProofs">0</strong></div>
 <div class="stat"><span>Referrals</span><strong id="countReferrals">0</strong></div>
 <div class="stat"><span>Promotion Orders</span><strong id="countPromotions">0</strong></div>
 <div class="stat"><span>Withdrawals</span><strong id="countWithdrawals">0</strong></div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h2>Welcome, Administrator</h2>
 <p>Manage StoryVerse users, tasks, rewards, referrals, promotion orders, withdrawals and notifications here.</p>
 <p class="small">Use Refresh Dashboard to reload all records.</p>
 </div>
-</section><!-- USERS --><section id="users" class="section">
+</section>
+
+<section id="users" class="section">
 <div class="card">
 <h2>👥 Registered Users</h2>
 <input id="userSearch" placeholder="Search user by email, UID or referral code">
+
 <div class="tableWrap">
 <table>
 <thead>
@@ -108,69 +140,94 @@ header h1{font-size:19px}
 </table>
 </div>
 </div>
-</section><!-- TASKS --><section id="tasks" class="section">
+</section>
+
+<section id="tasks" class="section">
 <div class="card">
 <h2>➕ Create Task</h2>
 <input id="taskTitle" placeholder="Task title">
 <textarea id="taskDescription" placeholder="Task instructions"></textarea>
 <input id="taskReward" type="number" min="0" placeholder="Reward in Naira">
 <input id="taskLink" type="url" placeholder="Task link (optional)">
+
 <select id="taskActive">
 <option value="true">Active</option>
 <option value="false">Inactive</option>
 </select>
+
 <button class="green" id="createTaskButton">Create Task</button>
 <div id="taskMessage"></div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h2>📋 All Tasks</h2>
 <div id="taskList">Loading...</div>
 </div>
-</section><!-- PROOFS --><section id="proofs" class="section">
+</section>
+
+<section id="proofs" class="section">
 <div class="card">
 <h2>📝 Submitted Task Proofs</h2>
 <div id="proofList">Loading...</div>
 </div>
-</section><!-- REFERRALS --><section id="referrals" class="section">
+</section>
+
+<section id="referrals" class="section">
 <div class="card">
 <h2>👥 Referral Records</h2>
 <p class="small">Referral bonus configured in your user index: ₦200.</p>
 <div id="referralList">Loading...</div>
 </div>
-</section><!-- PROMOTIONS --><section id="promotions" class="section">
+</section>
+
+<section id="promotions" class="section">
 <div class="card">
 <h2>📢 Promotion Orders</h2>
 <div id="promotionList">Loading...</div>
 </div>
-</section><!-- WITHDRAWALS --><section id="withdrawals" class="section">
+</section>
+
+<section id="withdrawals" class="section">
 <div class="card">
 <h2>💸 Withdrawal Requests</h2>
 <div class="notice">Only mark a withdrawal as paid after you have completed the bank transfer.</div>
 <div id="withdrawalList">Loading...</div>
 </div>
-</section><!-- NOTIFICATIONS --><section id="notifications" class="section">
+</section>
+
+<section id="notifications" class="section">
 <div class="card">
-<h2>🔔 Send Notification or Warning</h2><label>User UID</label>
+<h2>🔔 Send Notification or Warning</h2>
+
+<label>User UID</label>
 <input id="noticeUid" placeholder="Enter the exact Firebase user UID">
 
 <label>Notification title</label>
 <input id="noticeTitle" placeholder="Example: Official Warning">
 
 <label>Message</label>
+<textarea id="noticeText" placeholder="Write your message to this user"></textarea>
 
-<textarea id="noticeText" placeholder="Write your message to this user"></textarea><label>Message type</label>
+<label>Message type</label>
 <select id="noticeType">
-
 <option value="notification">Normal Notification</option>
 <option value="warning">Official Warning</option>
-</select><button class="btn" id="sendNoticeButton">📨 Send Message</button>
+</select>
 
+<button class="btn" id="sendNoticeButton">📨 Send Message</button>
 <div id="noticeMessage"></div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <h2>📨 Sent Notifications</h2>
 <div id="notificationList">Loading...</div>
 </div>
-</section></div>
-</div><script type="module">
+</section>
+
+</div>
+</div>
+
+<script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
@@ -207,6 +264,8 @@ messagingSenderId:"650131396615",
 appId:"1:650131396615:web:ad655e6412de909d8db2a2",
 measurementId:"G-ZLQ6G156LX"
 };
+
+const ADMIN_EMAIL="storyversetvearnhub@gmail.com";
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -258,32 +317,68 @@ function showPageMessage(text){
 setText("pageMessage",text);
 }
 
-async function getRecords(name){
-const snap=await getDocs(collection(db,name));
-return snap.docs.map(d=>({id:d.id,...d.data()}));
-}
+/* ADMIN AUTHENTICATION */
 
 async function verifyAdmin(user){
-const snap=await getDoc(doc(db,"users",user.uid));
-if(!snap.exists()||snap.data().role!=="admin"){
+
+if(!user.email ||
+user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
 await signOut(auth);
-throw new Error("Access denied. This Firebase account is not an administrator.");
+throw new Error("Access denied. Only "+ADMIN_EMAIL+" can access this dashboard.");
 }
+
+const userRef=doc(db,"users",user.uid);
+const snap=await getDoc(userRef);
+
+if(!snap.exists()){
+await signOut(auth);
+throw new Error("Your Firestore user document was not found. Create users/"+user.uid+" in Firestore.");
+}
+
+const data=snap.data();
+
+if(data.role!=="admin"){
+await signOut(auth);
+throw new Error("Your Firestore role must be admin.");
+}
+
+if(data.uid && data.uid!==user.uid){
+await signOut(auth);
+throw new Error("The UID in your Firestore document does not match your Authentication UID.");
+}
+
+if(data.email && data.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+await signOut(auth);
+throw new Error("The email in your Firestore document does not match your administrator email.");
+}
+
 adminUser=user;
+
 $("loginBox").classList.add("hidden");
 $("dashboard").classList.remove("hidden");
-setText("signedInEmail",user.email||user.uid);
+
+setText("signedInEmail",user.email);
+
 await refreshAll();
 }
 
 $("loginButton").onclick=async()=>{
 try{
 setText("loginMessage","Signing in...");
-await signInWithEmailAndPassword(
-auth,
-$("adminEmailInput").value.trim(),
-$("adminPasswordInput").value
-);
+
+const email=$("adminEmailInput").value.trim().toLowerCase();
+const password=$("adminPasswordInput").value;
+
+if(email!==ADMIN_EMAIL){
+throw new Error("Use "+ADMIN_EMAIL+" to sign in.");
+}
+
+if(!password){
+throw new Error("Enter your password.");
+}
+
+await signInWithEmailAndPassword(auth,email,password);
+
 }catch(e){
 setText("loginMessage",e.message);
 }
@@ -298,6 +393,7 @@ $("dashboard").classList.add("hidden");
 $("loginBox").classList.remove("hidden");
 return;
 }
+
 try{
 await verifyAdmin(user);
 }catch(e){
@@ -316,10 +412,17 @@ $(button.dataset.page).classList.add("active");
 
 $("refreshButton").onclick=refreshAll;
 
+async function getRecords(name){
+const snap=await getDocs(collection(db,name));
+return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+
 async function refreshAll(){
 if(!adminUser)return;
+
 try{
 showPageMessage("Refreshing records...");
+
 const results=await Promise.all([
 getRecords("users"),
 getRecords("tasks"),
@@ -347,19 +450,23 @@ renderWithdrawals();
 renderNotifications();
 
 showPageMessage("Dashboard refreshed successfully.");
+
 }catch(e){
 showPageMessage("Could not refresh: "+e.message);
 }
 }
 
-// USERS
+/* USERS */
+
 function renderUsers(){
 const term=$("userSearch").value.toLowerCase();
+
 const filtered=users.filter(u=>
 String(u.email||"").toLowerCase().includes(term)||
 String(u.uid||u.id).toLowerCase().includes(term)||
 String(u.referralCode||"").toLowerCase().includes(term)
 );
+
 $("userTable").innerHTML=filtered.map(u=>`
 <tr>
 <td>${safe(u.email)}</td>
@@ -370,9 +477,11 @@ $("userTable").innerHTML=filtered.map(u=>`
 </tr>
 `).join("")||`<tr><td colspan="5">No users found.</td></tr>`;
 }
+
 $("userSearch").oninput=renderUsers;
 
-// TASKS
+/* TASKS */
+
 $("createTaskButton").onclick=async()=>{
 try{
 const title=$("taskTitle").value.trim();
@@ -400,6 +509,7 @@ $("taskLink").value="";
 
 setText("taskMessage","Task created successfully.");
 await refreshAll();
+
 }catch(e){
 setText("taskMessage",e.message);
 }
@@ -439,7 +549,8 @@ await refreshAll();
 });
 }
 
-// TASK PROOFS
+/* TASK PROOFS */
+
 function renderProofs(){
 $("proofList").innerHTML=proofs.map(p=>`
 <div class="item">
@@ -461,40 +572,49 @@ ${String(p.status).toLowerCase()==="pending"?`
 document.querySelectorAll("[data-approve-proof]").forEach(b=>{
 b.onclick=()=>approveProof(b.dataset.approveProof);
 });
+
 document.querySelectorAll("[data-reject-proof]").forEach(b=>{
 b.onclick=()=>rejectProof(b.dataset.rejectProof);
 });
 }
 
 async function approveProof(id){
-if(!confirm("Approve this proof and credit the displayed reward to the user's balance?"))return;
+if(!confirm("Approve this proof and credit the displayed reward?"))return;
+
 try{
 await runTransaction(db,async tx=>{
 const proofRef=doc(db,"taskSubmissions",id);
 const proofSnap=await tx.get(proofRef);
+
 if(!proofSnap.exists())throw new Error("Submission not found.");
 
 const p=proofSnap.data();
-if(p.status!=="Pending")throw new Error("This submission has already been reviewed.");
+
+if(p.status!=="Pending")throw new Error("Already reviewed.");
 
 const reward=Number(p.reward||0);
-if(!Number.isFinite(reward)||reward<0)throw new Error("Invalid reward amount.");
+
+if(!Number.isFinite(reward)||reward<0)throw new Error("Invalid reward.");
 
 const userRef=doc(db,"users",p.uid);
 const userSnap=await tx.get(userRef);
+
 if(!userSnap.exists())throw new Error("User account not found.");
 
-const newBalance=Number(userSnap.data().balance||0)+reward;
+const balance=Number(userSnap.data().balance||0);
 
-tx.update(userRef,{balance:newBalance});
+tx.update(userRef,{balance:balance+reward});
+
 tx.update(proofRef,{
 status:"Approved",
 reviewedAt:serverTimestamp(),
 reviewedBy:adminUser.uid
 });
 });
-alert("Task approved and reward credited successfully.");
+
+alert("Task approved and reward credited.");
 await refreshAll();
+
 }catch(e){
 alert("Approval failed: "+e.message);
 }
@@ -502,6 +622,7 @@ alert("Approval failed: "+e.message);
 
 async function rejectProof(id){
 if(!confirm("Reject this task proof?"))return;
+
 try{
 await updateDoc(doc(db,"taskSubmissions",id),{
 status:"Rejected",
@@ -512,7 +633,8 @@ await refreshAll();
 }catch(e){alert(e.message)}
 }
 
-// REFERRALS
+/* REFERRALS */
+
 function renderReferrals(){
 $("referralList").innerHTML=referrals.map(r=>`
 <div class="item">
@@ -534,6 +656,7 @@ ${String(r.status).toLowerCase()==="pending"?`
 document.querySelectorAll("[data-approve-referral]").forEach(b=>{
 b.onclick=()=>approveReferral(b.dataset.approveReferral);
 });
+
 document.querySelectorAll("[data-reject-referral]").forEach(b=>{
 b.onclick=()=>rejectReferral(b.dataset.rejectReferral);
 });
@@ -541,33 +664,44 @@ b.onclick=()=>rejectReferral(b.dataset.rejectReferral);
 
 async function approveReferral(id){
 if(!confirm("Approve this referral and credit the referrer?"))return;
+
 try{
 await runTransaction(db,async tx=>{
 const referralRef=doc(db,"referrals",id);
 const referralSnap=await tx.get(referralRef);
+
 if(!referralSnap.exists())throw new Error("Referral not found.");
 
 const r=referralSnap.data();
-if(r.status!=="Pending")throw new Error("This referral has already been reviewed.");
+
+if(r.status!=="Pending"||r.credited===true)
+throw new Error("This referral has already been reviewed.");
 
 const bonus=Number(r.bonus||200);
-if(!Number.isFinite(bonus)||bonus<0)throw new Error("Invalid referral bonus.");
+
+if(!Number.isFinite(bonus)||bonus<0)
+throw new Error("Invalid referral bonus.");
 
 const userRef=doc(db,"users",r.referrerUid);
 const userSnap=await tx.get(userRef);
+
 if(!userSnap.exists())throw new Error("Referrer account not found.");
 
-const newBalance=Number(userSnap.data().balance||0)+bonus;
+const balance=Number(userSnap.data().balance||0);
 
-tx.update(userRef,{balance:newBalance});
+tx.update(userRef,{balance:balance+bonus});
+
 tx.update(referralRef,{
 status:"Approved",
+credited:true,
 reviewedAt:serverTimestamp(),
 reviewedBy:adminUser.uid
 });
 });
-alert("Referral approved. ₦200 bonus credited successfully.");
+
+alert("Referral approved. Bonus credited.");
 await refreshAll();
+
 }catch(e){
 alert("Referral approval failed: "+e.message);
 }
@@ -575,9 +709,11 @@ alert("Referral approval failed: "+e.message);
 
 async function rejectReferral(id){
 if(!confirm("Reject this referral?"))return;
+
 try{
 await updateDoc(doc(db,"referrals",id),{
 status:"Rejected",
+credited:false,
 reviewedAt:serverTimestamp(),
 reviewedBy:adminUser.uid
 });
@@ -585,7 +721,8 @@ await refreshAll();
 }catch(e){alert(e.message)}
 }
 
-// PROMOTIONS
+/* PROMOTIONS */
+
 function renderPromotions(){
 $("promotionList").innerHTML=promotions.map(p=>`
 <div class="item">
@@ -612,9 +749,11 @@ ${String(p.paymentStatus).toLowerCase()==="approved"&&String(p.promotionStatus).
 document.querySelectorAll("[data-approve-promotion]").forEach(b=>{
 b.onclick=()=>reviewPromotion(b.dataset.approvePromotion,"Approved","Processing");
 });
+
 document.querySelectorAll("[data-reject-promotion]").forEach(b=>{
 b.onclick=()=>reviewPromotion(b.dataset.rejectPromotion,"Rejected","Rejected");
 });
+
 document.querySelectorAll("[data-complete-promotion]").forEach(b=>{
 b.onclick=()=>reviewPromotion(b.dataset.completePromotion,"Approved","Completed");
 });
@@ -622,6 +761,7 @@ b.onclick=()=>reviewPromotion(b.dataset.completePromotion,"Approved","Completed"
 
 async function reviewPromotion(id,paymentStatus,promotionStatus){
 if(!confirm("Confirm this promotion order update?"))return;
+
 try{
 await updateDoc(doc(db,"promotionOrders",id),{
 paymentStatus,
@@ -630,10 +770,13 @@ reviewedAt:serverTimestamp(),
 reviewedBy:adminUser.uid
 });
 await refreshAll();
-}catch(e){alert("Could not update promotion: "+e.message)}
+}catch(e){
+alert("Could not update promotion: "+e.message);
+}
 }
 
-// WITHDRAWALS
+/* WITHDRAWALS */
+
 function renderWithdrawals(){
 $("withdrawalList").innerHTML=withdrawals.map(w=>`
 <div class="item">
@@ -655,48 +798,62 @@ ${String(w.status).toLowerCase()==="pending"?`
 document.querySelectorAll("[data-pay-withdrawal]").forEach(b=>{
 b.onclick=()=>payWithdrawal(b.dataset.payWithdrawal);
 });
+
 document.querySelectorAll("[data-reject-withdrawal]").forEach(b=>{
 b.onclick=()=>rejectWithdrawal(b.dataset.rejectWithdrawal);
 });
 }
 
 async function payWithdrawal(id){
-if(!confirm("Have you transferred the money to the user's bank account? This action will deduct the withdrawal amount from their balance."))return;
+if(!confirm("Have you transferred the money to the user's bank account?"))return;
+
 try{
 await runTransaction(db,async tx=>{
 const withdrawalRef=doc(db,"withdrawals",id);
 const withdrawalSnap=await tx.get(withdrawalRef);
+
 if(!withdrawalSnap.exists())throw new Error("Withdrawal not found.");
 
 const w=withdrawalSnap.data();
-if(w.status!=="Pending")throw new Error("This withdrawal has already been processed.");
+
+if(w.status!=="Pending")
+throw new Error("This withdrawal has already been processed.");
 
 const amount=Number(w.amount);
-if(!Number.isFinite(amount)||amount<=0)throw new Error("Invalid withdrawal amount.");
+
+if(!Number.isFinite(amount)||amount<=0)
+throw new Error("Invalid withdrawal amount.");
 
 const userRef=doc(db,"users",w.uid);
 const userSnap=await tx.get(userRef);
+
 if(!userSnap.exists())throw new Error("User account not found.");
 
 const balance=Number(userSnap.data().balance||0);
-if(balance<amount)throw new Error("The user's current balance is insufficient. Do not mark this request as paid.");
+
+if(balance<amount)
+throw new Error("Insufficient user balance.");
 
 tx.update(userRef,{balance:balance-amount});
+
 tx.update(withdrawalRef,{
 status:"Paid",
 reviewedAt:serverTimestamp(),
 reviewedBy:adminUser.uid
 });
 });
+
 alert("Withdrawal marked Paid and balance deducted.");
 await refreshAll();
+
 }catch(e){
 alert("Withdrawal processing failed: "+e.message);
 }
 }
 
 async function rejectWithdrawal(id){
-if(!confirm("Reject this withdrawal request? No money will be deducted."))return;
+if(!confirm("Reject this withdrawal? No money will be deducted."))return;
+
 try{
 await updateDoc(doc(db,"withdrawals",id),{
 status:"Rejected",
@@ -707,7 +864,8 @@ await refreshAll();
 }catch(e){alert(e.message)}
 }
 
-// NOTIFICATIONS AND WARNINGS
+/* NOTIFICATIONS AND WARNINGS */
+
 $("sendNoticeButton").onclick=async()=>{
 try{
 const uid=$("noticeUid").value.trim();
@@ -715,10 +873,13 @@ const title=$("noticeTitle").value.trim();
 const message=$("noticeText").value.trim();
 const type=$("noticeType").value;
 
-if(!uid||!title||!message)throw new Error("Enter the UID, title and message.");
+if(!uid||!title||!message)
+throw new Error("Enter the UID, title and message.");
 
 const userSnap=await getDoc(doc(db,"users",uid));
-if(!userSnap.exists())throw new Error("User account not found.");
+
+if(!userSnap.exists())
+throw new Error("User account not found.");
 
 await addDoc(collection(db,"notifications"),{
 uid,
@@ -736,6 +897,7 @@ $("noticeText").value="";
 
 setText("noticeMessage","Message sent successfully.");
 await refreshAll();
+
 }catch(e){
 setText("noticeMessage",e.message);
 }
@@ -763,6 +925,7 @@ $("notificationList").innerHTML=notifications.map(n=>`
 document.querySelectorAll("[data-delete-notification]").forEach(b=>{
 b.onclick=async()=>{
 if(!confirm("Delete this notification?"))return;
+
 try{
 await deleteDoc(doc(db,"notifications",b.dataset.deleteNotification));
 await refreshAll();
@@ -771,5 +934,6 @@ await refreshAll();
 });
 }
 
-</script></body>
+</script>
+</body>
  </html>
