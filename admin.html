@@ -2,2116 +2,693 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StoryVerse Admin Dashboard</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f3f4f6;color:#111827}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{background:linear-gradient(135deg,#111827,#2563eb);color:white;padding:22px 15px;text-align:center}
-header h1{font-size:24px}
-header p{margin-top:7px}
-nav{display:flex;overflow-x:auto;background:white;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:100}
-nav button{min-width:125px;padding:14px 8px;border:0;background:white;font-weight:bold}
-nav button:hover{background:#eff6ff}
-.container{max-width:1150px;margin:auto;padding:15px}
+body{background:#f1f5f9;color:#172033}
+header{background:#111827;color:white;padding:20px}
+header h1{font-size:22px}
+header p{margin-top:6px;color:#cbd5e1}
+.container{max-width:1200px;margin:auto;padding:16px}
+.card{background:white;padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 8px #0000000c}
+h2{font-size:19px;margin-bottom:12px}
+h3{font-size:16px;margin-bottom:10px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;padding:10px 13px;border-radius:7px;cursor:pointer;font-weight:bold;margin:4px}
+.btn{background:#2563eb;color:white}
+.green{background:#16a34a;color:white}
+.red{background:#dc2626;color:white}
+.gray{background:#64748b;color:white}
+.orange{background:#ea580c;color:white}
+.purple{background:#7c3aed;color:white}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+nav button{background:#1e293b;color:white}
+nav button.active{background:#2563eb}
 .section{display:none}
 .section.active{display:block}
-.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
-.card h2{margin-bottom:12px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:9px;margin:7px 0 12px;background:white}
-textarea{min-height:110px;resize:vertical}
-.btn{border:0;border-radius:9px;padding:12px 15px;color:white;background:#2563eb;font-weight:bold;margin:5px 0}
-.btn:hover{opacity:.9}
-.green{background:#16a34a}.red{background:#dc2626}.orange{background:#ea580c}
-.gray{background:#4b5563}.purple{background:#7c3aed}.black{background:#111827}
-.full{width:100%}
-.msg{display:none;padding:12px;border-radius:9px;margin-top:10px;line-height:1.5}
-.success{background:#dcfce7;color:#166534}
-.error{background:#fee2e2;color:#991b1b}
-.warning{background:#fef3c7;color:#92400e}
-.info{background:#dbeafe;color:#1e40af}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
-.stat{background:white;padding:18px;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.07)}
-.stat strong{display:block;font-size:24px;margin-top:8px;color:#2563eb}
-.item,.userCard{border:1px solid #e5e7eb;padding:15px;border-radius:12px;margin-top:12px;background:#fff}
-.item h3,.userCard h3{margin-bottom:8px}
-.small{font-size:13px;color:#6b7280;line-height:1.5}
-.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:4px 0}
-.pending{background:#fef3c7;color:#92400e}
-.approved{background:#dcfce7;color:#166534}
-.rejected{background:#fee2e2;color:#991b1b}
-.unread{background:#fee2e2;color:#991b1b}
-.read{background:#dcfce7;color:#166534}
-.selected{background:#eff6ff;border:2px solid #2563eb;padding:15px;border-radius:12px;margin-top:10px}
-.moneyBox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.moneyAdd{border:2px solid #16a34a;padding:15px;border-radius:12px}
-.moneyDeduct{border:2px solid #dc2626;padding:15px;border-radius:12px}
-.login{max-width:430px;margin:70px auto;padding:25px;background:white;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
-.login h2{text-align:center;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#eff6ff;padding:16px;border-radius:10px}
+.stat strong{display:block;font-size:25px;margin-top:8px;color:#1d4ed8}
+.item{border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.item p{margin:7px 0;line-height:1.5}
+.small{font-size:13px;color:#64748b}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:bold}
+.proof{max-width:100%;max-height:300px;display:block;margin:10px 0;border-radius:8px}
+#dashboard,#loginScreen{max-width:100%}
+#loginScreen{max-width:430px;margin:45px auto;padding:20px}
+#message{margin-top:10px;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:13px}
+.tableWrap{overflow-x:auto}
 .hidden{display:none!important}
-.danger{color:#dc2626;font-weight:bold}
-.successText{color:#16a34a;font-weight:bold}
-.proof{max-width:100%;max-height:300px;border-radius:10px;margin-top:10px}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-th,td{padding:9px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:13px}
-th{background:#f9fafb}
-footer{text-align:center;padding:25px;color:#777}
-@media(max-width:750px){
-.stats{grid-template-columns:1fr 1fr}
-.moneyBox{grid-template-columns:1fr}
-table{display:block;overflow-x:auto;white-space:nowrap}
+hr{border:0;border-top:1px solid #e2e8f0;margin:15px 0}
+@media(max-width:600px){
+ header h1{font-size:19px}
+ .container{padding:10px}
+ .card{padding:13px}
+ nav button{flex:1}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
-<div id="loginScreen" class="login">
-
-<h2>🔐 StoryVerse Admin Login</h2>
-
-<p class="small">
-Administrator account:
-<strong>storyversetvearnhub@gmail.com</strong>
-</p>
-
-<input id="loginEmail" type="email"
-placeholder="Admin email"
-value="storyversetvearnhub@gmail.com">
-
-<input id="loginPassword" type="password"
-placeholder="Admin password">
-
-<button class="btn full" onclick="adminLogin()">
-🔐 Sign In
-</button>
-
-<div id="loginMsg" class="msg"></div>
-
-</div>
-
-
-<!-- APP -->
-<div id="adminApp" class="hidden">
-
 <header>
 <h1>🚀 StoryVerse Admin Dashboard</h1>
-<p>Users • Money • Tasks • Proofs • Promotions • Referrals • Withdrawals</p>
-<p id="adminSignedIn" class="small" style="color:white"></p>
+<p>Promotion & Earning Hub — Administration</p>
 </header>
 
-<nav>
-<button onclick="showSection('dashboard')">🏠 Dashboard</button>
-<button onclick="showSection('users')">👥 Users</button>
-<button onclick="showSection('money')">💰 Money</button>
-<button onclick="showSection('warnings')">⚠️ Warnings</button>
-<button onclick="showSection('tasks')">📋 Tasks</button>
-<button onclick="showSection('promotions')">📢 Promotions</button>
-<button onclick="showSection('referrals')">👥 Referrals</button>
-<button onclick="showSection('withdrawals')">💸 Withdrawals</button>
-<button onclick="showSection('transactions')">📊 Transactions</button>
-<button onclick="adminLogout()">🚪 Sign Out</button>
-</nav>
+<div id="loginScreen" class="card">
+<h2>🔐 Admin Login</h2>
+<p class="small">Sign in using your authorised Firebase administrator account.</p>
+<input type="email" id="email" placeholder="Admin email">
+<input type="password" id="password" placeholder="Password">
+<button class="btn" style="width:100%" id="loginBtn">Login</button>
+<div id="message"></div>
+</div>
+
+<div id="dashboard" class="hidden">
 
 <div class="container">
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="section active">
-
-<div class="stats">
-
-<div class="stat">👥 Users
-<strong id="totalUsers">0</strong></div>
-
-<div class="stat">📋 Tasks
-<strong id="totalTasks">0</strong></div>
-
-<div class="stat">📢 Promotions
-<strong id="totalPromotions">0</strong></div>
-
-<div class="stat">💸 Withdrawals
-<strong id="totalWithdrawals">0</strong></div>
-
+<div class="card">
+<p>Signed in as: <strong id="adminEmail"></strong></p>
+<button class="red" id="logoutBtn">Logout</button>
 </div>
 
-<div class="stats">
+<nav>
+<button class="active" data-section="overview">Overview</button>
+<button data-section="users">Users</button>
+<button data-section="tasks">Tasks</button>
+<button data-section="proofs">Task Proofs</button>
+<button data-section="referrals">Referrals</button>
+<button data-section="promotions">Promotions</button>
+<button data-section="withdrawals">Withdrawals</button>
+<button data-section="notifications">Notifications & Warnings</button>
+</nav>
 
-<div class="stat">💰 Total Balances
-<strong id="totalBalance">₦0</strong></div>
-
-<div class="stat">➕ Money Added
-<strong id="totalAdded">₦0</strong></div>
-
-<div class="stat">➖ Money Deducted
-<strong id="totalDeducted">₦0</strong></div>
-
-<div class="stat">👥 Duplicate Indicators
-<strong id="duplicateCount">0</strong></div>
-
+<!-- OVERVIEW -->
+<section id="overview" class="section active">
+<div class="grid">
+<div class="stat">Registered Users<strong id="totalUsers">0</strong></div>
+<div class="stat">Task Proofs<strong id="totalProofs">0</strong></div>
+<div class="stat">Referrals<strong id="totalReferrals">0</strong></div>
+<div class="stat">Promotions<strong id="totalPromotions">0</strong></div>
+<div class="stat">Withdrawals<strong id="totalWithdrawals">0</strong></div>
 </div>
 
 <div class="card">
-<h2>⚡ Admin Controls</h2>
-<button class="btn full" onclick="loadEverything()">🔄 Refresh Everything</button>
+<h2>Administrator Overview</h2>
+<p>Use the navigation buttons to manage users, tasks, submitted proofs, referrals, promotions, withdrawals and notifications.</p>
+<button class="btn" onclick="refreshAll()">🔄 Refresh Dashboard</button>
+<div id="overviewMessage" class="small"></div>
 </div>
-
 </section>
-
 
 <!-- USERS -->
 <section id="users" class="section">
-
 <div class="card">
-
 <h2>👥 Registered Users</h2>
-
-<input id="userSearch"
-placeholder="Search email, UID or referral code..."
-oninput="filterUsers()">
-
-<button class="btn gray full" onclick="loadUsers()">🔄 Refresh Users</button>
-
-<div id="usersList">
-<p class="small">Loading...</p>
+<input id="userSearch" placeholder="Search by email or UID" oninput="renderUsers()">
+<div class="tableWrap">
+<table>
+<thead><tr><th>Email</th><th>UID</th><th>Balance</th><th>Role</th><th>Joined</th></tr></thead>
+<tbody id="usersList"></tbody>
+</table>
 </div>
-
 </div>
-
 </section>
-
-
-<!-- MONEY -->
-<section id="money" class="section">
-
-<div class="card">
-
-<h2>💰 Add / Deduct User Money</h2>
-
-<p class="small">
-Select one user. You can manually add or deduct money from that user's
-Firestore balance. Every change is recorded with the admin email,
-reason, balance before, balance after and date/time.
-</p>
-
-<input id="moneyUserSearch"
-placeholder="Search user by email, UID or referral code..."
-oninput="filterMoneyUsers()">
-
-<div id="moneyUsers">
-<p class="small">Loading users...</p>
-</div>
-
-<div id="moneySelected" class="selected hidden">
-
-<h3>👤 Selected User</h3>
-
-<p>Email: <strong id="moneyEmail"></strong></p>
-<p>UID: <strong id="moneyUid"></strong></p>
-<p>Referral Code: <strong id="moneyReferral"></strong></p>
-<p>Current Balance:
-<strong id="moneyBalance">₦0</strong>
-</p>
-
-</div>
-
-<div class="moneyBox" style="margin-top:15px">
-
-<div class="moneyAdd">
-
-<h3>➕ Add Money</h3>
-
-<input id="addAmount"
-type="number"
-min="1"
-placeholder="Amount">
-
-<input id="addReason"
-placeholder="Reason for adding money">
-
-<button class="btn green full"
-onclick="addMoney()">
-➕ Add Money
-</button>
-
-</div>
-
-<div class="moneyDeduct">
-
-<h3>➖ Deduct Money</h3>
-
-<input id="deductAmount"
-type="number"
-min="1"
-placeholder="Amount">
-
-<input id="deductReason"
-placeholder="Reason for deducting money">
-
-<button class="btn red full"
-onclick="deductMoney()">
-➖ Deduct Money
-</button>
-
-</div>
-
-</div>
-
-<div id="moneyMsg" class="msg"></div>
-
-</div>
-
-</section>
-
-
-<!-- WARNINGS -->
-<section id="warnings" class="section">
-
-<div class="card">
-
-<h2>⚠️ Individual User Warning</h2>
-
-<input id="warningSearch"
-placeholder="Search email or UID..."
-oninput="filterWarningUsers()">
-
-<div id="warningUsers">
-<p class="small">Loading...</p>
-</div>
-
-<div id="warningSelected" class="selected hidden">
-
-<h3>✅ Selected User</h3>
-<p>Email: <strong id="warningEmail"></strong></p>
-<p>UID: <strong id="warningUid"></strong></p>
-
-</div>
-
-<select id="notificationType">
-<option value="Warning">⚠️ Warning</option>
-<option value="Notice">📢 Notice</option>
-<option value="Account Warning">🚨 Account Warning</option>
-<option value="Important">🔔 Important Notice</option>
-</select>
-
-<input id="notificationTitle"
-placeholder="Warning subject">
-
-<textarea id="notificationMessage"
-placeholder="Write the message to this user..."></textarea>
-
-<button class="btn orange full"
-onclick="sendWarning()">
-⚠️ Send To Selected User
-</button>
-
-<div id="warningMsg" class="msg"></div>
-
-</div>
-
-<div class="card">
-<h2>📜 Warning History</h2>
-<button class="btn gray full" onclick="loadWarnings()">🔄 Refresh</button>
-<div id="warningHistory"></div>
-</div>
-
-</section>
-
 
 <!-- TASKS -->
 <section id="tasks" class="section">
-
 <div class="card">
-
-<h2>➕ Create Task</h2>
-
+<h2>➕ Create New Task</h2>
 <input id="taskTitle" placeholder="Task title">
-<textarea id="taskDescription" placeholder="Task description"></textarea>
-<input id="taskLink" placeholder="Task link">
-<input id="taskReward" type="number" placeholder="Reward">
-
-<button class="btn green full" onclick="createTask()">
-➕ Create Task
-</button>
-
-<div id="taskMsg" class="msg"></div>
-
+<textarea id="taskDescription" placeholder="Task instructions"></textarea>
+<input id="taskReward" type="number" min="0" placeholder="Reward amount in Naira">
+<input id="taskLink" type="url" placeholder="Optional task link">
+<select id="taskActive">
+<option value="true">Active</option>
+<option value="false">Inactive</option>
+</select>
+<button class="green" id="createTaskBtn">Create Task</button>
+<div id="taskMessage"></div>
 </div>
 
 <div class="card">
-
-<h2>📋 Tasks</h2>
-<button class="btn gray full" onclick="loadTasks()">🔄 Refresh</button>
-<div id="tasksList"></div>
-
+<h2>📋 Existing Tasks</h2>
+<div id="taskList">Loading...</div>
 </div>
-
-<div class="card">
-
-<h2>🖼️ Task Proof Submissions</h2>
-
-<p class="small">
-Proofs are arranged newest first and show the user's UID, email,
-task details, proof, status, date and time.
-</p>
-
-<button class="btn gray full" onclick="loadProofs()">
-🔄 Refresh Proofs
-</button>
-
-<div id="proofsList"></div>
-
-</div>
-
 </section>
 
-
-<!-- PROMOTIONS -->
-<section id="promotions" class="section">
-
+<!-- PROOFS -->
+<section id="proofs" class="section">
 <div class="card">
-
-<h2>📢 Promotion / Ad Orders</h2>
-
-<button class="btn gray full" onclick="loadPromotions()">
-🔄 Refresh Promotions
-</button>
-
-<div id="promotionsList"></div>
-
+<h2>📝 Task Proof Submissions</h2>
+<button class="btn" onclick="loadProofs()">Refresh</button>
+<div id="proofList">Loading...</div>
 </div>
-
 </section>
-
 
 <!-- REFERRALS -->
 <section id="referrals" class="section">
-
 <div class="card">
-
 <h2>👥 Referral Requests</h2>
-
-<button class="btn gray full" onclick="loadReferrals()">
-🔄 Refresh Referrals
-</button>
-
-<div id="referralsList"></div>
-
+<p class="small">The user-facing site displays a referral bonus of ₦200.</p>
+<button class="btn" onclick="loadReferrals()">Refresh</button>
+<div id="referralList">Loading...</div>
 </div>
-
 </section>
 
+<!-- PROMOTIONS -->
+<section id="promotions" class="section">
+<div class="card">
+<h2>📢 Promotion Orders</h2>
+<button class="btn" onclick="loadPromotions()">Refresh</button>
+<div id="promotionList">Loading...</div>
+</div>
+</section>
 
 <!-- WITHDRAWALS -->
 <section id="withdrawals" class="section">
-
 <div class="card">
-
-<h2>💸 Withdrawals</h2>
-
-<button class="btn gray full" onclick="loadWithdrawals()">
-🔄 Refresh Withdrawals
-</button>
-
-<div id="withdrawalsList"></div>
-
+<h2>💸 Withdrawal Requests</h2>
+<button class="btn" onclick="loadWithdrawals()">Refresh</button>
+<div id="withdrawalList">Loading...</div>
 </div>
-
 </section>
 
-
-<!-- TRANSACTIONS -->
-<section id="transactions" class="section">
-
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="section">
 <div class="card">
+<h2>🔔 Send User Notification or Warning</h2>
 
-<h2>📊 Money Transaction History</h2>
+<label>User UID</label>
+<input id="noticeUid" placeholder="Enter the user's UID">
 
-<input id="transactionSearch"
-placeholder="Search UID, email or transaction type..."
-oninput="filterTransactions()">
+<label>Notification title</label>
+<input id="noticeTitle" placeholder="Example: Official Warning">
 
-<button class="btn gray full" onclick="loadTransactions()">
-🔄 Refresh Transactions
-</button>
+<label>Message</label>
+<textarea id="noticeMessage" placeholder="Write your message to this user"></textarea>
 
-<div id="transactionsList"></div>
+<label>Message type</label>
+<select id="noticeType">
+<option value="notice">Normal Notification</option>
+<option value="warning">Official Warning</option>
+</select>
 
+<button class="btn" id="sendNoticeBtn">Send Message</button>
+<div id="noticeResult"></div>
 </div>
 
+<div class="card">
+<h2>📨 Sent Notifications</h2>
+<button class="btn" onclick="loadNotifications()">Refresh</button>
+<div id="notificationList">Loading...</div>
+</div>
 </section>
 
 </div>
-
-<footer>
-© 2026 StoryVerse Promotion & Earning Hub — Admin
-</footer>
-
 </div>
-
 
 <script type="module">
 
-import {
-initializeApp
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-addDoc,
-getDocs,
-getDoc,
-doc,
-setDoc,
-updateDoc,
-query,
-where,
-serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+ getFirestore,
+ collection,
+ doc,
+ getDoc,
+ getDocs,
+ addDoc,
+ updateDoc,
+ deleteDoc,
+ serverTimestamp,
+ query,
+ where,
+ orderBy,
+ limit
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-
-const firebaseConfig={
-apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
-authDomain:"story-verse-earnig.firebaseapp.com",
-databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
-projectId:"story-verse-earnig",
-storageBucket:"story-verse-earnig.firebasestorage.app",
-messagingSenderId:"650131396615",
-appId:"1:650131396615:web:ad655e6412de909d8db2a2",
-measurementId:"G-ZLQ6G156LX"
+const firebaseConfig = {
+ apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
+ authDomain:"story-verse-earnig.firebaseapp.com",
+ databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
+ projectId:"story-verse-earnig",
+ storageBucket:"story-verse-earnig.firebasestorage.app",
+ messagingSenderId:"650131396615",
+ appId:"1:650131396615:web:ad655e6412de909d8db2a2",
+ measurementId:"G-ZLQ6G156LX"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const ADMIN_EMAIL="storyversetvearnhub@gmail.com";
+let currentAdmin = null;
+let usersData = [];
+let tasksData = [];
 
-let users=[];
-let selectedMoneyUser=null;
-let selectedWarningUser=null;
-let transactions=[];
-let warningUsers=[];
-let moneyUsers=[];
+const $ = id => document.getElementById(id);
 
-
-/* ================= LOGIN ================= */
-
-window.adminLogin=async function(){
-
-const email=document.getElementById("loginEmail").value.trim();
-const password=document.getElementById("loginPassword").value;
-
-if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-showMsg("loginMsg","Use the authorized admin email.","error");
-return;
+function showMessage(id,text){
+ $(id).textContent = text;
 }
 
-if(!password){
-showMsg("loginMsg","Enter your admin password.","error");
-return;
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-try{
-
-await signInWithEmailAndPassword(auth,email,password);
-
-}catch(error){
-
-console.error(error);
-
-showMsg(
-"loginMsg",
-"Sign-in failed: "+error.message,
-"error"
-);
-
+function dateText(value){
+ if(!value) return "Not available";
+ if(value.toDate) return value.toDate().toLocaleString();
+ return String(value);
 }
 
+function money(value){
+ return "₦" + Number(value || 0).toLocaleString("en-NG");
+}
+
+async function requireAdmin(user){
+ const snap = await getDoc(doc(db,"users",user.uid));
+ if(!snap.exists() || snap.data().role !== "admin"){
+  await signOut(auth);
+  throw new Error("Access denied. This account is not an administrator.");
+ }
+ currentAdmin = user;
+ $("adminEmail").textContent = user.email || user.uid;
+ $("loginScreen").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ await refreshAll();
+}
+
+$("loginBtn").onclick = async()=>{
+ try{
+  showMessage("message","Signing in...");
+  await signInWithEmailAndPassword(
+   auth,
+   $("email").value.trim(),
+   $("password").value
+  );
+ }catch(e){
+  showMessage("message",e.message);
+ }
 };
 
-
-/* ================= AUTH ================= */
+$("logoutBtn").onclick = ()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
-
-if(!user){
-
-document.getElementById("loginScreen").classList.remove("hidden");
-document.getElementById("adminApp").classList.add("hidden");
-return;
-
-}
-
-if(user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-
-await signOut(auth);
-
-showMsg(
-"loginMsg",
-"Access denied. This account is not the administrator.",
-"error"
-);
-
-return;
-
-}
-
-document.getElementById("loginScreen").classList.add("hidden");
-document.getElementById("adminApp").classList.remove("hidden");
-
-document.getElementById("adminSignedIn").textContent=
-"Signed in as: "+user.email;
-
-await loadEverything();
-
+ if(!user){
+  currentAdmin=null;
+  $("dashboard").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+  return;
+ }
+ try{
+  await requireAdmin(user);
+ }catch(e){
+  showMessage("message",e.message);
+ }
 });
 
+document.querySelectorAll("nav button").forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.section).classList.add("active");
+ };
+});
 
-window.adminLogout=async function(){
-await signOut(auth);
+async function getCollection(name){
+ const snap = await getDocs(collection(db,name));
+ return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+
+async function refreshAll(){
+ if(!currentAdmin) return;
+
+ try{
+  usersData=await getCollection("users");
+  tasksData=await getCollection("tasks");
+
+  const proofs=await getCollection("taskSubmissions");
+  const referrals=await getCollection("referrals");
+  const promotions=await getCollection("promotionOrders");
+  const withdrawals=await getCollection("withdrawals");
+
+  $("totalUsers").textContent=usersData.length;
+  $("totalProofs").textContent=proofs.length;
+  $("totalReferrals").textContent=referrals.length;
+  $("totalPromotions").textContent=promotions.length;
+  $("totalWithdrawals").textContent=withdrawals.length;
+
+  renderUsers();
+  renderTasks();
+
+  showMessage("overviewMessage","Dashboard refreshed successfully.");
+ }catch(e){
+  showMessage("overviewMessage","Could not load dashboard: "+e.message);
+ }
+}
+
+// USERS
+function renderUsers(){
+ const term=$("userSearch").value.toLowerCase();
+ const filtered=usersData.filter(u=>
+  String(u.email||"").toLowerCase().includes(term) ||
+  String(u.uid||u.id).toLowerCase().includes(term)
+ );
+
+ $("usersList").innerHTML=filtered.map(u=>`
+ <tr>
+ <td>${safe(u.email)}</td>
+ <td>${safe(u.uid||u.id)}</td>
+ <td>${money(u.balance)}</td>
+ <td>${safe(u.role||"user")}</td>
+ <td>${safe(dateText(u.createdAt))}</td>
+ </tr>
+ `).join("") || `<tr><td colspan="5">No users found.</td></tr>`;
+}
+
+// TASKS
+$("createTaskBtn").onclick=async()=>{
+ try{
+  if(!$("taskTitle").value.trim()) throw new Error("Enter a task title.");
+  const reward=Number($("taskReward").value);
+  if(!Number.isFinite(reward)||reward<0) throw new Error("Enter a valid reward.");
+
+  await addDoc(collection(db,"tasks"),{
+   title:$("taskTitle").value.trim(),
+   description:$("taskDescription").value.trim(),
+   reward,
+   link:$("taskLink").value.trim(),
+   active:$("taskActive").value==="true",
+   createdAt:serverTimestamp()
+  });
+
+  $("taskTitle").value="";
+  $("taskDescription").value="";
+  $("taskReward").value="";
+  $("taskLink").value="";
+  showMessage("taskMessage","Task created successfully.");
+  await loadTasks();
+ }catch(e){
+  showMessage("taskMessage",e.message);
+ }
 };
-
-
-/* ================= NAV ================= */
-
-window.showSection=function(name){
-
-document.querySelectorAll(".section")
-.forEach(x=>x.classList.remove("active"));
-
-document.getElementById(name).classList.add("active");
-
-if(name==="users")loadUsers();
-if(name==="money")loadMoneyUsers();
-if(name==="warnings")loadWarningUsers();
-if(name==="tasks"){
-loadTasks();
-loadProofs();
-}
-if(name==="promotions")loadPromotions();
-if(name==="referrals")loadReferrals();
-if(name==="withdrawals")loadWithdrawals();
-if(name==="transactions")loadTransactions();
-
-};
-
-
-/* ================= REFRESH ================= */
-
-window.loadEverything=async function(){
-
-await Promise.allSettled([
-loadUsers(),
-loadTasks(),
-loadPromotions(),
-loadReferrals(),
-loadWithdrawals(),
-loadTransactions()
-]);
-
-};
-
-
-/* ================= USERS ================= */
-
-window.loadUsers=async function(){
-
-try{
-
-const snap=await getDocs(collection(db,"users"));
-
-users=[];
-
-snap.forEach(d=>{
-users.push({
-id:d.id,
-...d.data()
-});
-});
-
-document.getElementById("totalUsers").textContent=users.length;
-
-let total=0;
-
-users.forEach(u=>{
-total+=Number(u.balance||0);
-});
-
-document.getElementById("totalBalance").textContent=
-"₦"+total.toLocaleString();
-
-renderUsers(users);
-
-}catch(e){
-
-console.error(e);
-
-document.getElementById("usersList").innerHTML=
-"<p class='danger'>Could not load users: "+safe(e.message)+"</p>";
-
-}
-
-};
-
-
-function renderUsers(list){
-
-const box=document.getElementById("usersList");
-
-if(!list.length){
-box.innerHTML="<p class='small'>No users found.</p>";
-return;
-}
-
-const emails={};
-list.forEach(u=>{
-const email=String(u.email||"").toLowerCase();
-if(email)emails[email]=(emails[email]||0)+1;
-});
-
-let duplicate=0;
-
-list.forEach(u=>{
-const email=String(u.email||"").toLowerCase();
-if(email&&emails[email]>1)duplicate++;
-});
-
-document.getElementById("duplicateCount").textContent=duplicate;
-
-box.innerHTML="";
-
-list.forEach(u=>{
-
-const uid=u.uid||u.id;
-const email=u.email||"";
-const duplicateEmail=
-email&&emails[email.toLowerCase()]>1;
-
-const div=document.createElement("div");
-div.className="userCard";
-
-div.innerHTML=`
-
-<h3>👤 ${safe(email||"No email")}</h3>
-
-<p><strong>User ID:</strong><br>
-<small>${safe(uid)}</small></p>
-
-<p><strong>Balance:</strong>
-₦${Number(u.balance||0).toLocaleString()}</p>
-
-<p><strong>Referral Code:</strong>
-${safe(u.referralCode||"None")}</p>
-
-<p><strong>Role:</strong>
-${safe(u.role||"user")}</p>
-
-<p><strong>Created:</strong>
-${formatDate(u.createdAt||u.registeredAt)}</p>
-
-${duplicateEmail?
-'<p class="danger">⚠️ DUPLICATE EMAIL INDICATOR</p>':
-''}
-
-<button class="btn purple"
-onclick="selectMoneyUser('${attr(uid)}')">
-💰 Add/Deduct
-</button>
-
-<button class="btn orange"
-onclick="selectWarningUser('${attr(uid)}')">
-⚠️ Warning
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}
-
-
-window.filterUsers=function(){
-
-const s=document.getElementById("userSearch")
-.value.toLowerCase();
-
-renderUsers(users.filter(u=>
-String(u.email||"").toLowerCase().includes(s)||
-String(u.uid||u.id||"").toLowerCase().includes(s)||
-String(u.referralCode||"").toLowerCase().includes(s)
-));
-
-};
-
-
-/* ================= MONEY USERS ================= */
-
-async function loadMoneyUsers(){
-
-if(!users.length)await loadUsers();
-
-moneyUsers=users;
-renderMoneyUsers(users);
-
-}
-
-
-function renderMoneyUsers(list){
-
-const box=document.getElementById("moneyUsers");
-
-box.innerHTML="";
-
-list.forEach(u=>{
-
-const uid=u.uid||u.id;
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<strong>${safe(u.email||"No email")}</strong><br>
-<span class="small">
-UID: ${safe(uid)}<br>
-Balance: ₦${Number(u.balance||0).toLocaleString()}
-</span>
-
-<button class="btn purple full"
-onclick="selectMoneyUser('${attr(uid)}')">
-Select User
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}
-
-
-window.filterMoneyUsers=function(){
-
-const s=document.getElementById("moneyUserSearch")
-.value.toLowerCase();
-
-renderMoneyUsers(moneyUsers.filter(u=>
-String(u.email||"").toLowerCase().includes(s)||
-String(u.uid||u.id||"").toLowerCase().includes(s)||
-String(u.referralCode||"").toLowerCase().includes(s)
-));
-
-};
-
-
-window.selectMoneyUser=function(uid){
-
-selectedMoneyUser=
-users.find(u=>(u.uid||u.id)===uid);
-
-if(!selectedMoneyUser)return;
-
-document.getElementById("moneySelected")
-.classList.remove("hidden");
-
-document.getElementById("moneyEmail").textContent=
-selectedMoneyUser.email||"";
-
-document.getElementById("moneyUid").textContent=uid;
-
-document.getElementById("moneyReferral").textContent=
-selectedMoneyUser.referralCode||"None";
-
-document.getElementById("moneyBalance").textContent=
-"₦"+Number(selectedMoneyUser.balance||0).toLocaleString();
-
-showSection("money");
-
-};
-
-
-/* ================= ADD MONEY ================= */
-
-window.addMoney=async function(){
-
-if(!selectedMoneyUser){
-showMsg("moneyMsg","Select a user first.","error");
-return;
-}
-
-const amount=Number(document.getElementById("addAmount").value);
-const reason=document.getElementById("addReason").value.trim();
-
-if(amount<=0){
-showMsg("moneyMsg","Enter a valid amount.","error");
-return;
-}
-
-if(!reason){
-showMsg("moneyMsg","Enter the reason.","error");
-return;
-}
-
-try{
-
-const uid=selectedMoneyUser.uid||selectedMoneyUser.id;
-const ref=doc(db,"users",uid);
-const snap=await getDoc(ref);
-
-if(!snap.exists()){
-showMsg("moneyMsg","User account was not found.","error");
-return;
-}
-
-const before=Number(snap.data().balance||0);
-const after=before+amount;
-
-await updateDoc(ref,{
-balance:after
-});
-
-await addDoc(collection(db,"transactions"),{
-uid:uid,
-email:snap.data().email||selectedMoneyUser.email||"",
-type:"ADMIN_ADD",
-amount:amount,
-balanceBefore:before,
-balanceAfter:after,
-reason:reason,
-adminEmail:auth.currentUser.email,
-createdAt:serverTimestamp()
-});
-
-showMsg(
-"moneyMsg",
-"✅ ₦"+amount.toLocaleString()+
-" added successfully. New balance: ₦"+
-after.toLocaleString(),
-"success"
-);
-
-document.getElementById("addAmount").value="";
-document.getElementById("addReason").value="";
-
-await loadUsers();
-await loadTransactions();
-
-selectMoneyUser(uid);
-
-}catch(e){
-
-console.error(e);
-
-showMsg("moneyMsg","Add money failed: "+e.message,"error");
-
-}
-
-};
-
-
-/* ================= DEDUCT MONEY ================= */
-
-window.deductMoney=async function(){
-
-if(!selectedMoneyUser){
-showMsg("moneyMsg","Select a user first.","error");
-return;
-}
-
-const amount=Number(document.getElementById("deductAmount").value);
-const reason=document.getElementById("deductReason").value.trim();
-
-if(amount<=0){
-showMsg("moneyMsg","Enter a valid amount.","error");
-return;
-}
-
-if(!reason){
-showMsg("moneyMsg","Enter the reason.","error");
-return;
-}
-
-try{
-
-const uid=selectedMoneyUser.uid||selectedMoneyUser.id;
-const ref=doc(db,"users",uid);
-const snap=await getDoc(ref);
-
-if(!snap.exists()){
-showMsg("moneyMsg","User account was not found.","error");
-return;
-}
-
-const before=Number(snap.data().balance||0);
-
-if(amount>before){
-showMsg(
-"moneyMsg",
-"❌ Cannot deduct ₦"+amount.toLocaleString()+
-". User only has ₦"+before.toLocaleString()+".",
-"error"
-);
-return;
-}
-
-const after=before-amount;
-
-await updateDoc(ref,{
-balance:after
-});
-
-await addDoc(collection(db,"transactions"),{
-uid:uid,
-email:snap.data().email||selectedMoneyUser.email||"",
-type:"ADMIN_DEDUCT",
-amount:amount,
-balanceBefore:before,
-balanceAfter:after,
-reason:reason,
-adminEmail:auth.currentUser.email,
-createdAt:serverTimestamp()
-});
-
-showMsg(
-"moneyMsg",
-"✅ ₦"+amount.toLocaleString()+
-" deducted. New balance: ₦"+
-after.toLocaleString(),
-"success"
-);
-
-document.getElementById("deductAmount").value="";
-document.getElementById("deductReason").value="";
-
-await loadUsers();
-await loadTransactions();
-
-selectMoneyUser(uid);
-
-}catch(e){
-
-console.error(e);
-
-showMsg("moneyMsg","Deduction failed: "+e.message,"error");
-
-}
-
-};
-
-
-/* ================= WARNINGS ================= */
-
-async function loadWarningUsers(){
-
-if(!users.length)await loadUsers();
-
-warningUsers=users;
-renderWarningUsers(users);
-
-}
-
-
-function renderWarningUsers(list){
-
-const box=document.getElementById("warningUsers");
-
-box.innerHTML="";
-
-list.forEach(u=>{
-
-const uid=u.uid||u.id;
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<strong>${safe(u.email||"No email")}</strong><br>
-<span class="small">UID: ${safe(uid)}</span>
-
-<button class="btn orange full"
-onclick="selectWarningUser('${attr(uid)}')">
-⚠️ Select User
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}
-
-
-window.filterWarningUsers=function(){
-
-const s=document.getElementById("warningSearch")
-.value.toLowerCase();
-
-renderWarningUsers(warningUsers.filter(u=>
-String(u.email||"").toLowerCase().includes(s)||
-String(u.uid||u.id||"").toLowerCase().includes(s)
-));
-
-};
-
-
-window.selectWarningUser=function(uid){
-
-selectedWarningUser=
-users.find(u=>(u.uid||u.id)===uid);
-
-if(!selectedWarningUser)return;
-
-document.getElementById("warningSelected")
-.classList.remove("hidden");
-
-document.getElementById("warningEmail").textContent=
-selectedWarningUser.email||"";
-
-document.getElementById("warningUid").textContent=uid;
-
-showSection("warnings");
-
-};
-
-
-window.sendWarning=async function(){
-
-if(!selectedWarningUser){
-showMsg("warningMsg","Select one user first.","error");
-return;
-}
-
-const uid=selectedWarningUser.uid||selectedWarningUser.id;
-
-const type=document.getElementById("notificationType").value;
-const title=document.getElementById("notificationTitle").value.trim();
-const message=document.getElementById("notificationMessage").value.trim();
-
-if(!title||!message){
-showMsg("warningMsg","Enter the title and message.","error");
-return;
-}
-
-try{
-
-await addDoc(collection(db,"notifications"),{
-recipientUid:uid,
-type:type,
-title:title,
-message:message,
-read:false,
-sentBy:auth.currentUser.email,
-sentAt:serverTimestamp()
-});
-
-showMsg(
-"warningMsg",
-"✅ Notification sent only to "+selectedWarningUser.email,
-"success"
-);
-
-document.getElementById("notificationTitle").value="";
-document.getElementById("notificationMessage").value="";
-
-loadWarnings();
-
-}catch(e){
-
-showMsg("warningMsg","Could not send: "+e.message,"error");
-
-}
-
-};
-
-
-async function loadWarnings(){
-
-const box=document.getElementById("warningHistory");
-
-try{
-
-const snap=await getDocs(collection(db,"notifications"));
-
-const arr=[];
-
-snap.forEach(d=>arr.push({...d.data(),id:d.id}));
-
-arr.sort((a,b)=>getTime(b.sentAt)-getTime(a.sentAt));
-
-box.innerHTML="";
-
-arr.forEach(n=>{
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>${safe(n.type||"Notice")}</h3>
-<strong>${safe(n.title||"")}</strong>
-<p>${safe(n.message||"")}</p>
-
-<p class="small">
-Recipient UID: ${safe(n.recipientUid||"")}<br>
-Sent by: ${safe(n.sentBy||"")}<br>
-Date: ${formatDate(n.sentAt)}
-</p>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}catch(e){
-
-box.innerHTML="<p class='danger'>Could not load warnings.</p>";
-
-}
-
-}
-
-
-/* ================= TASKS ================= */
-
-window.createTask=async function(){
-
-const title=document.getElementById("taskTitle").value.trim();
-const description=document.getElementById("taskDescription").value.trim();
-const link=document.getElementById("taskLink").value.trim();
-const reward=Number(document.getElementById("taskReward").value);
-
-if(!title||!description||reward<=0){
-showMsg("taskMsg","Complete all required fields.","error");
-return;
-}
-
-try{
-
-await addDoc(collection(db,"tasks"),{
-title,
-description,
-link,
-reward,
-active:true,
-createdAt:serverTimestamp(),
-createdBy:auth.currentUser.email
-});
-
-showMsg("taskMsg","✅ Task created.","success");
-
-document.getElementById("taskTitle").value="";
-document.getElementById("taskDescription").value="";
-document.getElementById("taskLink").value="";
-document.getElementById("taskReward").value="";
-
-loadTasks();
-
-}catch(e){
-
-showMsg("taskMsg","Could not create task: "+e.message,"error");
-
-}
-
-};
-
 
 async function loadTasks(){
-
-try{
-
-const snap=await getDocs(collection(db,"tasks"));
-
-document.getElementById("totalTasks").textContent=snap.size;
-
-const box=document.getElementById("tasksList");
-box.innerHTML="";
-
-snap.forEach(d=>{
-
-const x=d.data();
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>${safe(x.title||"Task")}</h3>
-<p>${safe(x.description||"")}</p>
-<p>Reward: <strong>₦${Number(x.reward||0).toLocaleString()}</strong></p>
-
-<p>Status:
-<span class="badge ${x.active?"approved":"rejected"}">
-${x.active?"ACTIVE":"INACTIVE"}
-</span>
-</p>
-
-<button class="btn ${x.active?"red":"green"}"
-onclick="toggleTask('${attr(d.id)}',${!x.active})">
-${x.active?"⛔ Disable":"✅ Activate"}
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}catch(e){
-
-console.error(e);
-
+ try{
+  tasksData=await getCollection("tasks");
+  renderTasks();
+ }catch(e){
+  $("taskList").textContent=e.message;
+ }
 }
 
+function renderTasks(){
+ $("taskList").innerHTML=tasksData.map(t=>`
+ <div class="item">
+ <h3>${safe(t.title)}</h3>
+ <p>${safe(t.description)}</p>
+ <p>Reward: <strong>${money(t.reward)}</strong></p>
+ <p>Status: ${t.active?"Active":"Inactive"}</p>
+ <button class="orange" data-toggle-task="${safe(t.id)}">
+ ${t.active?"Deactivate":"Activate"}
+ </button>
+ <button class="red" data-delete-task="${safe(t.id)}">Delete</button>
+ </div>
+ `).join("") || "No tasks created yet.";
+
+ document.querySelectorAll("[data-toggle-task]").forEach(b=>{
+  b.onclick=async()=>{
+   try{
+    const t=tasksData.find(x=>x.id===b.dataset.toggleTask);
+    await updateDoc(doc(db,"tasks",t.id),{active:!t.active});
+    await loadTasks();
+   }catch(e){alert(e.message)}
+  };
+ });
+
+ document.querySelectorAll("[data-delete-task]").forEach(b=>{
+  b.onclick=async()=>{
+   if(!confirm("Delete this task?")) return;
+   try{
+    await deleteDoc(doc(db,"tasks",b.dataset.deleteTask));
+    await loadTasks();
+   }catch(e){alert(e.message)}
+  };
+ });
 }
 
+// TASK PROOFS
+window.loadProofs=async()=>{
+ try{
+  const list=await getCollection("taskSubmissions");
+  $("proofList").innerHTML=list.map(p=>`
+   <div class="item">
+    <h3>${safe(p.taskTitle||p.taskId||"Task submission")}</h3>
+    <p>User: ${safe(p.email)}</p>
+    <p>UID: ${safe(p.uid)}</p>
+    <p>Reward: ${money(p.reward)}</p>
+    <p>Status: <span class="status">${safe(p.status)}</span></p>
+    <p>${safe(p.proofText||"")}</p>
+    ${p.proofImage?`<img class="proof" src="${safe(p.proofImage)}" alt="Submitted proof">`:""}
+    <p class="small">${safe(dateText(p.submittedAt))}</p>
+    ${String(p.status).toLowerCase()==="pending"?`
+     <button class="green" data-approve-proof="${safe(p.id)}">Approve</button>
+     <button class="red" data-reject-proof="${safe(p.id)}">Reject</button>
+    `:""}
+   </div>
+  `).join("") || "No task proofs.";
 
-window.toggleTask=async function(id,status){
+  document.querySelectorAll("[data-approve-proof]").forEach(b=>{
+   b.onclick=()=>alert("Proof approval must be connected to a secure server-side reward function before crediting the user's balance.");
+  });
 
-await updateDoc(doc(db,"tasks",id),{
-active:status
-});
-
-loadTasks();
-
+  document.querySelectorAll("[data-reject-proof]").forEach(b=>{
+   b.onclick=async()=>{
+    if(!confirm("Reject this proof?"))return;
+    try{
+     await updateDoc(doc(db,"taskSubmissions",b.dataset.rejectProof),{
+      status:"Rejected",
+      reviewedAt:serverTimestamp(),
+      reviewedBy:currentAdmin.uid
+     });
+     await loadProofs();
+    }catch(e){alert(e.message)}
+   };
+  });
+ }catch(e){$("proofList").textContent=e.message}
 };
 
+// REFERRALS
+window.loadReferrals=async()=>{
+ try{
+  const list=await getCollection("referrals");
+  $("referralList").innerHTML=list.map(r=>`
+   <div class="item">
+    <h3>Referral</h3>
+    <p>Referrer: ${safe(r.referrerEmail)}</p>
+    <p>Referrer UID: ${safe(r.referrerUid)}</p>
+    <p>New user: ${safe(r.referredEmail)}</p>
+    <p>New user UID: ${safe(r.referredUid)}</p>
+    <p>Bonus: ${money(r.bonus)}</p>
+    <p>Status: <span class="status">${safe(r.status)}</span></p>
+    <p>Credited: ${r.credited?"Yes":"No"}</p>
+    ${String(r.status).toLowerCase()==="pending"?`
+     <button class="green" data-approve-referral="${safe(r.id)}">Approve</button>
+     <button class="red" data-reject-referral="${safe(r.id)}">Reject</button>
+    `:""}
+   </div>
+  `).join("") || "No referrals found.";
 
-/* ================= PROOFS ================= */
+  document.querySelectorAll("[data-approve-referral]").forEach(b=>{
+   b.onclick=()=>alert("Referral approval must be connected to a secure server-side function to credit the referrer exactly once.");
+  });
 
-window.loadProofs=async function(){
-
-const box=document.getElementById("proofsList");
-
-try{
-
-const snap=await getDocs(collection(db,"taskSubmissions"));
-
-const arr=[];
-
-snap.forEach(d=>arr.push({
-id:d.id,
-...d.data()
-}));
-
-arr.sort((a,b)=>
-getTime(b.submittedAt||b.createdAt)-
-getTime(a.submittedAt||a.createdAt)
-);
-
-box.innerHTML="";
-
-if(!arr.length){
-box.innerHTML="<p class='small'>No proof submissions.</p>";
-return;
-}
-
-arr.forEach(x=>{
-
-const proof=x.proofUrl||x.proof||x.imageUrl||"";
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>📋 ${safe(x.taskTitle||"Task Proof")}</h3>
-
-<p><strong>User:</strong> ${safe(x.email||"")}</p>
-
-<p><strong>User ID:</strong><br>
-<small>${safe(x.uid||"")}</small></p>
-
-<p><strong>Reward:</strong>
-₦${Number(x.reward||0).toLocaleString()}</p>
-
-<p><strong>Status:</strong>
-<span class="badge ${statusClass(x.status)}">
-${safe(x.status||"Pending")}
-</span></p>
-
-<p class="small">
-Submitted: ${formatDate(x.submittedAt||x.createdAt)}
-</p>
-
-${proof?
-`<p><strong>Proof:</strong><br>
-<a href="${safeAttr(proof)}" target="_blank">Open Proof</a>
-</p>`:""}
-
-<button class="btn green"
-onclick="approveProof(
-'${attr(x.id)}',
-'${attr(x.uid||"")}',
-${Number(x.reward||0)}
-)">
-✅ Approve & Credit
-</button>
-
-<button class="btn red"
-onclick="rejectProof('${attr(x.id)}')">
-❌ Reject
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}catch(e){
-
-box.innerHTML=
-"<p class='danger'>Could not load proofs: "+safe(e.message)+"</p>";
-
-}
-
+  document.querySelectorAll("[data-reject-referral]").forEach(b=>{
+   b.onclick=async()=>{
+    if(!confirm("Reject this referral?"))return;
+    try{
+     await updateDoc(doc(db,"referrals",b.dataset.rejectReferral),{
+      status:"Rejected",
+      reviewedAt:serverTimestamp(),
+      reviewedBy:currentAdmin.uid
+     });
+     await loadReferrals();
+    }catch(e){alert(e.message)}
+   };
+  });
+ }catch(e){$("referralList").textContent=e.message}
 };
 
+// PROMOTIONS
+window.loadPromotions=async()=>{
+ try{
+  const list=await getCollection("promotionOrders");
+  $("promotionList").innerHTML=list.map(p=>`
+   <div class="item">
+    <h3>${safe(p.promotionType||"Promotion")}</h3>
+    <p>User: ${safe(p.email)}</p>
+    <p>UID: ${safe(p.uid)}</p>
+    <p>Link: <a href="${safe(p.promotionLink)}" target="_blank" rel="noopener">Open promotion link</a></p>
+    <p>Amount: <strong>${money(p.amount)}</strong></p>
+    <p>Payment: ${safe(p.paymentStatus)}</p>
+    <p>Promotion: ${safe(p.promotionStatus)}</p>
+    ${p.paymentProof?`<img class="proof" src="${safe(p.paymentProof)}" alt="Payment proof">`:""}
+    ${String(p.paymentStatus).toLowerCase()==="pending"?`
+     <button class="green" data-approve-promotion="${safe(p.id)}">Confirm Payment</button>
+     <button class="red" data-reject-promotion="${safe(p.id)}">Reject Payment</button>
+    `:""}
+   </div>
+  `).join("") || "No promotion orders.";
 
-window.approveProof=async function(id,uid,reward){
+  document.querySelectorAll("[data-approve-promotion]").forEach(b=>{
+   b.onclick=async()=>{
+    if(!confirm("Confirm that you have checked the payment receipt?"))return;
+    try{
+     await updateDoc(doc(db,"promotionOrders",b.dataset.approvePromotion),{
+      paymentStatus:"Approved",
+      promotionStatus:"Processing",
+      reviewedAt:serverTimestamp(),
+      reviewedBy:currentAdmin.uid
+     });
+     await loadPromotions();
+    }catch(e){alert(e.message)}
+   };
+  });
 
-if(!uid){
-alert("User ID is missing.");
-return;
-}
-
-try{
-
-const proofRef=doc(db,"taskSubmissions",id);
-const proofSnap=await getDoc(proofRef);
-
-if(!proofSnap.exists()){
-alert("Proof not found.");
-return;
-}
-
-const proof=proofSnap.data();
-
-if(proof.status==="Approved"){
-alert("This proof is already approved.");
-return;
-}
-
-const userRef=doc(db,"users",uid);
-const userSnap=await getDoc(userRef);
-
-if(!userSnap.exists()){
-alert("User account was not found.");
-return;
-}
-
-const before=Number(userSnap.data().balance||0);
-const after=before+Number(reward);
-
-await updateDoc(userRef,{balance:after});
-
-await updateDoc(proofRef,{
-status:"Approved",
-approvedAt:serverTimestamp(),
-approvedBy:auth.currentUser.email
-});
-
-await addDoc(collection(db,"transactions"),{
-uid,
-email:userSnap.data().email||"",
-type:"TASK_REWARD",
-amount:Number(reward),
-balanceBefore:before,
-balanceAfter:after,
-reason:"Approved task: "+(proof.taskTitle||"Task"),
-adminEmail:auth.currentUser.email,
-createdAt:serverTimestamp()
-});
-
-alert("✅ Proof approved and money credited.");
-
-await loadProofs();
-await loadUsers();
-await loadTransactions();
-
-}catch(e){
-
-alert("Approval failed: "+e.message);
-
-}
-
+  document.querySelectorAll("[data-reject-promotion]").forEach(b=>{
+   b.onclick=async()=>{
+    if(!confirm("Reject this payment proof?"))return;
+    try{
+     await updateDoc(doc(db,"promotionOrders",b.dataset.rejectPromotion),{
+      paymentStatus:"Rejected",
+      promotionStatus:"Rejected",
+      reviewedAt:serverTimestamp(),
+      reviewedBy:currentAdmin.uid
+     });
+     await loadPromotions();
+    }catch(e){alert(e.message)}
+   };
+  });
+ }catch(e){$("promotionList").textContent=e.message}
 };
 
+// WITHDRAWALS
+window.loadWithdrawals=async()=>{
+ try{
+  const list=await getCollection("withdrawals");
+  $("withdrawalList").innerHTML=list.map(w=>`
+   <div class="item">
+    <h3>Withdrawal Request</h3>
+    <p>User: ${safe(w.email)}</p>
+    <p>UID: ${safe(w.uid)}</p>
+    <p>Amount: <strong>${money(w.amount)}</strong></p>
+    <p>Bank: ${safe(w.bankName)}</p>
+    <p>Account name: ${safe(w.accountName)}</p>
+    <p>Account number: ${safe(w.accountNumber)}</p>
+    <p>Status: <span class="status">${safe(w.status)}</span></p>
+    ${String(w.status).toLowerCase()==="pending"?`
+     <button class="green" data-paid-withdrawal="${safe(w.id)}">Mark Paid</button>
+     <button class="red" data-reject-withdrawal="${safe(w.id)}">Reject</button>
+    `:""}
+   </div>
+  `).join("") || "No withdrawal requests.";
 
-window.rejectProof=async function(id){
+  document.querySelectorAll("[data-paid-withdrawal]").forEach(b=>{
+   b.onclick=()=>alert("Do not mark a withdrawal paid until the transfer is complete. Connect this action to a secure server-side withdrawal function first.");
+  });
 
-if(!confirm("Reject this proof?"))return;
-
-await updateDoc(doc(db,"taskSubmissions",id),{
-status:"Rejected",
-rejectedAt:serverTimestamp(),
-rejectedBy:auth.currentUser.email
-});
-
-loadProofs();
-
+  document.querySelectorAll("[data-reject-withdrawal]").forEach(b=>{
+   b.onclick=async()=>{
+    if(!confirm("Reject this withdrawal request?"))return;
+    try{
+     await updateDoc(doc(db,"withdrawals",b.dataset.rejectWithdrawal),{
+      status:"Rejected",
+      reviewedAt:serverTimestamp(),
+      reviewedBy:currentAdmin.uid
+     });
+     await loadWithdrawals();
+    }catch(e){alert(e.message)}
+   };
+  });
+ }catch(e){$("withdrawalList").textContent=e.message}
 };
 
+// NOTIFICATIONS AND WARNINGS
+$("sendNoticeBtn").onclick=async()=>{
+ try{
+  const uid=$("noticeUid").value.trim();
+  const title=$("noticeTitle").value.trim();
+  const message=$("noticeMessage").value.trim();
+  const type=$("noticeType").value;
 
-/* ================= PROMOTIONS ================= */
+  if(!uid||!title||!message){
+   throw new Error("Enter the user's UID, title and message.");
+  }
 
-async function loadPromotions(){
+  const userSnap=await getDoc(doc(db,"users",uid));
+  if(!userSnap.exists())throw new Error("User account not found.");
 
-const box=document.getElementById("promotionsList");
+  await addDoc(collection(db,"notifications"),{
+   uid,
+   title,
+   message,
+   type,
+   read:false,
+   createdAt:serverTimestamp(),
+   sentBy:currentAdmin.uid
+  });
 
-try{
-
-const snap=await getDocs(collection(db,"promotionOrders"));
-
-document.getElementById("totalPromotions").textContent=snap.size;
-
-box.innerHTML="";
-
-snap.forEach(d=>{
-
-const x=d.data();
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>📢 ${safe(x.promotionType||"Promotion")}</h3>
-
-<p>User: ${safe(x.email||"")}</p>
-<p>UID: ${safe(x.uid||"")}</p>
-
-<p>Amount:
-<strong>₦${Number(x.amount||0).toLocaleString()}</strong>
-</p>
-
-<p>Link:
-${safe(x.promotionLink||"")}</p>
-
-<p>Payment:
-<span class="badge ${statusClass(x.paymentStatus)}">
-${safe(x.paymentStatus||"Pending")}
-</span>
-</p>
-
-<button class="btn green"
-onclick="approvePromotion('${attr(d.id)}')">
-✅ Approve
-</button>
-
-<button class="btn red"
-onclick="rejectPromotion('${attr(d.id)}')">
-❌ Reject
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}catch(e){
-
-box.innerHTML="<p class='danger'>Could not load promotions.</p>";
-
-}
-
-}
-
-
-window.approvePromotion=async function(id){
-
-await updateDoc(doc(db,"promotionOrders",id),{
-paymentStatus:"Approved",
-promotionStatus:"Approved",
-approvedAt:serverTimestamp(),
-approvedBy:auth.currentUser.email
-});
-
-loadPromotions();
-
+  $("noticeUid").value="";
+  $("noticeTitle").value="";
+  $("noticeMessage").value="";
+  showMessage("noticeResult","Message sent successfully.");
+  await loadNotifications();
+ }catch(e){
+  showMessage("noticeResult",e.message);
+ }
 };
 
-
-window.rejectPromotion=async function(id){
-
-await updateDoc(doc(db,"promotionOrders",id),{
-paymentStatus:"Rejected",
-promotionStatus:"Rejected",
-rejectedAt:serverTimestamp(),
-rejectedBy:auth.currentUser.email
-});
-
-loadPromotions();
-
+window.loadNotifications=async()=>{
+ try{
+  const list=await getCollection("notifications");
+  $("notificationList").innerHTML=list.map(n=>`
+   <div class="item">
+    <h3>${safe(n.title)}</h3>
+    <p>${safe(n.message)}</p>
+    <p>User UID: ${safe(n.uid)}</p>
+    <p>Type: ${safe(n.type||"notice")}</p>
+    <p>Read: ${n.read?"Yes":"No"}</p>
+    <p class="small">${safe(dateText(n.createdAt))}</p>
+   </div>
+  `).join("") || "No notifications sent.";
+ }catch(e){$("notificationList").textContent=e.message}
 };
 
-
-/* ================= REFERRALS ================= */
-
-async function loadReferrals(){
-
-const box=document.getElementById("referralsList");
-
-try{
-
-const snap=await getDocs(collection(db,"referrals"));
-
-box.innerHTML="";
-
-snap.forEach(d=>{
-
-const x=d.data();
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>👥 ${safe(x.referredEmail||"New User")}</h3>
-
-<p>Referrer:
-${safe(x.referrerEmail||"")}</p>
-
-<p>Referrer UID:
-${safe(x.referrerUid||"")}</p>
-
-<p>Bonus:
-<strong>₦${Number(x.bonus||150).toLocaleString()}</strong>
-</p>
-
-<p>Status:
-<span class="badge ${statusClass(x.status)}">
-${safe(x.status||"Pending")}
-</span>
-</p>
-
-<button class="btn green"
-onclick="approveReferral(
-'${attr(d.id)}',
-'${attr(x.referrerUid||"")}',
-${Number(x.bonus||150)}
-)">
-✅ Approve & Credit
-</button>
-
-<button class="btn red"
-onclick="rejectReferral('${attr(d.id)}')">
-❌ Reject
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}catch(e){
-
-box.innerHTML="<p class='danger'>Could not load referrals.</p>";
-
-}
-
-}
-
-
-window.approveReferral=async function(id,uid,bonus){
-
-if(!uid){
-alert("Referrer UID is missing.");
-return;
-}
-
-try{
-
-const refRef=doc(db,"referrals",id);
-const refSnap=await getDoc(refRef);
-
-if(!refSnap.exists()){
-alert("Referral not found.");
-return;
-}
-
-const data=refSnap.data();
-
-if(data.credited===true||data.status==="Approved"){
-alert("This referral has already been credited.");
-return;
-}
-
-const userRef=doc(db,"users",uid);
-const userSnap=await getDoc(userRef);
-
-if(!userSnap.exists()){
-alert("Referrer account was not found.");
-return;
-}
-
-const before=Number(userSnap.data().balance||0);
-const after=before+Number(bonus);
-
-await updateDoc(userRef,{balance:after});
-
-await updateDoc(refRef,{
-status:"Approved",
-credited:true,
-creditedAt:serverTimestamp(),
-approvedBy:auth.currentUser.email
-});
-
-await addDoc(collection(db,"transactions"),{
-uid,
-email:userSnap.data().email||"",
-type:"REFERRAL_BONUS",
-amount:Number(bonus),
-balanceBefore:before,
-balanceAfter:after,
-reason:"Referral bonus",
-adminEmail:auth.currentUser.email,
-createdAt:serverTimestamp()
-});
-
-alert("✅ Referral approved and credited.");
-
-loadReferrals();
-loadUsers();
-loadTransactions();
-
-}catch(e){
-
-alert("Referral approval failed: "+e.message);
-
-}
-
-};
-
-
-window.rejectReferral=async function(id){
-
-await updateDoc(doc(db,"referrals",id),{
-status:"Rejected",
-rejectedAt:serverTimestamp()
-});
-
-loadReferrals();
-
-};
-
-
-/* ================= WITHDRAWALS ================= */
-
-async function loadWithdrawals(){
-
-const box=document.getElementById("withdrawalsList");
-
-try{
-
-const snap=await getDocs(collection(db,"withdrawals"));
-
-document.getElementById("totalWithdrawals").textContent=snap.size;
-
-box.innerHTML="";
-
-snap.forEach(d=>{
-
-const x=d.data();
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>💸 ₦${Number(x.amount||0).toLocaleString()}</h3>
-
-<p>User: ${safe(x.email||"")}</p>
-<p>UID: ${safe(x.uid||"")}</p>
-
-<p>Bank:
-<strong>${safe(x.bankName||"")}</strong>
-</p>
-
-<p>Account:
-${safe(x.accountNumber||"")}
-</p>
-
-<p>Account Name:
-${safe(x.accountName||"")}
-</p>
-
-<p>Status:
-<span class="badge ${statusClass(x.status)}">
-${safe(x.status||"Pending")}
-</span>
-</p>
-
-<p class="small">
-Requested: ${formatDate(x.createdAt||x.requestedAt)}
-</p>
-
-<button class="btn green"
-onclick="processWithdrawal(
-'${attr(d.id)}',
-'${attr(x.uid||"")}',
-${Number(x.amount||0)}
-)">
-✅ Process
-</button>
-
-<button class="btn red"
-onclick="rejectWithdrawal('${attr(d.id)}')">
-❌ Reject
-</button>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}catch(e){
-
-box.innerHTML="<p class='danger'>Could not load withdrawals.</p>";
-
-}
-
-}
-
-
-window.processWithdrawal=async function(id,uid,amount){
-
-if(!confirm("Confirm this withdrawal has been paid?"))return;
-
-try{
-
-const withdrawalRef=doc(db,"withdrawals",id);
-const withdrawalSnap=await getDoc(withdrawalRef);
-
-if(!withdrawalSnap.exists()){
-alert("Withdrawal not found.");
-return;
-}
-
-const withdrawal=withdrawalSnap.data();
-
-if(withdrawal.status==="Approved"){
-alert("Already processed.");
-return;
-}
-
-const userRef=doc(db,"users",uid);
-const userSnap=await getDoc(userRef);
-
-if(!userSnap.exists()){
-alert("User account was not found.");
-return;
-}
-
-const before=Number(userSnap.data().balance||0);
-
-if(amount>before){
-alert("Insufficient user balance.");
-return;
-}
-
-const after=before-amount;
-
-await updateDoc(userRef,{balance:after});
-
-await updateDoc(withdrawalRef,{
-status:"Approved",
-processedAt:serverTimestamp(),
-processedBy:auth.currentUser.email
-});
-
-await addDoc(collection(db,"transactions"),{
-uid,
-email:userSnap.data().email||"",
-type:"WITHDRAWAL_DEDUCT",
-amount:Number(amount),
-balanceBefore:before,
-balanceAfter:after,
-reason:"Processed withdrawal",
-adminEmail:auth.currentUser.email,
-createdAt:serverTimestamp()
-});
-
-alert("✅ Withdrawal processed and balance deducted.");
-
-loadWithdrawals();
-loadUsers();
-loadTransactions();
-
-}catch(e){
-
-alert("Withdrawal failed: "+e.message);
-
-}
-
-};
-
-
-window.rejectWithdrawal=async function(id){
-
-if(!confirm("Reject this withdrawal?"))return;
-
-await updateDoc(doc(db,"withdrawals",id),{
-status:"Rejected",
-rejectedAt:serverTimestamp(),
-rejectedBy:auth.currentUser.email
-});
-
-loadWithdrawals();
-
-};
-
-
-/* ================= TRANSACTIONS ================= */
-
-async function loadTransactions(){
-
-const box=document.getElementById("transactionsList");
-
-try{
-
-const snap=await getDocs(collection(db,"transactions"));
-
-transactions=[];
-
-snap.forEach(d=>{
-transactions.push({
-id:d.id,
-...d.data()
-});
-});
-
-transactions.sort((a,b)=>
-getTime(b.createdAt)-getTime(a.createdAt)
-);
-
-let added=0;
-let deducted=0;
-
-transactions.forEach(x=>{
-
-if(
-x.type==="ADMIN_ADD"||
-x.type==="TASK_REWARD"||
-x.type==="REFERRAL_BONUS"
-){
-added+=Number(x.amount||0);
-}
-
-if(
-x.type==="ADMIN_DEDUCT"||
-x.type==="WITHDRAWAL_DEDUCT"
-){
-deducted+=Number(x.amount||0);
-}
-
-});
-
-document.getElementById("totalAdded").textContent=
-"₦"+added.toLocaleString();
-
-document.getElementById("totalDeducted").textContent=
-"₦"+deducted.toLocaleString();
-
-renderTransactions(transactions);
-
-}catch(e){
-
-box.innerHTML=
-"<p class='danger'>Could not load transactions: "+safe(e.message)+"</p>";
-
-}
-
-}
-
-
-function renderTransactions(list){
-
-const box=document.getElementById("transactionsList");
-
-box.innerHTML="";
-
-if(!list.length){
-box.innerHTML="<p class='small'>No transactions found.</p>";
-return;
-}
-
-list.forEach(x=>{
-
-const isAdd=
-x.type==="ADMIN_ADD"||
-x.type==="TASK_REWARD"||
-x.type==="REFERRAL_BONUS";
-
-const div=document.createElement("div");
-div.className="item";
-
-div.innerHTML=`
-
-<h3>
-${isAdd?"➕":"➖"}
-${safe(x.type||"Transaction")}
-</h3>
-
-<p>
-<strong>Amount:</strong>
-<span class="${isAdd?"successText":"danger"}">
-${isAdd?"+":"-"}₦${Number(x.amount||0).toLocaleString()}
-</span>
-</p>
-
-<p><strong>User ID:</strong>
-${safe(x.uid||"")}</p>
-
-<p><strong>Email:</strong>
-${safe(x.email||"")}</p>
-
-<p>Balance before:
-₦${Number(x.balanceBefore||0).toLocaleString()}
-</p>
-
-<p>Balance after:
-₦${Number(x.balanceAfter||0).toLocaleString()}
-</p>
-
-<p>Reason:
-${safe(x.reason||"")}
-</p>
-
-<p class="small">
-Admin: ${safe(x.adminEmail||"")}<br>
-Date/Time: ${formatDate(x.createdAt)}
-</p>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}
-
-
-window.filterTransactions=function(){
-
-const s=document.getElementById("transactionSearch")
-.value.toLowerCase();
-
-renderTransactions(transactions.filter(x=>
-String(x.uid||"").toLowerCase().includes(s)||
-String(x.email||"").toLowerCase().includes(s)||
-String(x.type||"").toLowerCase().includes(s)||
-String(x.reason||"").toLowerCase().includes(s)
-));
-
-};
-
-
-/* ================= HELPERS ================= */
-
-function showMsg(id,text,type){
-
-const box=document.getElementById(id);
-
-if(!box)return;
-
-box.style.display="block";
-box.className="msg "+type;
-box.textContent=text;
-
-setTimeout(()=>{
-box.style.display="none";
-},7000);
-
-}
-
-
-function safe(v){
-
-return String(v??"")
-.replaceAll("&","&amp;")
-.replaceAll("<","&lt;")
-.replaceAll(">","&gt;")
-.replaceAll('"',"&quot;")
-.replaceAll("'","&#039;");
-
-}
-
-
-function attr(v){
-
-return String(v??"")
-.replaceAll("\\","\\\\")
-.replaceAll("'","\\'");
-
-}
-
-
-function getTime(v){
-
-if(!v)return 0;
-
-if(typeof v.toMillis==="function")
-return v.toMillis();
-
-if(v.seconds)
-return v.seconds*1000;
-
-return 0;
-
-}
-
-
-function formatDate(v){
-
-const t=getTime(v);
-
-if(!t)return "Not available";
-
-return new Date(t).toLocaleString("en-NG",{
-dateStyle:"medium",
-timeStyle:"medium"
-});
-
-}
-
-
-function statusClass(v){
-
-const x=String(v||"").toLowerCase();
-
-if(x==="approved"||x==="active"||x==="credited")
-return "approved";
-
-if(x==="rejected"||x==="inactive")
-return "rejected";
-
-return "pending";
-
-}
+window.refreshAll=refreshAll;
+window.loadTasks=loadTasks;
 
 </script>
-
 </body>
-                    </html>
+  </html>
