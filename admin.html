@@ -265,7 +265,9 @@ appId:"1:650131396615:web:ad655e6412de909d8db2a2",
 measurementId:"G-ZLQ6G156LX"
 };
 
+// AUTHORISED ADMIN ACCOUNT
 const ADMIN_EMAIL="storyversetvearnhub@gmail.com";
+const ADMIN_UID="2PKGMIx9EiO2I1UDPkipIavAP5T2";
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -321,35 +323,48 @@ setText("pageMessage",text);
 
 async function verifyAdmin(user){
 
-if(!user.email ||
-user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-await signOut(auth);
-throw new Error("Access denied. Only "+ADMIN_EMAIL+" can access this dashboard.");
+if(!user){
+throw new Error("Please sign in first.");
 }
 
-const userRef=doc(db,"users",user.uid);
+if(
+!user.email ||
+user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()
+){
+await signOut(auth);
+throw new Error(
+"Access denied. Only "+ADMIN_EMAIL+" can access this dashboard."
+);
+}
+
+if(user.uid!==ADMIN_UID){
+await signOut(auth);
+throw new Error(
+"Access denied. This is not the registered administrator account."
+);
+}
+
+const userRef=doc(db,"users",ADMIN_UID);
 const snap=await getDoc(userRef);
 
 if(!snap.exists()){
 await signOut(auth);
-throw new Error("Your Firestore user document was not found. Create users/"+user.uid+" in Firestore.");
+throw new Error(
+"Administrator Firestore record was not found. Check your users collection."
+);
 }
 
 const data=snap.data();
 
-if(data.role!=="admin"){
+if(
+data.role!=="admin" ||
+data.uid!==ADMIN_UID ||
+data.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()
+){
 await signOut(auth);
-throw new Error("Your Firestore role must be admin.");
-}
-
-if(data.uid && data.uid!==user.uid){
-await signOut(auth);
-throw new Error("The UID in your Firestore document does not match your Authentication UID.");
-}
-
-if(data.email && data.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-await signOut(auth);
-throw new Error("The email in your Firestore document does not match your administrator email.");
+throw new Error(
+"Administrator verification failed. Check the UID, email and role in Firestore."
+);
 }
 
 adminUser=user;
@@ -384,9 +399,12 @@ setText("loginMessage",e.message);
 }
 };
 
-$("logoutButton").onclick=()=>signOut(auth);
+$("logoutButton").onclick=async()=>{
+await signOut(auth);
+};
 
 onAuthStateChanged(auth,async user=>{
+
 if(!user){
 adminUser=null;
 $("dashboard").classList.add("hidden");
