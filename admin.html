@@ -40,11 +40,7 @@ font-weight:700;
 cursor:pointer
 }
 
-button:disabled{
-opacity:.55;
-cursor:not-allowed
-}
-
+button:disabled{opacity:.55;cursor:not-allowed}
 .secondary{background:#e9eaf7;color:#39327f}
 .success{background:var(--green)}
 .danger{background:var(--red)}
@@ -83,7 +79,6 @@ box-shadow:0 3px 14px #17203308
 
 .login{max-width:430px;margin:55px auto}
 .login h2{margin-top:0}
-
 .field{margin:12px 0}
 
 .field label{
@@ -113,18 +108,8 @@ margin-bottom:16px
 }
 
 .stat{margin:0}
-
-.stat span{
-display:block;
-color:var(--muted);
-font-size:12px
-}
-
-.stat strong{
-display:block;
-font-size:24px;
-margin-top:7px
-}
+.stat span{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:24px;margin-top:7px}
 
 .tabs{
 display:flex;
@@ -139,10 +124,7 @@ background:#e6e8f1;
 color:#343b4b
 }
 
-.tabs button.active{
-background:var(--primary);
-color:white
-}
+.tabs button.active{background:var(--primary);color:white}
 
 .toolbar{
 display:flex;
@@ -156,7 +138,6 @@ margin:12px 0
 
 h2{font-size:19px;margin:0 0 12px}
 h3{font-size:16px;margin:0 0 9px}
-
 .muted{color:var(--muted);font-size:13px}
 
 .item{
@@ -174,10 +155,7 @@ gap:10px;
 flex-wrap:wrap
 }
 
-.item p{
-margin:7px 0;
-overflow-wrap:anywhere
-}
+.item p{margin:7px 0;overflow-wrap:anywhere}
 
 .actions{
 display:flex;
@@ -198,14 +176,9 @@ color:#455064
 
 .badge.pending{background:#fff0d4;color:#8b5b08}
 .badge.approved,.badge.paid,.badge.completed,.badge.active{
-background:#dff5e9;
-color:#11633c
+background:#dff5e9;color:#11633c
 }
-
-.badge.rejected,.badge.inactive{
-background:#ffe4e7;
-color:#a32636
-}
+.badge.rejected,.badge.inactive{background:#ffe4e7;color:#a32636}
 
 .proof{
 max-width:240px;
@@ -217,11 +190,7 @@ border-radius:8px;
 margin-top:8px
 }
 
-.empty{
-padding:25px;
-text-align:center;
-color:var(--muted)
-}
+.empty{padding:25px;text-align:center;color:var(--muted)}
 
 .grid2{
 display:grid;
@@ -249,9 +218,14 @@ padding:15px;
 margin:12px 0
 }
 
-.promotion-box input{
-background:white;
-font-weight:600
+.promotion-link{
+display:block;
+overflow-wrap:anywhere;
+padding:10px;
+border-radius:8px;
+background:#f5f6fa;
+border:1px solid var(--line);
+margin-top:8px
 }
 
 .referral-title{
@@ -276,16 +250,12 @@ header h1{font-size:18px}
 <h1>StoryVerse Admin Dashboard</h1>
 <p id="adminIdentity">Sign in with your administrator account</p>
 </div>
-
-<button id="logoutBtn" class="danger hidden" type="button">
-Log out
-</button>
+<button id="logoutBtn" class="danger hidden" type="button">Log out</button>
 </header>
 
 <main>
 
 <section id="loginPanel" class="panel login">
-
 <h2>Admin Login</h2>
 
 <div class="notice">
@@ -293,7 +263,6 @@ Sign in using your own Firebase administrator email and password.
 </div>
 
 <form id="loginForm">
-
 <div class="field">
 <label for="email">Admin email</label>
 <input id="email" type="email" autocomplete="username" required>
@@ -304,14 +273,10 @@ Sign in using your own Firebase administrator email and password.
 <input id="password" type="password" autocomplete="current-password" required>
 </div>
 
-<button type="submit" style="width:100%">
-Sign in
-</button>
-
+<button type="submit" style="width:100%">Sign in</button>
 </form>
 
 <p id="loginMessage" class="muted"></p>
-
 </section>
 
 <section id="dashboard" class="hidden">
@@ -319,7 +284,6 @@ Sign in
 <div id="globalMessage" class="notice hidden"></div>
 
 <div class="stats">
-
 <div class="stat">
 <span>Registered users</span>
 <strong id="statUsers">0</strong>
@@ -344,11 +308,9 @@ Sign in
 <span>Pending withdrawals</span>
 <strong id="statWithdrawals">0</strong>
 </div>
-
 </div>
 
 <nav class="tabs">
-
 <button class="active" data-tab="users">Users</button>
 <button data-tab="tasks">Tasks</button>
 <button data-tab="proofs">Task proofs</button>
@@ -356,13 +318,10 @@ Sign in
 <button data-tab="promotions">Promotions</button>
 <button data-tab="withdrawals">Withdrawals</button>
 <button data-tab="notifications">Notifications & warnings</button>
-
 </nav>
 
 <!-- USERS -->
-
 <section id="tab-users" class="panel tab-panel">
-
 <h2>Registered users</h2>
 
 <div class="toolbar">
@@ -371,21 +330,16 @@ Sign in
 </div>
 
 <div id="usersList"></div>
-
 </section>
 
 <!-- TASKS -->
-
 <section id="tab-tasks" class="panel tab-panel hidden">
 
 <div id="ownerTaskControls">
-
 <h2>Create a task</h2>
 
 <form id="taskForm">
-
 <div class="grid2">
-
 <div class="field">
 <label>Task title</label>
 <input id="taskTitle" required maxlength="100">
@@ -395,7 +349,6 @@ Sign in
 <label>Reward (₦)</label>
 <input id="taskReward" type="number" min="1" required>
 </div>
-
 </div>
 
 <div class="field">
@@ -409,29 +362,22 @@ Sign in
 </div>
 
 <button type="submit">Create task</button>
-
 </form>
 
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-
 </div>
 
 <h2>Existing tasks</h2>
 <div id="tasksList"></div>
-
 </section>
 
 <!-- TASK PROOFS -->
-
 <section id="tab-proofs" class="panel tab-panel hidden">
-
 <h2>Task proof submissions</h2>
 <div id="proofsList"></div>
-
 </section>
 
 <!-- REFERRALS -->
-
 <section id="tab-referrals" class="panel tab-panel hidden">
 
 <h2>Referral Management</h2>
@@ -441,15 +387,11 @@ See who referred each new user. Approving a valid referral automatically credits
 </div>
 
 <div class="field" id="bonusControl" style="max-width:260px">
-
 <label for="referralBonus">Referral bonus (₦)</label>
-
 <input id="referralBonus" type="number" min="0" step="1" value="200">
-
 </div>
 
 <div class="stats">
-
 <div class="stat">
 <span>Total referrals</span>
 <strong id="totalReferrals">0</strong>
@@ -464,81 +406,70 @@ See who referred each new user. Approving a valid referral automatically credits
 <span>Pending referrals</span>
 <strong id="pendingReferrals">0</strong>
 </div>
-
 </div>
 
 <div id="referralsList"></div>
-
 </section>
 
 <!-- PROMOTIONS -->
-
 <section id="tab-promotions" class="panel tab-panel hidden">
 
-<h2>My Promotion Link</h2>
+<h2>Users' Promotion Links</h2>
 
 <div class="notice">
-Copy your personal StoryVerse referral link and share it with people.
-Registrations made through this link can be recorded as your referrals once the user registration page is connected.
+These are links submitted by registered users who want their links promoted.
+Approve a user's payment first. Once approved, you can copy that user's link and share it on WhatsApp, Facebook, Telegram and other platforms.
 </div>
 
 <div class="promotion-box">
+<h3>Copy all approved promotion links</h3>
+<p class="muted">
+This copies every approved user's submitted link, one link per line.
+</p>
 
-<div class="field">
-<label>Your Promotion Link</label>
-
-<input
-id="adminPromotionLink"
-type="text"
-readonly
-placeholder="Your promotion link will appear here"
->
-</div>
-
-<div class="actions">
-
-<button type="button" id="copyPromotionLink">
-COPY PROMOTION LINK
+<button type="button" class="success" id="copyAllApprovedLinks">
+COPY ALL APPROVED LINKS
 </button>
 
-<button type="button" class="success" id="sharePromotionLink">
-SHARE LINK
-</button>
-
+<p id="copyAllMessage" class="muted"></p>
 </div>
 
-<p id="promotionLinkMessage" class="muted"></p>
-
+<div class="stats">
+<div class="stat">
+<span>Total promotion orders</span>
+<strong id="totalPromotionOrders">0</strong>
 </div>
 
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<div class="stat">
+<span>Approved payments</span>
+<strong id="approvedPromotionOrders">0</strong>
+</div>
+
+<div class="stat">
+<span>Pending payments</span>
+<strong id="pendingPromotionOrders">0</strong>
+</div>
+</div>
 
 <h2>Promotion Orders</h2>
-
 <div id="promotionsList"></div>
 
 </section>
 
 <!-- WITHDRAWALS -->
-
 <section id="tab-withdrawals" class="panel tab-panel hidden">
-
 <h2>Withdrawal requests</h2>
 <div id="withdrawalsList"></div>
-
 </section>
 
 <!-- NOTIFICATIONS -->
-
 <section id="tab-notifications" class="panel tab-panel hidden">
 
 <h2>Send a notification or warning</h2>
 
 <form id="notificationForm">
-
 <div class="field">
 <label>Select user</label>
-
 <select id="noticeUser" required>
 <option value="">Choose a user</option>
 </select>
@@ -551,7 +482,6 @@ SHARE LINK
 
 <div class="field">
 <label>Message type</label>
-
 <select id="noticeType">
 <option value="notification">Normal notification</option>
 <option value="warning">Admin warning</option>
@@ -560,20 +490,16 @@ SHARE LINK
 
 <div class="field">
 <label>Message</label>
-
 <textarea id="noticeMessage" required maxlength="1500"></textarea>
 </div>
 
 <button type="submit">Send message</button>
-
 </form>
 
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
 
 <h2>Recently sent messages</h2>
-
 <div id="notificationsList"></div>
-
 </section>
 
 </section>
@@ -609,25 +535,15 @@ from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 /* FIREBASE CONFIG */
 
 const firebaseConfig = {
-
 apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
-
 authDomain:"story-verse-earnig.firebaseapp.com",
-
 databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
-
 projectId:"story-verse-earnig",
-
 storageBucket:"story-verse-earnig.firebasestorage.app",
-
 messagingSenderId:"650131396615",
-
 appId:"1:650131396615:web:23c26a565e1ff80b8db2a2",
-
 measurementId:"G-VZK1086E70"
-
 };
-
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -658,7 +574,6 @@ const ADMIN_EMAIL="storyverseinternational@gmail.com";
 const ASSISTANT_UID="zFBJTlcuECPpj4CMFIiMmPl1vDY2";
 const ASSISTANT_EMAIL="ej4144553@gmail.com";
 
-
 const isOwner=()=>currentRole==="owner";
 const isAssistant=()=>currentRole==="assistant";
 
@@ -666,172 +581,141 @@ const isAssistant=()=>currentRole==="assistant";
 /* HELPERS */
 
 function esc(value){
-
 return String(value??"").replace(/[&<>"']/g,ch=>({
-
 "&":"&amp;",
 "<":"&lt;",
 ">":"&gt;",
 '"':"&quot;",
 "'":"&#39;"
-
 }[ch]));
-
 }
-
 
 function money(value){
-
 return "₦"+Number(value||0).toLocaleString("en-NG");
-
 }
-
 
 function dateText(value){
-
 if(!value)return "Date unavailable";
-
 const d=value.toDate?value.toDate():new Date(value);
-
-return Number.isNaN(d.getTime())?
-"Date unavailable":
-d.toLocaleString();
-
+return Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleString();
 }
-
 
 function toMillis(v){
-
 if(!v)return 0;
-
 if(v.toMillis)return v.toMillis();
-
 const n=new Date(v).getTime();
-
 return Number.isNaN(n)?0:n;
-
 }
-
 
 function statusBadge(value){
-
 const s=String(value||"Pending");
-
 return `<span class="badge ${esc(s.toLowerCase())}">${esc(s)}</span>`;
-
 }
-
 
 function showMessage(message,isError=false){
-
 const box=$("globalMessage");
-
 box.textContent=message;
-
 box.className="notice "+(isError?"error":"ok");
-
 box.classList.remove("hidden");
-
 window.scrollTo({top:0,behavior:"smooth"});
-
 setTimeout(()=>box.classList.add("hidden"),6000);
-
 }
-
 
 function setLoginMessage(message,isError=false){
-
 $("loginMessage").textContent=message;
-
 $("loginMessage").style.color=isError?"#b32636":"#687386";
-
 }
-
 
 function requireLogin(){
-
 if(!currentAdmin||!currentRole){
-
 throw new Error("Please sign in again.");
-
 }
-
 }
-
 
 function requireOwner(){
-
 requireLogin();
-
 if(!isOwner()){
-
 throw new Error("This action is reserved for the main administrator.");
-
 }
-
 }
-
 
 function userName(u){
-
-return u.displayName||
-u.name||
-u.fullName||
-u.email||
-u.uid||
-"Unknown user";
-
+return u.displayName||u.name||u.fullName||u.email||u.uid||"Unknown user";
 }
 
+function findUser(uid){
+return allUsers.find(u=>(u.uid||u.id)===uid);
+}
 
 function safeImage(data,alt){
-
 if(typeof data!=="string"||!data.startsWith("data:image/"))return "";
-
 return `<img class="proof" src="${esc(data)}" alt="${esc(alt)}" loading="lazy">`;
+}
 
+/* SAFE PROMOTION URL */
+
+function safePromotionUrl(value){
+try{
+const url=new URL(String(value||""));
+if(url.protocol!=="https:"&&url.protocol!=="http:")return "";
+return url.href;
+}catch(e){
+return "";
+}
+}
+
+/* CLIPBOARD HELPER - ANDROID COMPATIBLE */
+
+async function copyText(text){
+if(!text)throw new Error("There is nothing to copy.");
+
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(text);
+return;
+}
+
+const textarea=document.createElement("textarea");
+textarea.value=text;
+textarea.style.position="fixed";
+textarea.style.left="-9999px";
+textarea.style.top="0";
+document.body.appendChild(textarea);
+textarea.focus();
+textarea.select();
+
+const copied=document.execCommand("copy");
+textarea.remove();
+
+if(!copied){
+throw new Error("Copy failed. Please copy the link manually.");
+}
 }
 
 
 /* LOGIN */
 
 $("loginForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 setLoginMessage("Signing in...");
 
 try{
-
 await signInWithEmailAndPassword(
 auth,
 $("email").value.trim(),
 $("password").value
 );
-
 }catch(err){
-
 setLoginMessage(err.message||"Login failed.",true);
-
 }
-
 });
-
 
 $("logoutBtn").addEventListener("click",async()=>{
-
 try{
-
 await signOut(auth);
-
 }catch(e){
-
 showMessage(e.message,true);
-
 }
-
 });
-
 
 onAuthStateChanged(auth,async user=>{
 
@@ -839,41 +723,25 @@ currentAdmin=null;
 currentRole=null;
 
 if(!user){
-
 $("loginPanel").classList.remove("hidden");
 $("dashboard").classList.add("hidden");
 $("logoutBtn").classList.add("hidden");
-
-$("adminIdentity").textContent=
-"Sign in with your administrator account";
-
+$("adminIdentity").textContent="Sign in with your administrator account";
 return;
-
 }
 
 const email=(user.email||"").toLowerCase();
 
 if(user.uid===ADMIN_UID&&email===ADMIN_EMAIL){
-
 currentAdmin=user;
 currentRole="owner";
-
 }else if(user.uid===ASSISTANT_UID&&email===ASSISTANT_EMAIL){
-
 currentAdmin=user;
 currentRole="assistant";
-
 }else{
-
 await signOut(auth);
-
-setLoginMessage(
-"This account is not authorised to access StoryVerse Admin.",
-true
-);
-
+setLoginMessage("This account is not authorised to access StoryVerse Admin.",true);
 return;
-
 }
 
 $("loginPanel").classList.add("hidden");
@@ -887,24 +755,16 @@ $("adminIdentity").textContent=
 applyRolePermissions();
 
 try{
-
 await loadAllData();
-
 }catch(err){
-
 showMessage("Could not load dashboard: "+err.message,true);
-
 }
 
 });
 
-
 function applyRolePermissions(){
-
 $("ownerTaskControls").classList.toggle("hidden",!isOwner());
-
 $("bonusControl").classList.toggle("hidden",!isOwner());
-
 }
 
 
@@ -925,9 +785,7 @@ const names=[
 ];
 
 const results=await Promise.all(
-
 names.map(name=>getDocs(collection(db,name)))
-
 );
 
 [
@@ -943,138 +801,14 @@ snap.docs.map(d=>({id:d.id,...d.data()}))
 );
 
 allUsers.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
-
 allProofs.sort((a,b)=>toMillis(b.submittedAt)-toMillis(a.submittedAt));
-
 allReferrals.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
-
 allPromotions.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
-
 allWithdrawals.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
-
 allNotifications.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
 
 renderAll();
-
 }
-
-
-/* PERSONAL PROMOTION LINK */
-
-function generateAdminPromotionLink(){
-
-if(!currentAdmin)return;
-
-const adminUser=allUsers.find(u=>
-(u.uid||u.id)===currentAdmin.uid
-);
-
-const referralCode=adminUser?.referralCode;
-
-if(!referralCode){
-
-$("adminPromotionLink").value="";
-
-$("promotionLinkMessage").textContent=
-"Your admin account needs a referralCode in its users document before generating a working referral link.";
-
-return;
-
-}
-
-/*
-Uses the directory containing this admin page.
-This assumes index.html and admin.html are in the same website folder.
-*/
-
-const base=new URL("./",window.location.href);
-
-base.searchParams.set("ref",referralCode);
-
-$("adminPromotionLink").value=base.href;
-
-$("promotionLinkMessage").textContent=
-"Your personal referral link is ready.";
-
-}
-
-
-$("copyPromotionLink").addEventListener("click",async()=>{
-
-const link=$("adminPromotionLink").value;
-
-if(!link){
-
-showMessage("Your referral link is not ready. Check your admin referral code.",true);
-
-return;
-
-}
-
-try{
-
-await navigator.clipboard.writeText(link);
-
-$("promotionLinkMessage").textContent=
-"Promotion link copied successfully!";
-
-}catch(error){
-
-$("adminPromotionLink").select();
-
-$("promotionLinkMessage").textContent=
-"Select and copy the link manually.";
-
-}
-
-});
-
-
-$("sharePromotionLink").addEventListener("click",async()=>{
-
-const link=$("adminPromotionLink").value;
-
-if(!link){
-
-showMessage("Your promotion link is not ready.",true);
-
-return;
-
-}
-
-if(navigator.share){
-
-try{
-
-await navigator.share({
-
-title:"StoryVerse Promotion & Earning Hub",
-
-text:"Join StoryVerse and start earning!",
-
-url:link
-
-});
-
-}catch(error){}
-
-}else{
-
-try{
-
-await navigator.clipboard.writeText(link);
-
-showMessage("Promotion link copied. You can now share it.");
-
-}catch(error){
-
-showMessage("Unable to copy link.",true);
-
-}
-
-}
-
-});
 
 
 /* RENDER ALL */
@@ -1103,6 +837,14 @@ allReferrals.filter(x=>x.status==="Approved").length;
 $("pendingReferrals").textContent=
 allReferrals.filter(x=>x.status==="Pending"&&!x.credited).length;
 
+$("totalPromotionOrders").textContent=allPromotions.length;
+
+$("approvedPromotionOrders").textContent=
+allPromotions.filter(x=>x.paymentStatus==="Approved").length;
+
+$("pendingPromotionOrders").textContent=
+allPromotions.filter(x=>x.paymentStatus==="Pending").length;
+
 renderUsers();
 renderTasks();
 renderProofs();
@@ -1110,30 +852,17 @@ renderReferrals();
 renderPromotions();
 renderWithdrawals();
 renderNotifications();
-
 fillUserSelect();
-
-generateAdminPromotionLink();
-
 }
-
 
 $("refreshBtn").addEventListener("click",async()=>{
-
 try{
-
 await loadAllData();
-
 showMessage("Dashboard data refreshed.");
-
 }catch(e){
-
 showMessage(e.message,true);
-
 }
-
 });
-
 
 $("userSearch").addEventListener("input",renderUsers);
 
@@ -1145,67 +874,51 @@ function renderUsers(){
 const term=$("userSearch").value.trim().toLowerCase();
 
 const list=allUsers.filter(u=>
-
 [u.email,u.name,u.fullName,u.uid,u.referralCode]
 .some(v=>String(v||"").toLowerCase().includes(term))
-
 );
 
 $("usersList").innerHTML=list.length?list.map(u=>`
 
 <article class="item">
-
 <div class="item-top">
-
 <strong>${esc(userName(u))}</strong>
-
 ${statusBadge(u.role||"user")}
-
 </div>
 
 <p><b>Email:</b> ${esc(u.email||"Not provided")}</p>
-
 <p><b>UID:</b> ${esc(u.uid||u.id)}</p>
-
 <p><b>Balance:</b> ${money(u.balance)}</p>
-
 <p><b>Referral code:</b> ${esc(u.referralCode||"—")}</p>
-
 <p><b>Registered:</b> ${dateText(u.createdAt)}</p>
-
 </article>
 
 `).join(""):`<div class="empty">No users found.</div>`;
-
 }
 
 
 /* CREATE TASK */
 
 $("taskForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
 
 try{
-
 requireOwner();
 
 const title=$("taskTitle").value.trim();
-
 const description=$("taskDescription").value.trim();
-
 const reward=Number($("taskReward").value);
-
 const link=$("taskLink").value.trim();
 
 if(!title||!description||!Number.isFinite(reward)||reward<=0){
-
 return showMessage("Enter valid task information.",true);
+}
 
+if(link&&!safePromotionUrl(link)){
+return showMessage("Enter a valid HTTP or HTTPS task link.",true);
 }
 
 await addDoc(collection(db,"tasks"),{
-
 title,
 description,
 reward,
@@ -1213,21 +926,15 @@ link,
 active:true,
 createdAt:serverTimestamp(),
 createdBy:currentAdmin.uid
-
 });
 
 e.target.reset();
-
 await loadAllData();
-
 showMessage("Task created successfully.");
 
 }catch(err){
-
 showMessage(err.message,true);
-
 }
-
 });
 
 
@@ -1238,50 +945,35 @@ function renderTasks(){
 $("tasksList").innerHTML=allTasks.length?allTasks.map(t=>`
 
 <article class="item">
-
 <div class="item-top">
-
 <strong>${esc(t.title||"Untitled task")}</strong>
-
 ${statusBadge(t.active===false?"Inactive":"Active")}
-
 </div>
 
 <p>${esc(t.description||"")}</p>
-
 <p><b>Reward:</b> ${money(t.reward)}</p>
 
-${t.link?`<p><a href="${esc(t.link)}" target="_blank" rel="noopener">Open task link</a></p>`:""}
+${t.link?`<p><a href="${esc(safePromotionUrl(t.link))}" target="_blank" rel="noopener">Open task link</a></p>`:""}
 
 ${isOwner()?`
-
 <div class="actions">
-
 <button class="small warning"
 data-action="toggle-task"
 data-id="${esc(t.id)}"
 data-active="${t.active===false?"true":"false"}">
-
 ${t.active===false?"Activate":"Deactivate"}
-
 </button>
 
 <button class="small danger"
 data-action="delete-task"
 data-id="${esc(t.id)}">
-
 Delete task
-
 </button>
-
 </div>
-
 `:""}
-
 </article>
 
 `).join(""):`<div class="empty">No tasks created yet.</div>`;
-
 }
 
 
@@ -1292,13 +984,9 @@ function renderProofs(){
 $("proofsList").innerHTML=allProofs.length?allProofs.map(p=>`
 
 <article class="item">
-
 <div class="item-top">
-
 <strong>${esc(p.taskTitle||"Task submission")}</strong>
-
 ${statusBadge(p.status)}
-
 </div>
 
 <p>
@@ -1308,37 +996,26 @@ ${statusBadge(p.status)}
 </p>
 
 ${p.proofText?`<p><b>Proof:</b> ${esc(p.proofText)}</p>`:""}
-
 ${safeImage(p.proofImage,"Task proof")}
 
 ${isOwner()&&p.status==="Pending"?`
-
 <div class="actions">
-
 <button class="small success"
 data-action="approve-proof"
 data-id="${esc(p.id)}">
-
 Approve & credit
-
 </button>
 
 <button class="small danger"
 data-action="reject-proof"
 data-id="${esc(p.id)}">
-
 Reject
-
 </button>
-
 </div>
-
 `:""}
-
 </article>
 
 `).join(""):`<div class="empty">No task submissions yet.</div>`;
-
 }
 
 
@@ -1349,23 +1026,16 @@ requireOwner();
 await runTransaction(db,async tx=>{
 
 const subRef=doc(db,"taskSubmissions",id);
-
 const subSnap=await tx.get(subRef);
 
 if(!subSnap.exists())throw new Error("Submission not found.");
 
 const s=subSnap.data();
 
-if(s.status!=="Pending"){
-
-throw new Error("Submission already processed.");
-
-}
-
+if(s.status!=="Pending")throw new Error("Submission already processed.");
 if(!s.uid)throw new Error("Submission has no user UID.");
 
 const userRef=doc(db,"users",s.uid);
-
 const userSnap=await tx.get(userRef);
 
 if(!userSnap.exists())throw new Error("User not found.");
@@ -1373,28 +1043,21 @@ if(!userSnap.exists())throw new Error("User not found.");
 const reward=Number(s.reward||0);
 
 if(!Number.isFinite(reward)||reward<=0){
-
 throw new Error("Invalid reward.");
-
 }
 
 tx.update(userRef,{
-
 balance:Number(userSnap.data().balance||0)+reward
-
 });
 
 tx.update(subRef,{
-
 status:"Approved",
 credited:true,
 approvedAt:serverTimestamp(),
 approvedBy:currentAdmin.uid
-
 });
 
 });
-
 }
 
 
@@ -1406,47 +1069,28 @@ $("referralsList").innerHTML=allReferrals.length?
 
 allReferrals.map(r=>{
 
-const referrer=allUsers.find(u=>
-(u.uid||u.id)===r.referrerUid
-);
-
-const referred=allUsers.find(u=>
-(u.uid||u.id)===r.referredUid
-);
+const referrer=findUser(r.referrerUid);
+const referred=findUser(r.referredUid);
 
 return `
-
 <article class="item">
 
 <div class="item-top">
-
 <strong>
-${esc(userName(referred||{
-email:r.referredEmail,
-uid:r.referredUid
-}))}
+${esc(userName(referred||{email:r.referredEmail,uid:r.referredUid}))}
 </strong>
-
 ${statusBadge(r.status)}
-
 </div>
 
 <p class="referral-title">PERSON WHO REFERRED</p>
 
 <p>
-
 <b>Name:</b>
-${esc(userName(referrer||{
-email:r.referrerEmail,
-uid:r.referrerUid
-}))}<br>
-
+${esc(userName(referrer||{email:r.referrerEmail,uid:r.referrerUid}))}<br>
 <b>Email:</b>
 ${esc(r.referrerEmail||referrer?.email||"Unknown")}<br>
-
 <b>UID:</b>
 ${esc(r.referrerUid||"Unknown")}
-
 </p>
 
 <hr style="border:0;border-top:1px solid var(--line)">
@@ -1454,73 +1098,45 @@ ${esc(r.referrerUid||"Unknown")}
 <p class="referral-title">NEWLY REGISTERED USER</p>
 
 <p>
-
 <b>Name:</b>
-${esc(userName(referred||{
-email:r.referredEmail,
-uid:r.referredUid
-}))}<br>
-
+${esc(userName(referred||{email:r.referredEmail,uid:r.referredUid}))}<br>
 <b>Email:</b>
 ${esc(r.referredEmail||referred?.email||"Unknown")}<br>
-
 <b>UID:</b>
 ${esc(r.referredUid||"Unknown")}
-
 </p>
 
 <hr style="border:0;border-top:1px solid var(--line)">
 
 <p>
-
-<b>Referral code:</b>
-${esc(r.referrerCode||"—")}<br>
-
-<b>Bonus:</b>
-${money(r.bonus??200)}<br>
-
-<b>Registration date:</b>
-${dateText(r.createdAt)}<br>
-
-<b>Credited:</b>
-${r.credited?"YES":"NO"}
-
+<b>Referral code:</b> ${esc(r.referrerCode||"—")}<br>
+<b>Bonus:</b> ${money(r.bonus??200)}<br>
+<b>Registration date:</b> ${dateText(r.createdAt)}<br>
+<b>Credited:</b> ${r.credited?"YES":"NO"}
 </p>
 
 ${isOwner()&&r.status==="Pending"&&!r.credited?`
-
 <div class="actions">
-
-<button
-class="small success"
+<button class="small success"
 data-action="approve-referral"
 data-id="${esc(r.id)}">
-
 APPROVE & CREDIT REFERRER
-
 </button>
 
-<button
-class="small danger"
+<button class="small danger"
 data-action="reject-referral"
 data-id="${esc(r.id)}">
-
 REJECT REFERRAL
-
 </button>
-
 </div>
-
 `:""}
 
 </article>
-
 `;
 
 }).join("")
 
 :`<div class="empty">No referrals found.</div>`;
-
 }
 
 
@@ -1533,73 +1149,48 @@ requireOwner();
 const bonus=Number($("referralBonus").value);
 
 if(!Number.isFinite(bonus)||bonus<0){
-
 throw new Error("Enter a valid referral bonus.");
-
 }
 
 await runTransaction(db,async tx=>{
 
 const refRef=doc(db,"referrals",id);
-
 const refSnap=await tx.get(refRef);
 
-if(!refSnap.exists()){
-
-throw new Error("Referral not found.");
-
-}
+if(!refSnap.exists())throw new Error("Referral not found.");
 
 const r=refSnap.data();
 
 if(r.status!=="Pending"||r.credited){
-
 throw new Error("This referral has already been processed.");
-
 }
 
-if(!r.referrerUid){
-
-throw new Error("Referral has no referrer UID.");
-
-}
+if(!r.referrerUid)throw new Error("Referral has no referrer UID.");
 
 if(r.referredUid===r.referrerUid){
-
 throw new Error("A user cannot refer themselves.");
-
 }
 
 const userRef=doc(db,"users",r.referrerUid);
-
 const userSnap=await tx.get(userRef);
 
-if(!userSnap.exists()){
-
-throw new Error("Referrer account was not found.");
-
-}
+if(!userSnap.exists())throw new Error("Referrer account was not found.");
 
 const currentBalance=Number(userSnap.data().balance||0);
 
 tx.update(userRef,{
-
 balance:currentBalance+bonus
-
 });
 
 tx.update(refRef,{
-
 status:"Approved",
 credited:true,
 bonus:bonus,
 approvedAt:serverTimestamp(),
 approvedBy:currentAdmin.uid
-
 });
 
 });
-
 }
 
 
@@ -1607,82 +1198,133 @@ approvedBy:currentAdmin.uid
 
 function renderPromotions(){
 
-$("promotionsList").innerHTML=allPromotions.length?allPromotions.map(o=>`
+const approvedLinks=allPromotions.filter(o=>
+o.paymentStatus==="Approved"&&safePromotionUrl(o.promotionLink)
+);
 
+$("copyAllApprovedLinks").disabled=approvedLinks.length===0;
+
+$("promotionsList").innerHTML=allPromotions.length?
+allPromotions.map(o=>{
+
+const user=findUser(o.uid);
+const submittedLink=safePromotionUrl(o.promotionLink);
+
+const displayName=
+o.name||
+o.fullName||
+user?.displayName||
+user?.name||
+user?.fullName||
+o.email||
+user?.email||
+o.uid||
+"Unknown user";
+
+const displayEmail=o.email||user?.email||"Not provided";
+
+return `
 <article class="item">
 
 <div class="item-top">
-
 <strong>${esc(o.promotionType||"Promotion order")}</strong>
-
 ${statusBadge(o.paymentStatus)}
-
 </div>
 
 <p>
-
-<b>User:</b> ${esc(o.email||o.uid||"Unknown")}<br>
-
-<b>Amount:</b> ${money(o.amount)}<br>
-
+<b>Customer name:</b> ${esc(displayName)}<br>
+<b>Email:</b> ${esc(displayEmail)}<br>
+<b>UID:</b> ${esc(o.uid||"Not provided")}<br>
+<b>Amount paid:</b> ${money(o.amount)}<br>
 <b>Promotion status:</b> ${esc(o.promotionStatus||"Pending")}<br>
-
-<b>Link:</b>
-${o.promotionLink?`<a href="${esc(o.promotionLink)}" target="_blank" rel="noopener">Open submitted link</a>`:"—"}<br>
-
 <b>Submitted:</b> ${dateText(o.createdAt)}
-
 </p>
 
-${o.paymentProofNote?`<p><b>Payment note:</b> ${esc(o.paymentProofNote)}</p>`:""}
+<p><b>Submitted promotion link:</b></p>
+
+${submittedLink?
+`<a class="promotion-link" href="${esc(submittedLink)}" target="_blank" rel="noopener">${esc(submittedLink)}</a>`:
+`<p class="muted">No valid promotion link was submitted.</p>`
+}
+
+${o.paymentProofNote?
+`<p><b>Payment note:</b> ${esc(o.paymentProofNote)}</p>`:""}
 
 ${safeImage(o.paymentProof,"Promotion payment proof")}
 
-${isOwner()?`
-
 <div class="actions">
 
-${o.paymentStatus==="Pending"?`
+${o.paymentStatus==="Approved"&&submittedLink?`
+<button type="button"
+class="small success"
+data-action="copy-promotion-link"
+data-id="${esc(o.id)}">
+COPY PROMOTION LINK
+</button>
+`:""}
 
+${isOwner()&&o.paymentStatus==="Pending"?`
 <button class="small success"
 data-action="approve-promotion"
 data-id="${esc(o.id)}">
-
 Approve payment
-
 </button>
 
 <button class="small danger"
 data-action="reject-promotion"
 data-id="${esc(o.id)}">
-
 Reject payment
-
 </button>
-
 `:""}
 
-${o.paymentStatus==="Approved"&&o.promotionStatus!=="Completed"?`
-
+${isOwner()&&o.paymentStatus==="Approved"&&o.promotionStatus!=="Completed"?`
 <button class="small success"
 data-action="complete-promotion"
 data-id="${esc(o.id)}">
-
 Mark completed
-
 </button>
-
 `:""}
 
 </div>
 
-`:""}
-
 </article>
+`;
 
-`).join(""):`<div class="empty">No promotion orders yet.</div>`;
+}).join(""):
+`<div class="empty">No promotion orders yet.</div>`;
+}
+
+
+/* COPY ALL APPROVED USER LINKS */
+
+$("copyAllApprovedLinks").addEventListener("click",async()=>{
+
+try{
+
+const links=allPromotions
+.filter(o=>o.paymentStatus==="Approved")
+.map(o=>safePromotionUrl(o.promotionLink))
+.filter(Boolean);
+
+if(!links.length){
+showMessage("There are no approved promotion links to copy.",true);
+return;
+}
+
+await copyText(links.join("\n"));
+
+$("copyAllMessage").textContent=
+links.length+" approved promotion link(s) copied successfully.";
+
+showMessage("All approved promotion links copied successfully.");
+
+}catch(err){
+
+showMessage("Could not copy links: "+err.message,true);
 
 }
+
+});
 
 
 /* WITHDRAWALS */
@@ -1694,55 +1336,37 @@ $("withdrawalsList").innerHTML=allWithdrawals.length?allWithdrawals.map(w=>`
 <article class="item">
 
 <div class="item-top">
-
 <strong>${esc(w.email||w.uid||"Withdrawal")}</strong>
-
 ${statusBadge(w.status)}
-
 </div>
 
 <p>
-
 <b>Amount:</b> ${money(w.amount)}<br>
-
 <b>Bank:</b> ${esc(w.bankName||"—")}<br>
-
 <b>Account number:</b> ${esc(w.accountNumber||"—")}<br>
-
 <b>Account name:</b> ${esc(w.accountName||"—")}<br>
-
 <b>Requested:</b> ${dateText(w.createdAt)}
-
 </p>
 
 ${isOwner()&&w.status==="Pending"?`
-
 <div class="actions">
-
 <button class="small success"
 data-action="pay-withdrawal"
 data-id="${esc(w.id)}">
-
 Mark paid & deduct balance
-
 </button>
 
 <button class="small danger"
 data-action="reject-withdrawal"
 data-id="${esc(w.id)}">
-
 Reject request
-
 </button>
-
 </div>
-
 `:""}
 
 </article>
 
 `).join(""):`<div class="empty">No withdrawal requests yet.</div>`;
-
 }
 
 
@@ -1753,7 +1377,6 @@ requireOwner();
 await runTransaction(db,async tx=>{
 
 const wRef=doc(db,"withdrawals",id);
-
 const wSnap=await tx.get(wRef);
 
 if(!wSnap.exists())throw new Error("Withdrawal not found.");
@@ -1761,21 +1384,16 @@ if(!wSnap.exists())throw new Error("Withdrawal not found.");
 const w=wSnap.data();
 
 if(w.status!=="Pending"){
-
 throw new Error("Withdrawal already processed.");
-
 }
 
 const amount=Number(w.amount);
 
 if(!Number.isFinite(amount)||amount<=0){
-
 throw new Error("Invalid withdrawal amount.");
-
 }
 
 const uRef=doc(db,"users",w.uid);
-
 const uSnap=await tx.get(uRef);
 
 if(!uSnap.exists())throw new Error("User not found.");
@@ -1783,23 +1401,18 @@ if(!uSnap.exists())throw new Error("User not found.");
 const balance=Number(uSnap.data().balance||0);
 
 if(balance<amount){
-
 throw new Error("Insufficient user balance.");
-
 }
 
 tx.update(uRef,{balance:balance-amount});
 
 tx.update(wRef,{
-
 status:"Paid",
 paidAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 });
-
 }
 
 
@@ -1812,43 +1425,29 @@ $("notificationsList").innerHTML=allNotifications.slice(0,100).map(n=>`
 <article class="item">
 
 <div class="item-top">
-
 <strong>${esc(n.title||"Notification")}</strong>
-
 ${statusBadge(n.type||"notification")}
-
 </div>
 
 <p>
-
 <b>To:</b> ${esc(n.uid||"Unknown user")}<br>
-
 ${esc(n.message||"")}<br>
-
 <b>Sent:</b> ${dateText(n.createdAt)}
-
 </p>
 
 ${isOwner()?`
-
 <div class="actions">
-
 <button class="small danger"
 data-action="delete-notification"
 data-id="${esc(n.id)}">
-
 Delete message
-
 </button>
-
 </div>
-
 `:""}
 
 </article>
 
 `).join("")||`<div class="empty">No messages sent yet.</div>`;
-
 }
 
 
@@ -1857,7 +1456,6 @@ Delete message
 function fillUserSelect(){
 
 const select=$("noticeUser");
-
 const old=select.value;
 
 select.innerHTML=
@@ -1865,21 +1463,14 @@ select.innerHTML=
 allUsers
 .filter(u=>(u.uid||u.id)!==currentAdmin?.uid)
 .map(u=>`
-
 <option value="${esc(u.uid||u.id)}">
-
 ${esc(userName(u))} — ${esc(u.email||u.uid||u.id)}
-
 </option>
-
 `).join("");
 
 if(old&&allUsers.some(u=>(u.uid||u.id)===old)){
-
 select.value=old;
-
 }
-
 }
 
 
@@ -1899,13 +1490,10 @@ const message=$("noticeMessage").value.trim();
 const type=$("noticeType").value;
 
 if(!uid||!title||!message){
-
 return showMessage("Complete all notification fields.",true);
-
 }
 
 await addDoc(collection(db,"notifications"),{
-
 uid,
 title,
 message,
@@ -1913,19 +1501,14 @@ type,
 read:false,
 createdAt:serverTimestamp(),
 sentBy:currentAdmin.uid
-
 });
 
 e.target.reset();
-
 await loadAllData();
-
 showMessage("Message sent successfully.");
 
 }catch(err){
-
 showMessage(err.message,true);
-
 }
 
 });
@@ -1936,20 +1519,44 @@ showMessage(err.message,true);
 document.addEventListener("click",async e=>{
 
 const btn=e.target.closest("button[data-action]");
-
 if(!btn)return;
+
+const action=btn.dataset.action;
+const id=btn.dataset.id;
 
 try{
 
 requireLogin();
 
-const action=btn.dataset.action;
-const id=btn.dataset.id;
+/* Copying is available to authorised dashboard accounts. */
 
-if(!id)return;
+if(action==="copy-promotion-link"){
+
+const order=allPromotions.find(o=>o.id===id);
+
+if(!order)throw new Error("Promotion order not found.");
+
+if(order.paymentStatus!=="Approved"){
+throw new Error("This promotion payment has not been approved.");
+}
+
+const link=safePromotionUrl(order.promotionLink);
+
+if(!link)throw new Error("This order has no valid promotion link.");
+
+await copyText(link);
+
+btn.textContent="COPIED!";
+showMessage("User's promotion link copied successfully.");
+
+setTimeout(()=>{
+if(btn.isConnected)btn.textContent="COPY PROMOTION LINK";
+},2000);
+
+return;
+}
 
 const ownerActions=[
-
 "toggle-task",
 "delete-task",
 "approve-proof",
@@ -1962,22 +1569,20 @@ const ownerActions=[
 "pay-withdrawal",
 "reject-withdrawal",
 "delete-notification"
-
 ];
 
 if(ownerActions.includes(action))requireOwner();
+
+if(!id)return;
 
 if(!confirm(actionConfirmText(action)))return;
 
 btn.disabled=true;
 
-
 if(action==="toggle-task"){
 
 await updateDoc(doc(db,"tasks",id),{
-
 active:btn.dataset.active==="true"
-
 });
 
 }else if(action==="delete-task"){
@@ -1991,11 +1596,9 @@ await approveProof(id);
 }else if(action==="reject-proof"){
 
 await updateDoc(doc(db,"taskSubmissions",id),{
-
 status:"Rejected",
 rejectedAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 }else if(action==="approve-referral"){
@@ -2005,43 +1608,35 @@ await approveReferral(id);
 }else if(action==="reject-referral"){
 
 await updateDoc(doc(db,"referrals",id),{
-
 status:"Rejected",
 credited:false,
 rejectedAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 }else if(action==="approve-promotion"){
 
 await updateDoc(doc(db,"promotionOrders",id),{
-
 paymentStatus:"Approved",
 paymentApprovedAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 }else if(action==="reject-promotion"){
 
 await updateDoc(doc(db,"promotionOrders",id),{
-
 paymentStatus:"Rejected",
 promotionStatus:"Rejected",
 rejectedAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 }else if(action==="complete-promotion"){
 
 await updateDoc(doc(db,"promotionOrders",id),{
-
 promotionStatus:"Completed",
 completedAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 }else if(action==="pay-withdrawal"){
@@ -2051,11 +1646,9 @@ await payWithdrawal(id);
 }else if(action==="reject-withdrawal"){
 
 await updateDoc(doc(db,"withdrawals",id),{
-
 status:"Rejected",
 rejectedAt:serverTimestamp(),
 processedBy:currentAdmin.uid
-
 });
 
 }else if(action==="delete-notification"){
@@ -2065,13 +1658,11 @@ await deleteDoc(doc(db,"notifications",id));
 }
 
 await loadAllData();
-
 showMessage("Action completed successfully.");
 
 }catch(err){
 
 showMessage("Action failed: "+err.message,true);
-
 btn.disabled=false;
 
 }
@@ -2086,33 +1677,21 @@ function actionConfirmText(action){
 const messages={
 
 "toggle-task":"Change this task's active status?",
-
 "delete-task":"Delete this task?",
-
 "approve-proof":"Approve this proof and credit the user?",
-
 "reject-proof":"Reject this task proof?",
-
 "approve-referral":"Approve this referral and credit the referrer?",
-
 "reject-referral":"Reject this referral?",
-
 "approve-promotion":"Approve this promotion payment?",
-
 "reject-promotion":"Reject this promotion payment?",
-
 "complete-promotion":"Mark promotion completed?",
-
 "pay-withdrawal":"Confirm that you have actually paid this withdrawal? The amount will be deducted from the user's balance.",
-
 "reject-withdrawal":"Reject this withdrawal request?",
-
 "delete-notification":"Delete this notification?"
 
 };
 
 return messages[action]||"Continue?";
-
 }
 
 
@@ -2123,15 +1702,11 @@ document.querySelectorAll(".tabs button").forEach(button=>{
 button.addEventListener("click",()=>{
 
 document.querySelectorAll(".tabs button").forEach(b=>
-
 b.classList.toggle("active",b===button)
-
 );
 
 document.querySelectorAll(".tab-panel").forEach(p=>
-
 p.classList.add("hidden")
-
 );
 
 $("tab-"+button.dataset.tab).classList.remove("hidden");
@@ -2143,4 +1718,4 @@ $("tab-"+button.dataset.tab).classList.remove("hidden");
 </script>
 
 </body>
- </html>
+</html>
