@@ -1,0 +1,9 @@
+{
+  "appId": "com.storyverse.promotionhub",
+  "appName": "StoryVerse",
+  "webDir": "www",
+  "server": {
+    "url": "https://storyversetvearnhub-hue.github.io/Story-Verse-promotion-earning-hub/",
+    "cleartext": false
+  }
+}
