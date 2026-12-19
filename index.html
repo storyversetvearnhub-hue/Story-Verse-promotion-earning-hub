@@ -1,752 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-
-<title>StoryVerse Promotion & Earning Hub</title>
+<meta name="theme-color" content="#071b18">
+<title>StoryVerse | Promote • Earn • Grow</title>
 
 <style>
-
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
-font-family:Arial,sans-serif;
+:root{
+--bg:#f4f7f6;
+--dark:#071b18;
+--dark2:#0d2923;
+--green:#079669;
+--green2:#087c59;
+--light:#e8f7f0;
+--gold:#d9ad55;
+--white:#fff;
+--text:#172b25;
+--muted:#71817a;
+--border:#e4ece8;
+--red:#dc2626;
+--shadow:0 12px 35px rgba(8,40,29,.08);
 }
 
-body{
-background:#f4f6f9;
-color:#222;
-}
-
-button,input,textarea,select{
-font:inherit;
-}
-
-button{
-cursor:pointer;
-}
-
-#authScreen{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-background:linear-gradient(135deg,#111827,#2563eb);
-}
-
-.authBox{
-width:100%;
-max-width:430px;
-background:white;
-padding:25px;
-border-radius:18px;
-box-shadow:0 10px 35px rgba(0,0,0,.25);
-}
-
-.authBox h1{
-text-align:center;
-color:#2563eb;
-margin-bottom:8px;
-}
-
-.authBox p{
-text-align:center;
-color:#666;
-margin-bottom:15px;
-}
-
-.downloadApp{
-display:block;
-margin:-25px -25px 20px;
-padding:15px;
-background:#16a34a;
-color:white;
-text-align:center;
-text-decoration:none;
-font-weight:bold;
-border-radius:18px 18px 0 0;
-}
-
-input,textarea,select{
-width:100%;
-padding:13px;
-margin:7px 0 12px;
-border:1px solid #d1d5db;
-border-radius:9px;
-background:white;
-}
-
-textarea{
-min-height:100px;
-resize:vertical;
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
 
 .btn{
-width:100%;
-padding:13px;
-border:0;
-border-radius:9px;
-color:white;
-background:#2563eb;
-font-weight:bold;
-margin-top:7px;
-}
-
-.btn:disabled{
-opacity:.6;
-cursor:not-allowed;
-}
-
-.green{
-background:#16a34a;
-}
-
-.red{
-background:#dc2626;
-}
-
-.gray{
-background:#4b5563;
-}
-
-.whatsapp{
-background:#25D366;
-}
-
-.orange{
-background:#ea580c;
-}
-
-.msg{
-display:none;
-padding:11px;
-margin-top:10px;
-border-radius:8px;
-font-size:14px;
-line-height:1.5;
-}
-
-.success{
-background:#dcfce7;
-color:#166534;
-}
-
-.error{
-background:#fee2e2;
-color:#991b1b;
-}
-
-#app{
-display:none;
-}
-
-header{
-background:linear-gradient(135deg,#111827,#2563eb);
-color:white;
-padding:25px 15px;
-text-align:center;
-}
-
-header h1{
-font-size:24px;
-}
-
-header p{
-margin-top:7px;
-color:white;
-}
-
-nav{
-display:flex;
-overflow-x:auto;
-background:white;
-position:sticky;
-top:0;
-z-index:100;
-border-bottom:1px solid #ddd;
-}
-
-nav button{
-min-width:100px;
-flex:1;
-padding:14px 7px;
-border:0;
-background:white;
-font-weight:bold;
-}
-
-.container{
-max-width:950px;
-margin:auto;
-padding:15px;
-}
-
-.section{
-display:none;
-}
-
-.section.active{
-display:block;
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:15px;
-margin-bottom:15px;
-box-shadow:0 3px 12px rgba(0,0,0,.08);
-}
-
-.card h2{
-margin-bottom:12px;
-}
-
-.balanceBox{
-background:linear-gradient(135deg,#111827,#2563eb);
-color:white;
-padding:22px;
-border-radius:15px;
-margin-bottom:15px;
-}
-
-.balance{
-font-size:30px;
-font-weight:bold;
-margin-top:8px;
-}
-
-.task{
-border:1px solid #e5e7eb;
-padding:15px;
-border-radius:12px;
-margin-top:12px;
-background:white;
-}
-
-.task h3{
-margin-bottom:8px;
-}
-
-.reward{
-display:inline-block;
-background:#dcfce7;
-color:#166534;
-padding:6px 10px;
-border-radius:20px;
-margin:8px 0;
-font-weight:bold;
-}
-
-.status{
-display:inline-block;
-padding:5px 10px;
-border-radius:20px;
-font-size:12px;
-font-weight:bold;
-}
-
-.pending{
-background:#fef3c7;
-color:#92400e;
-}
-
-.approved{
-background:#dcfce7;
-color:#166534;
-}
-
-.rejected{
-background:#fee2e2;
-color:#991b1b;
-}
-
-.warning{
-background:#fee2e2;
-border:2px solid #ef4444;
-color:#991b1b;
-padding:16px;
-border-radius:12px;
-margin-bottom:15px;
-}
-
-.notification{
-background:#eff6ff;
-border:1px solid #93c5fd;
-padding:16px;
-border-radius:12px;
-margin-top:12px;
-}
-
-.notification.unread{
-border-left:6px solid #2563eb;
-}
-
-.notification.warningNotification{
-background:#fff1f2;
-border-color:#ef4444;
-}
-
-.notificationTitle{
-font-size:17px;
-font-weight:bold;
-margin-bottom:7px;
-}
-
-.notificationMessage{
-line-height:1.6;
-white-space:pre-wrap;
-}
-
-.notificationDate{
-font-size:12px;
-color:#6b7280;
-margin-top:10px;
-}
-
-.small{
-font-size:13px;
-color:#6b7280;
-line-height:1.5;
-}
-
-.infoBox{
-background:#eff6ff;
-padding:15px;
-border-radius:10px;
-margin:10px 0;
-line-height:1.7;
-}
-
-.paymentBox{
-background:#f8fafc;
-border:1px solid #e5e7eb;
-padding:15px;
-border-radius:10px;
-line-height:1.8;
-margin:15px 0;
-}
-
-.referralBox{
-background:linear-gradient(135deg,#ecfdf5,#dbeafe);
-padding:18px;
-border-radius:12px;
-border:1px solid #bbf7d0;
-margin-top:12px;
-}
-
-.referralCode{
-font-size:24px;
-font-weight:bold;
-color:#166534;
-letter-spacing:2px;
-margin:10px 0;
-word-break:break-all;
-}
-
-.referralLink{
-word-break:break-all;
-font-size:13px;
-color:#2563eb;
-background:white;
-padding:10px;
-border-radius:8px;
-margin-top:10px;
-}
-
-.preview{
-display:none;
-width:100%;
-max-height:350px;
-object-fit:contain;
-margin-top:10px;
-border-radius:10px;
-border:1px solid #ddd;
-background:#f9fafb;
-}
-
-.proofBox{
-background:#f8fafc;
-padding:12px;
-border-radius:10px;
-margin-top:12px;
-}
-
-.badge{
 display:inline-flex;
 align-items:center;
 justify-content:center;
-min-width:22px;
-height:22px;
-padding:2px 7px;
-border-radius:20px;
-background:#dc2626;
-color:white;
-font-size:12px;
-font-weight:bold;
-margin-left:4px;
-}
-
-.empty{
-padding:15px;
-text-align:center;
-color:#6b7280;
-}
-
-footer{
-text-align:center;
-padding:25px;
-color:#777;
-}
-
-hr{
+gap:8px;
+width:100%;
+padding:14px 18px;
 border:0;
-border-top:1px solid #e5e7eb;
-margin:20px 0;
+border-radius:10px;
+background:var(--green);
+color:white;
+font-weight:700;
+transition:.2s;
+margin-top:9px;
+}
+.btn:hover{background:var(--green2);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.green{background:#07834f}
+.red{background:#dc2626}
+.gray{background:#45554f}
+.orange{background:#ea580c}
+.whatsapp{background:#20bd68}
+.gold{background:#b78b36}
+.small{font-size:13px;color:var(--muted);line-height:1.65}
+.msg{display:none;padding:12px;border-radius:9px;margin-top:12px;font-size:14px;line-height:1.6}
+.success{background:#dcfce7;color:#166534}
+.error{background:#fee2e2;color:#991b1b}
+
+input,textarea,select{
+width:100%;
+padding:13px 14px;
+border:1px solid #dce6e1;
+border-radius:9px;
+margin:8px 0 13px;
+background:#fff;
+color:var(--text);
+outline:none;
+}
+input:focus,textarea:focus,select:focus{
+border-color:var(--green);
+box-shadow:0 0 0 3px rgba(7,150,105,.1);
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:13px;font-weight:700;color:#42564d}
+
+.publicNav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:17px 7%;
+background:white;
+border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--dark)}
+.brandIcon{
+width:42px;height:42px;
+display:grid;place-items:center;
+border-radius:12px;
+background:var(--dark);
+color:#7ee5b8;
+font-size:22px;
+}
+.publicNavLinks{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:700;color:#52645b}
+.publicNavLinks a:hover{color:var(--green)}
+.navAction{
+border:0;border-radius:9px;padding:11px 18px;
+background:var(--green);color:white;font-weight:700;
 }
 
-.logoutBox{
-margin-top:20px;
-padding-top:20px;
-border-top:1px solid #e5e7eb;
+.hero{
+background:
+radial-gradient(circle at 85% 20%,rgba(31,176,119,.22),transparent 30%),
+linear-gradient(125deg,#061a16,#103d30);
+color:white;
+padding:85px 7% 95px;
 }
-
-@media(max-width:600px){
-
-header h1{
-font-size:20px;
+.heroInner{
+max-width:1150px;margin:auto;
+display:grid;grid-template-columns:1.15fr .85fr;
+align-items:center;gap:55px;
 }
-
-.card{
-padding:16px;
+.heroLabel{
+display:inline-block;padding:8px 13px;
+background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.15);
+border-radius:30px;color:#9ce9c5;
+font-size:12px;font-weight:800;letter-spacing:1px;
 }
+.hero h1{
+font-size:clamp(38px,5vw,62px);
+line-height:1.12;
+margin:22px 0;
+letter-spacing:-2px;
+}
+.hero h1 span{color:#69dba8}
+.hero p{font-size:17px;line-height:1.8;color:#d2e5dc;max-width:570px}
+.heroButtons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.heroButtons button{width:auto;min-width:155px}
+.heroSecondary{
+background:transparent;border:1px solid rgba(255,255,255,.35);
+color:white;
+}
+.heroVisual{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+padding:24px;border-radius:22px;
+backdrop-filter:blur(8px);
+}
+.visualCard{
+background:white;color:var(--text);
+padding:23px;border-radius:16px;
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+.visualCard h3{font-size:17px;margin-bottom:6px}
+.visualBalance{font-size:34px;font-weight:900;color:var(--green);margin:15px 0}
+.visualLine{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--border);font-size:13px}
+.visualBadge{background:var(--light);color:var(--green);padding:6px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.heroNote{text-align:center;font-size:12px;color:#b5d1c5;margin-top:16px}
 
+.sectionWrap{padding:75px 7%;max-width:1300px;margin:auto}
+.sectionHeading{text-align:center;max-width:700px;margin:0 auto 40px}
+.sectionHeading span{color:var(--green);font-size:12px;font-weight:900;letter-spacing:2px}
+.sectionHeading h2{font-size:32px;color:var(--dark);margin:12px 0}
+.sectionHeading p{color:var(--muted);line-height:1.7}
+
+.featureGrid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature{
+background:white;border:1px solid var(--border);
+padding:25px;border-radius:16px;box-shadow:var(--shadow);
+}
+.featureIcon{
+width:48px;height:48px;display:grid;place-items:center;
+border-radius:13px;background:var(--light);
+font-size:23px;margin-bottom:17px;
+}
+.feature h3{font-size:18px;margin-bottom:9px}
+.feature p{font-size:14px;color:var(--muted);line-height:1.7}
+
+.stepsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{
+background:white;border-radius:15px;padding:25px;
+border:1px solid var(--border);
+}
+.stepNumber{
+width:38px;height:38px;display:grid;place-items:center;
+background:var(--dark);color:white;border-radius:50%;
+font-weight:900;margin-bottom:17px;
+}
+.step h3{margin-bottom:9px}
+.step p{color:var(--muted);font-size:14px;line-height:1.7}
+
+.cta{
+background:linear-gradient(120deg,#071b18,#10523c);
+color:white;text-align:center;padding:55px 20px;
+}
+.cta h2{font-size:30px;margin-bottom:12px}
+.cta p{color:#c8e3d6;line-height:1.7}
+.cta button{max-width:210px;margin-top:22px}
+
+.faqGrid{max-width:850px;margin:auto}
+.faqItem{
+background:white;border:1px solid var(--border);
+padding:18px;border-radius:12px;margin-bottom:12px;
+}
+.faqItem h3{font-size:15px;margin-bottom:8px}
+.faqItem p{font-size:14px;color:var(--muted);line-height:1.7}
+
+.publicFooter{
+background:#061713;color:#b9ccc3;
+padding:35px 7%;text-align:center;font-size:13px;line-height:1.8;
+}
+.publicFooter strong{color:white}
+
+.authArea{
+background:#edf5f0;padding:65px 15px;
+}
 .authBox{
-padding:20px;
+max-width:440px;margin:auto;background:white;
+padding:30px;border-radius:18px;
+box-shadow:var(--shadow);border:1px solid var(--border);
 }
-
-.downloadApp{
-margin:-20px -20px 20px;
+.authBox h2{font-size:25px;color:var(--dark);margin-bottom:7px}
+.authBox>p{font-size:14px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.authDivider{
+display:flex;align-items:center;gap:12px;
+margin:20px 0;color:#9aa9a1;font-size:12px;
 }
+.authDivider:before,.authDivider:after{content:"";height:1px;background:var(--border);flex:1}
+.authBottom{text-align:center;margin-top:15px}
+.authBottom button{background:none;border:0;color:var(--green);font-weight:800}
+.authArea .brand{justify-content:center;margin-bottom:23px}
 
+#app{display:none}
+.appHeader{
+background:linear-gradient(120deg,#061a16,#10513d);
+color:white;padding:24px 6%;
 }
+.appHeaderInner{
+max-width:1200px;margin:auto;
+display:flex;justify-content:space-between;align-items:center;gap:15px;
+}
+.appHeader .brand{color:white}
+.appHeader .brandIcon{background:rgba(255,255,255,.13)}
+.appHeader p{font-size:13px;color:#c3dfd1;margin-top:5px}
+.headerUser{font-size:13px;color:#d4e7dc;text-align:right;overflow-wrap:anywhere}
 
+.appNav{
+display:flex;overflow-x:auto;background:white;
+position:sticky;top:0;z-index:100;
+border-bottom:1px solid var(--border);
+padding:0 max(10px,calc((100% - 1200px)/2));
+box-shadow:0 3px 12px rgba(0,0,0,.03);
+}
+.appNav button{
+flex:1;min-width:105px;padding:16px 9px;
+border:0;background:white;color:#62746a;
+font-size:13px;font-weight:800;
+white-space:nowrap;border-bottom:3px solid transparent;
+}
+.appNav button:hover,.appNav button.navActive{
+color:var(--green);border-bottom-color:var(--green);
+}
+.container{max-width:1050px;margin:auto;padding:24px 15px}
+.section{display:none}
+.section.active{display:block}
+.card{
+background:white;padding:23px;border-radius:15px;
+margin-bottom:17px;border:1px solid var(--border);
+box-shadow:0 5px 18px rgba(8,40,29,.035);
+}
+.card h2{font-size:19px;color:var(--dark);margin-bottom:13px}
+.card h3{margin-bottom:9px}
+.card p{line-height:1.65}
+.balanceBox{
+background:linear-gradient(120deg,#071b18,#0d6546);
+color:white;padding:25px;border-radius:17px;margin-bottom:17px;
+box-shadow:0 10px 25px rgba(7,80,53,.15);
+}
+.balanceBox p{color:#c7e7d8;font-size:14px}
+.balance{font-size:35px;font-weight:900;margin-top:9px}
+.dashboardGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dashboardTile{
+background:white;padding:22px;border:1px solid var(--border);
+border-radius:15px;margin-bottom:16px;
+}
+.dashboardTile h3{font-size:17px;margin-bottom:9px}
+.dashboardTile p{font-size:14px;color:var(--muted);line-height:1.7}
+.tileIcon{font-size:25px;margin-bottom:10px}
+.task{
+border:1px solid var(--border);padding:17px;
+border-radius:12px;margin-top:13px;background:#fff;
+}
+.task h3{font-size:16px}
+.reward{
+display:inline-block;background:#e4f7ed;color:#08794d;
+padding:6px 11px;border-radius:20px;margin:9px 0;font-weight:800;font-size:13px;
+}
+.status{
+display:inline-block;padding:6px 10px;border-radius:20px;
+font-size:11px;font-weight:900;text-transform:capitalize;
+}
+.pending{background:#fff4d6;color:#956300}
+.approved{background:#dcfce7;color:#166534}
+.rejected{background:#fee2e2;color:#991b1b}
+.warning{
+background:#fff1f2;border:1px solid #fecdd3;
+color:#9f1239;padding:16px;border-radius:12px;margin-bottom:15px;
+}
+.infoBox{
+background:#eef8f3;padding:15px;border-radius:10px;
+margin:12px 0;line-height:1.8;font-size:14px;
+}
+.paymentBox{
+background:#f6faf8;border:1px solid var(--border);
+padding:17px;border-radius:12px;line-height:2;margin:15px 0;
+font-size:14px;
+}
+.referralBox{
+background:linear-gradient(120deg,#e9f8f0,#f0f7ff);
+padding:19px;border-radius:13px;border:1px solid #c9e8d7;margin-top:12px;
+}
+.referralCode{
+font-size:24px;font-weight:900;color:#08794d;
+letter-spacing:2px;margin:10px 0;word-break:break-all;
+}
+.referralLink{
+word-break:break-all;font-size:13px;color:#1768a8;
+background:white;padding:11px;border-radius:8px;margin-top:10px;
+}
+.preview{
+display:none;width:100%;max-height:350px;object-fit:contain;
+margin-top:10px;border-radius:10px;border:1px solid var(--border);
+background:#f9fafb;
+}
+.proofBox{background:#f7faf8;padding:14px;border-radius:11px;margin-top:12px}
+.notification{
+background:#f1f7ff;border:1px solid #c7dcf8;
+padding:16px;border-radius:12px;margin-top:12px;
+}
+.notification.unread{border-left:5px solid var(--green)}
+.notification.warningNotification{background:#fff1f2;border-color:#fecaca}
+.notificationTitle{font-size:16px;font-weight:900;margin-bottom:8px}
+.notificationMessage{line-height:1.7;white-space:pre-wrap}
+.notificationDate{font-size:12px;color:var(--muted);margin-top:10px}
+.badge{
+display:inline-flex;align-items:center;justify-content:center;
+min-width:20px;height:20px;padding:2px 6px;
+border-radius:20px;background:#dc2626;color:white;
+font-size:11px;font-weight:900;margin-left:4px;
+}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.logoutBox{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.appFooter{text-align:center;padding:25px;color:#82938a;font-size:12px}
+
+@media(max-width:750px){
+.publicNav{padding:13px 5%}
+.publicNavLinks a{display:none}
+.hero{padding:60px 6%}
+.heroInner{grid-template-columns:1fr;gap:35px}
+.hero h1{letter-spacing:-1px}
+.heroVisual{max-width:480px}
+.sectionWrap{padding:55px 6%}
+.featureGrid,.stepsGrid{grid-template-columns:1fr}
+.publicNavLinks{gap:10px}
+.dashboardGrid{grid-template-columns:1fr}
+.appHeader{padding:18px 15px}
+.appHeaderInner{align-items:flex-start}
+.headerUser{max-width:125px;font-size:11px}
+.container{padding:16px 12px}
+.card{padding:18px}
+.authBox{padding:23px}
+}
+@media(max-width:420px){
+.hero h1{font-size:37px}
+.publicNav .brand{font-size:17px}
+.appNav button{min-width:95px;font-size:12px}
+.balance{font-size:30px}
+}
 </style>
 </head>
 
 <body>
 
-<!-- ================================================= -->
-<!-- AUTH SCREEN -->
-<!-- ================================================= -->
+<!-- PUBLIC WEBSITE -->
 
 <div id="authScreen">
 
-<div class="authBox">
+<nav class="publicNav">
+<div class="brand">
+<div class="brandIcon">S</div>
+<span>StoryVerse</span>
+</div>
 
-<a
-href="https://github.com/storyversetvearnhub-hue/Story-Verse-promotion-earning-hub/releases/download/v1.0.0/Storyver56.2.apk"
-class="downloadApp">
+<div class="publicNavLinks">
+<a href="#features">Features</a>
+<a href="#howItWorks">How It Works</a>
+<a href="#faq">FAQ</a>
+<button class="navAction" onclick="goToLogin()">Get Started</button>
+</div>
+</nav>
 
-📲 Download StoryVerse App
+<section class="hero">
+<div class="heroInner">
 
-</a>
+<div>
+<span class="heroLabel">STORYVERSE PROMOTION & EARNING HUB</span>
 
-<h1>🚀 StoryVerse</h1>
+<h1>Promote your brand.<br><span>Earn through tasks.</span></h1>
 
-<p>Promotion & Earning Hub</p>
-
-<input
-type="email"
-id="authEmail"
-placeholder="Email address"
-autocomplete="email">
-
-<input
-type="password"
-id="authPassword"
-placeholder="Password"
-autocomplete="current-password">
-
-<label>
-<strong>Referral Code</strong>
-</label>
-
-<input
-type="text"
-id="referralCodeInput"
-placeholder="Enter referral code (optional)">
-
-<p class="small">
-If someone referred you, enter their referral code above.
+<p>
+Welcome to StoryVerse — a platform where members can submit
+promotion requests, participate in available tasks, track their
+rewards and grow their online presence.
 </p>
 
-<button
-id="registerButton"
-class="btn"
-onclick="registerUser()">
+<div class="heroButtons">
+<button class="btn" onclick="goToRegister()">Create Free Account →</button>
+<button class="btn heroSecondary" onclick="goToLogin()">Member Login</button>
+</div>
 
-📝 Create Account
+<p class="heroNote">
+Simple registration • Account dashboard • Promotion tracking
+</p>
+</div>
 
-</button>
+<div class="heroVisual">
+<div class="visualCard">
+<h3>Welcome to StoryVerse</h3>
+<p class="small">Your promotion and earning dashboard</p>
 
-<button
-id="loginButton"
-class="btn green"
-onclick="loginUser()">
+<div class="visualBalance">Promote. Earn. Grow.</div>
 
-🔐 Login
+<div class="visualLine">
+<span>📢 Promotion requests</span>
+<span class="visualBadge">Available</span>
+</div>
 
-</button>
+<div class="visualLine">
+<span>💰 Task rewards</span>
+<span class="visualBadge">Trackable</span>
+</div>
 
-<button
-class="btn gray"
-onclick="forgotPassword()">
+<div class="visualLine">
+<span>👥 Referral programme</span>
+<span class="visualBadge">₦200 bonus*</span>
+</div>
 
-🔑 Forgot Password
+<p class="small" style="margin-top:14px">
+*Referral bonus is subject to the platform's approval and crediting process.
+</p>
+</div>
+</div>
 
-</button>
+</div>
+</section>
 
-<button
-class="btn whatsapp"
-onclick="contactSupport()">
+<section class="sectionWrap" id="features">
+<div class="sectionHeading">
+<span>OUR PLATFORM</span>
+<h2>Everything in one place</h2>
+<p>
+Manage your promotions, available tasks, referrals and account
+activity through one convenient dashboard.
+</p>
+</div>
 
-💬 Customer Service
+<div class="featureGrid">
+<div class="feature">
+<div class="featureIcon">📢</div>
+<h3>Promote Your Platform</h3>
+<p>Submit your WhatsApp, TikTok, YouTube, Telegram, Facebook,
+website or app promotion request and follow its status.</p>
+</div>
 
-</button>
+<div class="feature">
+<div class="featureIcon">💰</div>
+<h3>Complete Available Tasks</h3>
+<p>Explore tasks published by the administrator, complete the
+requirements and submit image proof for review.</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">👥</div>
+<h3>Invite New Members</h3>
+<p>Share your personal referral link. Eligible referrals can
+receive a ₦200 bonus when approved and credited.</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">💳</div>
+<h3>Withdrawal Requests</h3>
+<p>Submit withdrawal requests when your available balance meets
+the minimum withdrawal requirement.</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">🔔</div>
+<h3>Account Notifications</h3>
+<p>Receive important account messages and updates from the
+StoryVerse administration team.</p>
+</div>
+
+<div class="feature">
+<div class="featureIcon">🛡️</div>
+<h3>Account Management</h3>
+<p>View your account information, referral details, task history
+and promotion requests in one place.</p>
+</div>
+</div>
+</section>
+
+<section class="sectionWrap" id="howItWorks">
+<div class="sectionHeading">
+<span>GETTING STARTED</span>
+<h2>How StoryVerse works</h2>
+<p>Follow these simple steps to start using the platform.</p>
+</div>
+
+<div class="stepsGrid">
+<div class="step">
+<div class="stepNumber">1</div>
+<h3>Create an Account</h3>
+<p>Register using your email address and a secure password.
+You can also enter a referral code when signing up.</p>
+</div>
+
+<div class="step">
+<div class="stepNumber">2</div>
+<h3>Explore the Platform</h3>
+<p>Access your dashboard to view available tasks, promotion
+packages, referrals and account information.</p>
+</div>
+
+<div class="step">
+<div class="stepNumber">3</div>
+<h3>Submit and Track</h3>
+<p>Submit required information and proof. Follow the status
+of your requests while they are reviewed.</p>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<h2>Ready to join StoryVerse?</h2>
+<p>Create your account and explore the promotion and earning hub.</p>
+<button class="btn" onclick="goToRegister()">Create Your Account</button>
+</section>
+
+<section class="sectionWrap" id="faq">
+<div class="sectionHeading">
+<span>HELP CENTRE</span>
+<h2>Frequently asked questions</h2>
+<p>Some important information about using StoryVerse.</p>
+</div>
+
+<div class="faqGrid">
+<div class="faqItem">
+<h3>How do I create an account?</h3>
+<p>Use the registration form below. Enter your email address,
+choose a password of at least six characters and optionally
+enter a referral code.</p>
+</div>
+
+<div class="faqItem">
+<h3>How do I earn on StoryVerse?</h3>
+<p>Available tasks are published by the administrator.
+Complete the stated requirements and submit your proof for review.
+Rewards are subject to approval.</p>
+</div>
+
+<div class="faqItem">
+<h3>How does promotion work?</h3>
+<p>Select a promotion category and package, enter your link,
+make the required payment and submit your payment receipt.
+Your order will be reviewed.</p>
+</div>
+
+<div class="faqItem">
+<h3>When can I withdraw?</h3>
+<p>The minimum withdrawal request is ₦100. Requests are subject
+to available balance, review and approval.</p>
+</div>
+
+<div class="faqItem">
+<h3>Is income guaranteed?</h3>
+<p>No. StoryVerse does not guarantee earnings, task availability,
+promotion results or a specific income. Rewards depend on
+approved activities and platform conditions.</p>
+</div>
+
+<div class="faqItem">
+<h3>How do I contact support?</h3>
+<p>Use the Customer Service button in the account dashboard
+to contact StoryVerse through WhatsApp.</p>
+</div>
+</div>
+</section>
+
+<!-- AUTHENTICATION -->
+
+<section class="authArea" id="authArea">
+<div class="authBox">
+
+<div class="brand">
+<div class="brandIcon">S</div>
+<span>StoryVerse</span>
+</div>
+
+<h2 id="authHeading">Create your account</h2>
+<p id="authDescription">Join StoryVerse Promotion & Earning Hub.</p>
+
+<label>Email Address</label>
+<input type="email" id="authEmail" placeholder="Enter your email address" autocomplete="email">
+
+<label>Password</label>
+<input type="password" id="authPassword" placeholder="Enter your password" autocomplete="current-password">
+
+<div id="referralField">
+<label>Referral Code (Optional)</label>
+<input type="text" id="referralCodeInput" placeholder="Enter referral code">
+<p class="small">If someone invited you, enter their referral code here.</p>
+</div>
+
+<button id="registerButton" class="btn" onclick="registerUser()">Create Account</button>
+
+<button id="loginButton" class="btn green hidden" onclick="loginUser()">Login to Account</button>
+
+<div class="authDivider">ACCOUNT ACCESS</div>
+
+<div class="authBottom">
+<p class="small" id="authSwitchText">Already have an account?</p>
+<button id="authSwitchButton" onclick="switchAuthMode()">Login instead</button>
+</div>
+
+<button class="btn gray" onclick="forgotPassword()">Forgot Password?</button>
+<button class="btn whatsapp" onclick="contactSupport()">Customer Service</button>
 
 <div id="authMessage" class="msg"></div>
+</div>
+</section>
+
+<footer class="publicFooter">
+<strong>StoryVerse Promotion & Earning Hub</strong><br>
+Promote • Earn • Grow<br>
+© 2026 StoryVerse. All rights reserved.
+</footer>
 
 </div>
-</div>
 
 
-<!-- ================================================= -->
-<!-- APP -->
-<!-- ================================================= -->
+<!-- MEMBER APPLICATION -->
 
 <div id="app">
 
-<header>
-
-<h1>🚀 StoryVerse Promotion & Earning Hub</h1>
-
-<p>Promote • Earn • Grow</p>
-
+<header class="appHeader">
+<div class="appHeaderInner">
+<div class="brand">
+<div class="brandIcon">S</div>
+<div>
+<strong>StoryVerse</strong>
+<p>Promotion & Earning Hub</p>
+</div>
+</div>
+<div class="headerUser" id="headerEmail"></div>
+</div>
 </header>
 
-
-<nav>
-
-<button onclick="showSection('home')">
-🏠 Home
-</button>
-
-<button onclick="showSection('promotion')">
-📢 Promote
-</button>
-
-<button onclick="showSection('earning')">
-💰 Earn
-</button>
-
-<button onclick="showSection('withdraw')">
-💸 Withdraw
-</button>
-
-<button onclick="showSection('notifications')">
-
-🔔 Notice
-
-<span
-id="notificationBadge"
-class="badge"
-style="display:none">
-
-0
-
-</span>
-
-</button>
-
-<button onclick="showSection('account')">
-👤 Account
-</button>
-
-<button onclick="showSection('support')">
-📞 Support
-</button>
-
+<nav class="appNav">
+<button class="navActive" onclick="showSection('home',this)">⌂ Home</button>
+<button onclick="showSection('promotion',this)">📢 Promote</button>
+<button onclick="showSection('earning',this)">💰 Earn</button>
+<button onclick="showSection('withdraw',this)">💸 Withdraw</button>
+<button onclick="showSection('notifications',this)">🔔 Notice <span id="notificationBadge" class="badge" style="display:none">0</span></button>
+<button onclick="showSection('account',this)">👤 Account</button>
+<button onclick="showSection('support',this)">☎ Support</button>
 </nav>
-
 
 <div class="container">
 
-
-<!-- ================================================= -->
 <!-- HOME -->
-<!-- ================================================= -->
 
 <section id="home" class="section active">
-
 <div id="homeWarningArea"></div>
 
 <div class="card">
-
-<h2>👋 Welcome to StoryVerse</h2>
-
-<p>
-Welcome to StoryVerse Promotion & Earning Hub.
-</p>
-
-<br>
-
-<p>
-Promote your platforms, complete available tasks,
-submit proof and earn approved rewards.
-</p>
-
+<h2>Welcome to StoryVerse 👋</h2>
+<p class="small">Your account dashboard is ready. Manage your promotions,
+complete available tasks and keep track of your account activity.</p>
 </div>
-
 
 <div class="balanceBox">
-
-<p>💰 Your Balance</p>
-
-<div class="balance">
-
-₦<span id="balance">0</span>
-
+<p>YOUR AVAILABLE BALANCE</p>
+<div class="balance">₦<span id="balance">0</span></div>
+<p class="small" style="color:#c7e7d8">Your account balance as recorded by StoryVerse.</p>
 </div>
 
+<div class="dashboardGrid">
+<div class="dashboardTile">
+<div class="tileIcon">📢</div>
+<h3>Promotion Hub</h3>
+<p>Submit a promotion request and track your order.</p>
+<button class="btn" onclick="showSection('promotion')">Promote Now</button>
 </div>
 
+<div class="dashboardTile">
+<div class="tileIcon">💰</div>
+<h3>Earning Hub</h3>
+<p>View available tasks and submit your proof.</p>
+<button class="btn green" onclick="showSection('earning')">View Tasks</button>
+</div>
+
+<div class="dashboardTile">
+<div class="tileIcon">💸</div>
+<h3>Withdrawals</h3>
+<p>Request withdrawal from your available balance.</p>
+<button class="btn gold" onclick="showSection('withdraw')">Withdraw</button>
+</div>
+
+<div class="dashboardTile">
+<div class="tileIcon">🔔</div>
+<h3>Notifications</h3>
+<p>Read updates and messages from administration.</p>
+<button class="btn gray" onclick="showSection('notifications')">View Notices</button>
+</div>
+</div>
 
 <div class="card">
-
-<h2>🔔 Notifications</h2>
-
-<p class="small">
-Important messages and warnings from StoryVerse
-administration will appear here.
-</p>
-
-<button
-class="btn"
-onclick="showSection('notifications')">
-
-🔔 View Notifications
-
-</button>
-
-</div>
-
-
-<div class="card">
-
-<h2>📢 Promotion Hub</h2>
-
-<p>
-Promote WhatsApp, TikTok, YouTube, Telegram,
-Facebook, websites, referral links and apps.
-</p>
-
-<button
-class="btn"
-onclick="showSection('promotion')">
-
-📢 Promote Now
-
-</button>
-
-</div>
-
-
-<div class="card">
-
-<h2>💰 Earning Hub</h2>
-
-<p>
-Complete available tasks and submit image proof.
-</p>
-
-<button
-class="btn green"
-onclick="showSection('earning')">
-
-📋 View Tasks
-
-</button>
-
-</div>
-
-
-<div class="card">
-
-<h2>👥 Referral Bonus</h2>
-
-<p>
-Refer a new member and earn
-<strong>₦200</strong> when credited.
-</p>
+<h2>👥 Your Referral Programme</h2>
+<p class="small">Invite new members using your personal referral link.
+A ₦200 referral bonus is subject to approval and crediting.</p>
 
 <div class="referralBox">
-
-<p>Your Referral Code:</p>
-
-<div
-id="homeReferralCode"
-class="referralCode">
-
-Loading...
-
-</div>
-
-<div
-id="homeReferralLink"
-class="referralLink">
-
-Loading...
-
-</div>
-
-<button
-class="btn green"
-onclick="copyReferral()">
-
-📋 Copy Referral Link
-
-</button>
-
-<button
-class="btn whatsapp"
-onclick="shareReferral()">
-
-📤 Share Referral Link
-
-</button>
-
+<p>Your Referral Code</p>
+<div id="homeReferralCode" class="referralCode">Loading...</div>
+<div id="homeReferralLink" class="referralLink">Loading...</div>
+<button class="btn green" onclick="copyReferral()">Copy Referral Link</button>
+<button class="btn whatsapp" onclick="shareReferral()">Share Referral Link</button>
 </div>
 </div>
 
 </section>
 
-
-<!-- ================================================= -->
 <!-- PROMOTION -->
-<!-- ================================================= -->
 
 <section id="promotion" class="section">
 
 <div class="card">
-
 <h2>📢 Promote Your Platform</h2>
+<p class="small">Choose a platform, select a package and submit your promotion request.</p>
 
+<label>Promotion Category</label>
 <select id="promotionType">
-
 <option>WhatsApp Channel</option>
 <option>WhatsApp Group</option>
 <option>TikTok</option>
@@ -756,16 +755,13 @@ onclick="shareReferral()">
 <option>Website</option>
 <option>Referral Link</option>
 <option>Mobile App</option>
-
 </select>
 
-<input
-type="url"
-id="promotionLink"
-placeholder="Paste your promotion link">
+<label>Promotion Link</label>
+<input type="url" id="promotionLink" placeholder="Paste your promotion link">
 
+<label>Select Promotion Package</label>
 <select id="promotionPackage">
-
 <option value="500">₦500 = 30 Followers</option>
 <option value="1000">₦1,000 = 80 Followers</option>
 <option value="1500">₦1,500 = 120 Followers</option>
@@ -778,505 +774,178 @@ placeholder="Paste your promotion link">
 <option value="10000">₦10,000 = 1,300 Followers</option>
 <option value="15000">₦15,000 = 2,000 Followers</option>
 <option value="20000">₦20,000 = 3,000 Followers</option>
-
 </select>
 
-
 <div class="paymentBox">
-
-<strong>💳 Payment Account</strong>
-<br>
-
-Account Number:
-<strong>6587578800</strong>
-
-<br>
-
-Bank:
-<strong>OPay</strong>
-
-<br>
-
-Account Name:
-<strong>ANSELEM CHUKWUEBUKA AGBOM</strong>
-
+<strong>💳 Payment Details</strong><br>
+Bank: <strong>OPay</strong><br>
+Account Number: <strong>6587578800</strong><br>
+Account Name: <strong>ANSELEM CHUKWUEBUKA AGBOM</strong>
 </div>
-
 
 <div class="proofBox">
-
-<h3>📷 Payment Proof</h3>
-
-<p class="small">
-After payment, upload your receipt screenshot.
-</p>
-
-<input
-type="file"
-id="paymentProofImage"
-accept="image/jpeg,image/png,image/webp"
-onchange="previewPaymentProof(event)">
-
-<img
-id="paymentProofPreview"
-class="preview"
-alt="Payment proof">
-
-<textarea
-id="paymentProofNote"
-placeholder="Optional payment note"></textarea>
-
+<h3>📷 Upload Payment Receipt</h3>
+<p class="small">Upload a clear screenshot of your payment receipt.</p>
+<input type="file" id="paymentProofImage" accept="image/jpeg,image/png,image/webp" onchange="previewPaymentProof(event)">
+<img id="paymentProofPreview" class="preview" alt="Payment proof preview">
+<textarea id="paymentProofNote" placeholder="Optional payment note"></textarea>
 </div>
 
-
-<button
-id="promotionSubmitButton"
-class="btn"
-onclick="submitPromotion()">
-
-📢 Submit Promotion
-
-</button>
-
+<button id="promotionSubmitButton" class="btn" onclick="submitPromotion()">Submit Promotion Request</button>
 <div id="promotionMessage" class="msg"></div>
-
 </div>
-
 
 <div class="card">
-
 <h2>📋 My Promotion Orders</h2>
-
-<button
-class="btn gray"
-onclick="loadPromotionOrders()">
-
-🔄 Refresh Orders
-
-</button>
-
-<div id="promotionOrders">
-<p class="small">Loading...</p>
+<button class="btn gray" onclick="loadPromotionOrders()">Refresh Orders</button>
+<div id="promotionOrders"><p class="small">Loading...</p></div>
 </div>
-
-</div>
-
 </section>
 
-
-<!-- ================================================= -->
 <!-- EARNING -->
-<!-- ================================================= -->
 
 <section id="earning" class="section">
-
 <div class="balanceBox">
-
-<p>💰 Available Balance</p>
-
-<div class="balance">
-
-₦<span id="earningBalance">0</span>
-
+<p>AVAILABLE BALANCE</p>
+<div class="balance">₦<span id="earningBalance">0</span></div>
 </div>
-
-</div>
-
 
 <div class="card">
-
-<h2>📋 Daily Tasks</h2>
-
-<p class="small">
-Tasks created by the administrator will appear here.
-</p>
-
-<button
-class="btn"
-onclick="loadTasks()">
-
-🔄 Refresh Tasks
-
-</button>
-
-<div id="taskList">
-
-<p class="small">
-Loading tasks...
-</p>
-
+<h2>📋 Available Tasks</h2>
+<p class="small">Tasks published by StoryVerse administration will appear here.</p>
+<button class="btn" onclick="loadTasks()">Refresh Tasks</button>
+<div id="taskList"><p class="small">Loading tasks...</p></div>
 </div>
-
-</div>
-
 
 <div class="card">
-
-<h2>📝 My Task Proofs</h2>
-
-<button
-class="btn gray"
-onclick="loadSubmissions()">
-
-🔄 Refresh Proofs
-
-</button>
-
-<div id="submissionList">
-
-<p class="small">
-Loading...
-</p>
-
+<h2>📝 My Task Submissions</h2>
+<button class="btn gray" onclick="loadSubmissions()">Refresh Submissions</button>
+<div id="submissionList"><p class="small">Loading...</p></div>
 </div>
-
-</div>
-
 
 <div class="card">
-
 <h2>👥 My Referrals</h2>
-
 <div class="referralBox">
-
-<p>Your Referral Code:</p>
-
-<div
-id="referralId"
-class="referralCode">
-
-Loading...
-
+<p>Your Referral Code</p>
+<div id="referralId" class="referralCode">Loading...</div>
+<div id="referralLinkDisplay" class="referralLink">Loading...</div>
+<button class="btn green" onclick="copyReferral()">Copy Referral Link</button>
+<button class="btn whatsapp" onclick="shareReferral()">Share Referral Link</button>
+<p class="small">Referral bonus: ₦200 per approved and credited referral.</p>
 </div>
-
-<div
-id="referralLinkDisplay"
-class="referralLink">
-
-Loading...
-
-</div>
-
-<button
-class="btn green"
-onclick="copyReferral()">
-
-📋 Copy Referral Link
-
-</button>
-
-<button
-class="btn whatsapp"
-onclick="shareReferral()">
-
-📤 Share Referral Link
-
-</button>
-
-<p class="small">
-Referral bonus:
-<strong>₦200</strong>.
-</p>
-
-</div>
-
 
 <hr>
-
 <h3>Who Referred Me?</h3>
-
-<div id="myReferrer" class="task">
-
-<p class="small">
-Checking...
-</p>
-
-</div>
-
-
+<div id="myReferrer" class="task"><p class="small">Checking...</p></div>
 <hr>
-
 <h3>My Referral History</h3>
-
-<div id="myReferralsList">
-
-<p class="small">
-Loading...
-</p>
-
+<div id="myReferralsList"><p class="small">Loading...</p></div>
 </div>
-
-</div>
-
 </section>
 
-
-<!-- ================================================= -->
 <!-- WITHDRAW -->
-<!-- ================================================= -->
 
 <section id="withdraw" class="section">
-
 <div class="card">
-
 <h2>💸 Withdrawal Request</h2>
-
 <div class="infoBox">
-
-Minimum withdrawal:
-<strong>₦100</strong>
-
-<br>
-
-Current balance:
-<strong>
-₦<span id="withdrawBalance">0</span>
-</strong>
-
+Minimum withdrawal: <strong>₦100</strong><br>
+Available balance: <strong>₦<span id="withdrawBalance">0</span></strong>
 </div>
 
+<label>Withdrawal Amount (₦)</label>
+<input type="number" id="withdrawAmount" placeholder="Enter amount" min="100">
 
-<input
-type="number"
-id="withdrawAmount"
-placeholder="Amount"
-min="100">
+<label>Bank Name</label>
+<input type="text" id="bankName" placeholder="Enter bank name">
 
-<input
-type="text"
-id="bankName"
-placeholder="Bank Name">
+<label>Account Number</label>
+<input type="text" id="accountNumber" maxlength="10" inputmode="numeric" placeholder="10-digit account number">
 
-<input
-type="text"
-id="accountNumber"
-maxlength="10"
-inputmode="numeric"
-placeholder="10-digit Account Number">
+<label>Account Name</label>
+<input type="text" id="accountName" placeholder="Account holder name">
 
-<input
-type="text"
-id="accountName"
-placeholder="Account Name">
-
-
-<button
-class="btn"
-onclick="submitWithdrawal()">
-
-💸 Submit Withdrawal
-
-</button>
-
+<button class="btn" onclick="submitWithdrawal()">Submit Withdrawal Request</button>
 <div id="withdrawMessage" class="msg"></div>
-
+<p class="small">Withdrawal requests are subject to account balance checks and administrative review.</p>
 </div>
-
 
 <div class="card">
-
-<h2>📜 My Withdrawals</h2>
-
-<button
-class="btn gray"
-onclick="loadWithdrawals()">
-
-🔄 Refresh
-
-</button>
-
-<div id="withdrawalList">
-
-<p class="small">
-Loading...
-</p>
-
+<h2>📜 My Withdrawal History</h2>
+<button class="btn gray" onclick="loadWithdrawals()">Refresh History</button>
+<div id="withdrawalList"><p class="small">Loading...</p></div>
 </div>
-
-</div>
-
 </section>
 
-
-<!-- ================================================= -->
 <!-- NOTIFICATIONS -->
-<!-- ================================================= -->
 
 <section id="notifications" class="section">
-
 <div class="card">
-
-<h2>🔔 My Notifications</h2>
-
-<p class="small">
-
-Messages and warnings sent specifically to your account
-by StoryVerse administration will appear here.
-
-</p>
-
-<div class="infoBox">
-
-<strong>🔴 Real-time notifications enabled.</strong>
-
-<br>
-
-New Admin messages will appear automatically.
-
+<h2>🔔 Notifications</h2>
+<p class="small">Messages and important updates from StoryVerse administration.</p>
+<div class="infoBox"><strong>Real-time notifications</strong><br>New messages will appear automatically when available.</div>
+<button class="btn" onclick="loadNotifications()">Refresh Notifications</button>
+<div id="notificationList"><p class="small">Loading notifications...</p></div>
 </div>
-
-<button
-class="btn"
-onclick="loadNotifications()">
-
-🔄 Refresh Notifications
-
-</button>
-
-<div id="notificationList">
-
-<p class="small">
-Loading notifications...
-</p>
-
-</div>
-
-</div>
-
 </section>
 
-
-<!-- ================================================= -->
 <!-- ACCOUNT -->
-<!-- ================================================= -->
 
 <section id="account" class="section">
-
 <div class="card">
-
 <h2>👤 My Account</h2>
+<p class="small">Your account information and referral details.</p>
 
-<p>Email:</p>
+<label>Email Address</label>
+<p id="userEmail" style="font-weight:700;margin:7px 0 17px"></p>
 
-<strong id="userEmail"></strong>
+<label>Account ID</label>
+<p id="userId" class="small" style="overflow-wrap:anywhere;margin:7px 0 17px"></p>
 
-<br><br>
+<label>Referral Code</label>
+<p id="accountReferral" style="font-weight:800;margin:7px 0 17px"></p>
 
-<p>User ID:</p>
+<label>Referred By</label>
+<p id="accountReferredBy" style="margin:7px 0 17px">None</p>
 
-<small id="userId"></small>
+<label>Referral Bonus</label>
+<p style="margin:7px 0 17px">₦200 per approved and credited referral</p>
 
-<br><br>
-
-<p>My Referral Code:</p>
-
-<strong id="accountReferral"></strong>
-
-<br><br>
-
-<p>Referred By:</p>
-
-<strong id="accountReferredBy">
-None
-</strong>
-
-<br><br>
-
-<p>Referral Bonus:</p>
-
-<strong>
-₦200 per credited referral
-</strong>
-
-<br><br>
-
-<p>Account Status:</p>
-
-<strong id="accountStatus">
-✅ Logged In
-</strong>
+<label>Account Status</label>
+<p id="accountStatus" style="margin:7px 0 17px">Logged In</p>
 
 <hr>
-
-<button
-class="btn"
-onclick="loadAllData()">
-
-🔄 Refresh Account
-
-</button>
-
+<button class="btn gray" onclick="loadAllData()">Refresh Account Information</button>
 
 <div class="logoutBox">
-
-<button
-id="logoutButton"
-class="btn red"
-onclick="logoutUser()">
-
-🚪 Logout
-
-</button>
-
+<button id="logoutButton" class="btn red" onclick="logoutUser()">Logout</button>
 </div>
-
 </div>
-
 </section>
 
-
-<!-- ================================================= -->
 <!-- SUPPORT -->
-<!-- ================================================= -->
 
 <section id="support" class="section">
-
 <div class="card">
-
-<h2>📞 Customer Service</h2>
-
-<p>
-Need help? Contact StoryVerse customer service.
-</p>
-
+<h2>☎ Customer Support</h2>
+<p>Need assistance with your StoryVerse account, promotion request, task submission or withdrawal?</p>
 <br>
-
-<button
-class="btn whatsapp"
-onclick="contactSupport()">
-
-💬 WhatsApp Customer Service
-
-</button>
-
+<p class="small">Contact our customer service team through WhatsApp.</p>
+<button class="btn whatsapp" onclick="contactSupport()">Chat with Customer Service</button>
 </div>
-
 </section>
 
+</div>
 
+<footer class="appFooter">© 2026 StoryVerse Promotion & Earning Hub</footer>
 </div>
 
 
-<footer>
-
-© 2026 StoryVerse Promotion & Earning Hub
-
-</footer>
-
-</div>
-
-
-<!-- ================================================= -->
 <!-- FIREBASE -->
-<!-- ================================================= -->
 
 <script type="module">
 
-import {
-initializeApp
-}
-from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 
 import {
 getAuth,
@@ -1285,9 +954,7 @@ signInWithEmailAndPassword,
 sendPasswordResetEmail,
 signOut,
 onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
 import {
 getFirestore,
@@ -1303,3460 +970,1241 @@ where,
 limit,
 serverTimestamp,
 onSnapshot
-}
-from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-
-/* ================================================= */
-/* FIREBASE CONFIG */
-/* ================================================= */
 
 const firebaseConfig = {
-
 apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
-
-authDomain:
-"story-verse-earnig.firebaseapp.com",
-
-databaseURL:
-"https://story-verse-earnig-default-rtdb.firebaseio.com",
-
-projectId:
-"story-verse-earnig",
-
-storageBucket:
-"story-verse-earnig.firebasestorage.app",
-
-messagingSenderId:
-"650131396615",
-
-appId:
-"1:650131396615:web:ad655e6412de909d8db2a2",
-
-measurementId:
-"G-ZLQ6G156LX"
-
+authDomain:"story-verse-earnig.firebaseapp.com",
+databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
+projectId:"story-verse-earnig",
+storageBucket:"story-verse-earnig.firebasestorage.app",
+messagingSenderId:"650131396615",
+appId:"1:650131396615:web:ad655e6412de909d8db2a2",
+measurementId:"G-ZLQ6G156LX"
 };
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const app =
-initializeApp(firebaseConfig);
+const REFERRAL_BONUS=200;
+const SUPPORT_1="2347035349951";
 
-const auth =
-getAuth(app);
-
-const db =
-getFirestore(app);
-
-const REFERRAL_BONUS = 200;
-
-const SUPPORT_1 = "2347035349951";
+let notificationUnsubscribe=null;
+let authMode="register";
 
 
-/* ================================================= */
-/* GLOBAL NOTIFICATION LISTENER */
-/* ================================================= */
+/* HELPERS */
 
-let notificationUnsubscribe = null;
-
-
-/* ================================================= */
-/* MESSAGE */
-/* ================================================= */
-
-function message(
-id,
-text,
-type="success"
-){
-
-const box =
-document.getElementById(id);
-
+function message(id,text,type="success"){
+const box=document.getElementById(id);
 if(!box)return;
-
 box.style.display="block";
-
-box.className =
-type==="error"
-?
-"msg error"
-:
-"msg success";
-
+box.className=type==="error"?"msg error":"msg success";
 box.textContent=text;
-
 }
-
-
-/* ================================================= */
-/* SAFE TEXT */
-/* ================================================= */
 
 function safe(value){
-
-return String(value ?? "")
-
+return String(value??"")
 .replaceAll("&","&amp;")
-
 .replaceAll("<","&lt;")
-
 .replaceAll(">","&gt;")
-
 .replaceAll('"',"&quot;")
-
 .replaceAll("'","&#039;");
-
 }
-
-
-/* ================================================= */
-/* DATE */
-/* ================================================= */
 
 function formatDate(timestamp){
-
 if(!timestamp)return "";
-
 try{
-
-if(timestamp.toDate){
-
-return timestamp.toDate()
-.toLocaleString();
-
+if(timestamp.toDate)return timestamp.toDate().toLocaleString();
+if(timestamp.seconds)return new Date(timestamp.seconds*1000).toLocaleString();
+return new Date(timestamp).toLocaleString();
+}catch(e){return ""}
 }
-
-if(timestamp.seconds){
-
-return new Date(
-timestamp.seconds*1000
-).toLocaleString();
-
-}
-
-return new Date(timestamp)
-.toLocaleString();
-
-}
-
-catch(error){
-
-return "";
-
-}
-
-}
-
-
-/* ================================================= */
-/* STATUS */
-/* ================================================= */
 
 function getStatusClass(status){
-
-const value =
-String(status||"")
-.toLowerCase();
-
-if(
-value==="approved" ||
-value==="credited" ||
-value==="completed"
-){
-
-return "approved";
-
-}
-
-if(
-value==="rejected" ||
-value==="failed"
-){
-
-return "rejected";
-
-}
-
+const value=String(status||"").toLowerCase();
+if(["approved","credited","completed"].includes(value))return "approved";
+if(["rejected","failed"].includes(value))return "rejected";
 return "pending";
-
 }
-
-
-/* ================================================= */
-/* REFERRAL CODE */
-/* ================================================= */
 
 function makeReferralCode(uid){
-
-return "SV"+
-uid.substring(0,8)
-.toUpperCase();
-
+return "SV"+uid.substring(0,8).toUpperCase();
 }
-
 
 function getUrlReferral(){
-
-const params =
-new URLSearchParams(
-window.location.search
-);
-
-return(
-params.get("ref")||""
-)
-.trim()
-.toUpperCase();
-
+return (new URLSearchParams(window.location.search).get("ref")||"").trim().toUpperCase();
 }
 
-
-const urlReferral =
-getUrlReferral();
-
-
+const urlReferral=getUrlReferral();
 if(urlReferral){
-
-const input =
-document.getElementById(
-"referralCodeInput"
-);
-
-if(input){
-
-input.value =
-urlReferral;
-
-}
-
+document.getElementById("referralCodeInput").value=urlReferral;
 }
 
 
-/* ================================================= */
+/* PUBLIC AUTH DISPLAY */
+
+window.goToLogin=function(){
+setAuthMode("login");
+document.getElementById("authArea").scrollIntoView({behavior:"smooth"});
+};
+
+window.goToRegister=function(){
+setAuthMode("register");
+document.getElementById("authArea").scrollIntoView({behavior:"smooth"});
+};
+
+window.switchAuthMode=function(){
+setAuthMode(authMode==="register"?"login":"register");
+};
+
+function setAuthMode(mode){
+authMode=mode;
+const register=document.getElementById("registerButton");
+const login=document.getElementById("loginButton");
+const referral=document.getElementById("referralField");
+
+if(mode==="register"){
+register.classList.remove("hidden");
+login.classList.add("hidden");
+referral.classList.remove("hidden");
+document.getElementById("authHeading").textContent="Create your account";
+document.getElementById("authDescription").textContent="Join StoryVerse Promotion & Earning Hub.";
+document.getElementById("authSwitchText").textContent="Already have an account?";
+document.getElementById("authSwitchButton").textContent="Login instead";
+}else{
+register.classList.add("hidden");
+login.classList.remove("hidden");
+referral.classList.add("hidden");
+document.getElementById("authHeading").textContent="Welcome back";
+document.getElementById("authDescription").textContent="Login to access your StoryVerse dashboard.";
+document.getElementById("authSwitchText").textContent="New to StoryVerse?";
+document.getElementById("authSwitchButton").textContent="Create an account";
+}
+}
+
+
 /* REGISTER */
-/* ================================================= */
 
-window.registerUser =
-async function(){
+window.registerUser=async function(){
 
-const email =
-document.getElementById(
-"authEmail"
-).value.trim();
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
+const enteredReferral=document.getElementById("referralCodeInput").value.trim().toUpperCase();
 
-const password =
-document.getElementById(
-"authPassword"
-).value;
-
-const enteredReferral =
-document.getElementById(
-"referralCodeInput"
-).value
-.trim()
-.toUpperCase();
-
-
-if(!email || !password){
-
-message(
-"authMessage",
-"Please enter your email and password.",
-"error"
-);
-
+if(!email||!password){
+message("authMessage","Please enter your email and password.","error");
 return;
-
 }
 
-
-if(password.length < 6){
-
-message(
-"authMessage",
-"Password must be at least 6 characters.",
-"error"
-);
-
+if(password.length<6){
+message("authMessage","Password must be at least 6 characters.","error");
 return;
-
 }
 
-
-const button =
-document.getElementById(
-"registerButton"
-);
-
+const button=document.getElementById("registerButton");
 
 try{
-
 button.disabled=true;
+button.textContent="Creating Account...";
 
-button.textContent=
-"⏳ Creating...";
-
-
-const result =
-await createUserWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-
-const uid =
-result.user.uid;
-
-
-const referralCode =
-makeReferralCode(uid);
-
+const result=await createUserWithEmailAndPassword(auth,email,password);
+const uid=result.user.uid;
+const referralCode=makeReferralCode(uid);
 
 let referrerUid="";
 let referrerEmail="";
 let referrerCode="";
 
-
 if(enteredReferral){
-
-const refQuery =
-query(
-collection(db,"users"),
-where(
-"referralCode",
-"==",
-enteredReferral
-),
-limit(1)
-);
-
-
-const refSnap =
-await getDocs(refQuery);
-
+const refQuery=query(collection(db,"users"),where("referralCode","==",enteredReferral),limit(1));
+const refSnap=await getDocs(refQuery);
 
 if(!refSnap.empty){
-
-const refData =
-refSnap.docs[0].data();
-
-referrerUid =
-refData.uid ||
-refSnap.docs[0].id;
-
-referrerEmail =
-refData.email || "";
-
-referrerCode =
-refData.referralCode ||
-enteredReferral;
-
+const refData=refSnap.docs[0].data();
+referrerUid=refData.uid||refSnap.docs[0].id;
+referrerEmail=refData.email||"";
+referrerCode=refData.referralCode||enteredReferral;
+}
 }
 
-}
-
-
-await setDoc(
-doc(db,"users",uid),
-{
-
-uid:uid,
-
-email:email,
-
-balance:0,
-
-role:"user",
-
-referralCode:referralCode,
-
+await setDoc(doc(db,"users",uid),{
+uid,email,balance:0,role:"user",
+referralCode,
 referredByUid:referrerUid,
-
 referredByEmail:referrerEmail,
-
 referredByCode:referrerCode,
-
 createdAt:serverTimestamp()
-
-}
-);
-
+});
 
 if(referrerUid){
-
-await addDoc(
-collection(db,"referrals"),
-{
-
-referrerUid:referrerUid,
-
-referrerEmail:referrerEmail,
-
-referrerCode:referrerCode,
-
+await addDoc(collection(db,"referrals"),{
+referrerUid,
+referrerEmail,
+referrerCode,
 referredUid:uid,
-
 referredEmail:email,
-
 bonus:REFERRAL_BONUS,
-
 status:"Pending",
-
 credited:false,
-
 createdAt:serverTimestamp()
-
-}
-);
-
+});
 }
 
-
-message(
-"authMessage",
-"✅ Account created successfully."
-);
-
+message("authMessage","Account created successfully. Welcome to StoryVerse!");
 }
-
 catch(error){
-
-console.error(
-"REGISTER ERROR:",
-error
-);
-
-message(
-"authMessage",
-"Registration failed: "+
-error.message,
-"error"
-);
-
+console.error("REGISTER ERROR:",error);
+message("authMessage","Registration failed: "+error.message,"error");
 }
-
 finally{
-
 button.disabled=false;
-
-button.textContent=
-"📝 Create Account";
-
+button.textContent="Create Account";
 }
-
 };
 
 
-/* ================================================= */
 /* LOGIN */
-/* ================================================= */
 
-window.loginUser =
-async function(){
+window.loginUser=async function(){
 
-const email =
-document.getElementById(
-"authEmail"
-).value.trim();
+const email=document.getElementById("authEmail").value.trim();
+const password=document.getElementById("authPassword").value;
 
-const password =
-document.getElementById(
-"authPassword"
-).value;
-
-
-if(!email || !password){
-
-message(
-"authMessage",
-"Enter your email and password.",
-"error"
-);
-
+if(!email||!password){
+message("authMessage","Enter your email and password.","error");
 return;
-
 }
 
-
-const button =
-document.getElementById(
-"loginButton"
-);
-
+const button=document.getElementById("loginButton");
 
 try{
-
 button.disabled=true;
+button.textContent="Logging in...";
 
-button.textContent=
-"⏳ Logging in...";
-
-
-await signInWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-
-message(
-"authMessage",
-"✅ Login successful."
-);
-
+await signInWithEmailAndPassword(auth,email,password);
+message("authMessage","Login successful.");
 }
-
 catch(error){
+console.error("LOGIN ERROR:",error);
+let text="Login failed.";
 
-console.error(
-"LOGIN ERROR:",
-error
-);
+if(error.code==="auth/invalid-credential")text="Incorrect email or password.";
+else if(error.code==="auth/user-disabled")text="This account has been disabled. Contact customer service.";
+else if(error.code==="auth/invalid-email")text="Please enter a valid email address.";
+else if(error.code==="auth/too-many-requests")text="Too many login attempts. Try again later.";
+else text="Login error: "+error.message;
 
-let text =
-"Login failed.";
-
-
-if(
-error.code ===
-"auth/invalid-credential"
-){
-
-text =
-"Incorrect email or password.";
-
+message("authMessage",text,"error");
 }
-
-else if(
-error.code ===
-"auth/user-disabled"
-){
-
-text =
-"🚫 This account has been disabled. Please contact customer service.";
-
-}
-
-else if(
-error.code ===
-"auth/invalid-email"
-){
-
-text =
-"Please enter a valid email address.";
-
-}
-
-else if(
-error.code ===
-"auth/too-many-requests"
-){
-
-text =
-"Too many login attempts. Try again later.";
-
-}
-
-else{
-
-text =
-"Login error: "+
-error.message;
-
-}
-
-
-message(
-"authMessage",
-text,
-"error"
-);
-
-}
-
 finally{
-
 button.disabled=false;
-
-button.textContent="🔐 Login";
-
+button.textContent="Login to Account";
 }
-
 };
 
 
-/* ================================================= */
 /* FORGOT PASSWORD */
-/* ================================================= */
 
-window.forgotPassword =
-async function(){
-
-const email =
-document.getElementById(
-"authEmail"
-).value.trim();
-
+window.forgotPassword=async function(){
+const email=document.getElementById("authEmail").value.trim();
 
 if(!email){
-
-message(
-"authMessage",
-"Enter your email address first.",
-"error"
-);
-
+message("authMessage","Enter your email address first.","error");
 return;
-
 }
-
 
 try{
-
-await sendPasswordResetEmail(
-auth,
-email
-);
-
-message(
-"authMessage",
-"✅ Password reset email sent."
-);
-
+await sendPasswordResetEmail(auth,email);
+message("authMessage","Password reset email sent. Check your inbox.");
 }
-
 catch(error){
-
-message(
-"authMessage",
-"Could not send reset email: "+
-error.message,
-"error"
-);
-
+message("authMessage","Could not send reset email: "+error.message,"error");
 }
-
 };
 
 
-/* ================================================= */
 /* LOGOUT */
-/* ================================================= */
 
-window.logoutUser =
-async function(){
-
+window.logoutUser=async function(){
 try{
-
 if(notificationUnsubscribe){
-
 notificationUnsubscribe();
-
 notificationUnsubscribe=null;
-
 }
-
 await signOut(auth);
-
-
-document.getElementById(
-"app"
-).style.display="none";
-
-
-document.getElementById(
-"authScreen"
-).style.display="flex";
-
-
-document.getElementById(
-"authPassword"
-).value="";
-
-
-showSection("home");
-
+document.getElementById("authPassword").value="";
+window.scrollTo({top:0,behavior:"smooth"});
 }
-
 catch(error){
-
-message(
-"authMessage",
-"Could not log out: "+
-error.message,
-"error"
-);
-
+message("authMessage","Could not log out: "+error.message,"error");
 }
-
 };
 
 
-/* ================================================= */
 /* AUTH STATE */
-/* ================================================= */
 
-onAuthStateChanged(
-auth,
-async(user)=>{
+onAuthStateChanged(auth,async(user)=>{
 
 if(user){
+document.getElementById("authScreen").style.display="none";
+document.getElementById("app").style.display="block";
 
-document.getElementById(
-"authScreen"
-).style.display="none";
-
-
-document.getElementById(
-"app"
-).style.display="block";
-
-
-document.getElementById(
-"userEmail"
-).textContent =
-user.email || "";
-
-
-document.getElementById(
-"userId"
-).textContent =
-user.uid;
-
-
-document.getElementById(
-"accountStatus"
-).textContent =
-"✅ Logged In";
-
+document.getElementById("userEmail").textContent=user.email||"";
+document.getElementById("headerEmail").textContent=user.email||"";
+document.getElementById("userId").textContent=user.uid;
+document.getElementById("accountStatus").textContent="Logged In";
 
 await loadAllData();
-
-
 loadNotifications();
 
-}
-
-else{
-
+}else{
 if(notificationUnsubscribe){
-
 notificationUnsubscribe();
-
 notificationUnsubscribe=null;
-
 }
 
-document.getElementById(
-"authScreen"
-).style.display="flex";
-
-
-document.getElementById(
-"app"
-).style.display="none";
-
+document.getElementById("authScreen").style.display="block";
+document.getElementById("app").style.display="none";
 }
-
-}
-);
+});
 
 
-/* ================================================= */
 /* NAVIGATION */
-/* ================================================= */
 
-window.showSection =
-function(name){
+window.showSection=function(name,button){
 
-document
-.querySelectorAll(".section")
-.forEach(
-section=>{
-section.classList.remove("active");
-}
-);
+document.querySelectorAll(".section").forEach(section=>section.classList.remove("active"));
 
+const section=document.getElementById(name);
+if(section)section.classList.add("active");
 
-const section =
-document.getElementById(name);
-
-
-if(section){
-
-section.classList.add("active");
-
+document.querySelectorAll(".appNav button").forEach(btn=>btn.classList.remove("navActive"));
+if(button)button.classList.add("navActive");
+else{
+const buttons=document.querySelectorAll(".appNav button");
+buttons.forEach(btn=>{
+if(btn.getAttribute("onclick")?.includes("'"+name+"'"))btn.classList.add("navActive");
+});
 }
 
-
-if(name === "notifications"){
-
-loadNotifications();
-
-}
-
+if(name==="notifications")loadNotifications();
+window.scrollTo({top:0,behavior:"smooth"});
 };
 
 
-/* ================================================= */
 /* USER DOCUMENT */
-/* ================================================= */
 
 async function getUserDocument(){
-
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return null;
 
-
-const ref =
-doc(
-db,
-"users",
-user.uid
-);
-
-
-const snap =
-await getDoc(ref);
-
-
-if(!snap.exists()){
-
-return null;
-
-}
-
-
+const snap=await getDoc(doc(db,"users",user.uid));
+if(!snap.exists())return null;
 return snap.data();
-
 }
 
 
-/* ================================================= */
 /* LOAD ALL DATA */
-/* ================================================= */
 
-window.loadAllData =
-async function(){
-
+window.loadAllData=async function(){
 await loadUserData();
-
 await loadBalance();
-
 await loadTasks();
-
 await loadSubmissions();
-
 await loadWithdrawals();
-
 await loadPromotionOrders();
-
 await loadReferralData();
-
 loadNotifications();
-
 };
 
 
-/* ================================================= */
 /* USER DATA */
-/* ================================================= */
 
 async function loadUserData(){
-
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
-let data =
-await getUserDocument();
-
+let data=await getUserDocument();
 
 if(!data){
+const referralCode=makeReferralCode(user.uid);
 
-const referralCode =
-makeReferralCode(user.uid);
-
-
-await setDoc(
-doc(db,"users",user.uid),
-{
-
+await setDoc(doc(db,"users",user.uid),{
 uid:user.uid,
-
-email:user.email || "",
-
+email:user.email||"",
 balance:0,
-
 role:"user",
-
-referralCode:referralCode,
-
+referralCode,
 referredByUid:"",
-
 referredByEmail:"",
-
 referredByCode:"",
-
 createdAt:serverTimestamp()
+},{merge:true});
 
-},
-{merge:true}
-);
-
-
-data =
-await getUserDocument();
-
+data=await getUserDocument();
 }
-
 
 if(!data)return;
 
+const referralCode=data.referralCode||makeReferralCode(user.uid);
 
-const referralCode =
-data.referralCode ||
-makeReferralCode(user.uid);
+document.getElementById("referralId").textContent=referralCode;
+document.getElementById("homeReferralCode").textContent=referralCode;
+document.getElementById("accountReferral").textContent=referralCode;
 
+const referralLink=window.location.origin+window.location.pathname+"?ref="+encodeURIComponent(referralCode);
 
-document.getElementById(
-"referralId"
-).textContent =
-referralCode;
+document.getElementById("referralLinkDisplay").textContent=referralLink;
+document.getElementById("homeReferralLink").textContent=referralLink;
 
-
-document.getElementById(
-"homeReferralCode"
-).textContent =
-referralCode;
-
-
-document.getElementById(
-"accountReferral"
-).textContent =
-referralCode;
-
-
-const referralLink =
-window.location.origin+
-window.location.pathname+
-"?ref="+
-encodeURIComponent(referralCode);
-
-
-document.getElementById(
-"referralLinkDisplay"
-).textContent =
-referralLink;
-
-
-document.getElementById(
-"homeReferralLink"
-).textContent =
-referralLink;
-
-
-document.getElementById(
-"accountReferredBy"
-).textContent =
-data.referredByCode || "None";
-
+document.getElementById("accountReferredBy").textContent=data.referredByCode||"None";
 }
 
 
-/* ================================================= */
 /* BALANCE */
-/* ================================================= */
 
 async function loadBalance(){
+const data=await getUserDocument();
+const balance=Number(data?.balance||0);
+const formatted=balance.toLocaleString();
 
-const data =
-await getUserDocument();
-
-
-const balance =
-Number(data?.balance || 0);
-
-
-const formatted =
-balance.toLocaleString();
-
-
-document.getElementById(
-"balance"
-).textContent =
-formatted;
-
-
-document.getElementById(
-"earningBalance"
-).textContent =
-formatted;
-
-
-document.getElementById(
-"withdrawBalance"
-).textContent =
-formatted;
-
+document.getElementById("balance").textContent=formatted;
+document.getElementById("earningBalance").textContent=formatted;
+document.getElementById("withdrawBalance").textContent=formatted;
 }
 
 
-/* ================================================= */
-/* NOTIFICATION SYSTEM */
-/* ================================================= */
+/* NOTIFICATIONS */
 
-window.loadNotifications =
-function(){
+window.loadNotifications=function(){
 
-const user =
-auth.currentUser;
+const user=auth.currentUser;
+if(!user)return;
 
-if(!user){
-
-console.log(
-"No authenticated user."
-);
-
-return;
-
-}
-
-
-const list =
-document.getElementById(
-"notificationList"
-);
-
+const list=document.getElementById("notificationList");
 if(!list)return;
 
-
-list.innerHTML = `
-<p class="small">
-⏳ Loading notifications...
-</p>
-`;
-
-
-/* Stop previous listener */
+list.innerHTML="<p class='small'>Loading notifications...</p>";
 
 if(notificationUnsubscribe){
-
 notificationUnsubscribe();
-
 notificationUnsubscribe=null;
-
 }
 
+const notificationQuery=query(collection(db,"notifications"),where("uid","==",user.uid));
 
-/*
-IMPORTANT:
-
-Admin notification documents must contain:
-
-uid: Firebase Auth UID
-
-title: notification title
-
-message: notification message
-
-type: "notification" or "warning"
-
-read: false
-
-createdAt: serverTimestamp()
-*/
-
-
-const notificationQuery =
-query(
-collection(db,"notifications"),
-where(
-"uid",
-"==",
-user.uid
-)
-);
-
-
-notificationUnsubscribe =
-onSnapshot(
-
-notificationQuery,
-
-(snapshot)=>{
-
-console.log(
-"Notification documents:",
-snapshot.size
-);
-
+notificationUnsubscribe=onSnapshot(notificationQuery,(snapshot)=>{
 
 if(snapshot.empty){
-
-list.innerHTML = `
-
-<div class="empty">
-
-🔔 No notifications yet.
-
-<br><br>
-
-<span class="small">
-
-New messages from StoryVerse administration
-will appear here.
-
-</span>
-
-</div>
-
-`;
-
+list.innerHTML="<div class='empty'>🔔 No notifications yet.<br><br><span class='small'>New messages from StoryVerse administration will appear here.</span></div>";
 updateNotificationBadge(0);
-
-
-const warningArea =
-document.getElementById(
-"homeWarningArea"
-);
-
-if(warningArea){
-
-warningArea.innerHTML="";
-
-}
-
+document.getElementById("homeWarningArea").innerHTML="";
 return;
-
 }
-
 
 const notifications=[];
+snapshot.forEach(d=>notifications.push({id:d.id,...d.data()}));
 
-
-snapshot.forEach(
-notificationDoc=>{
-
-notifications.push({
-
-id:notificationDoc.id,
-
-...notificationDoc.data()
-
-});
-
-});
-
-
-/* Newest first */
-
-notifications.sort(
-(a,b)=>{
-
-const aTime =
-a.createdAt?.seconds || 0;
-
-const bTime =
-b.createdAt?.seconds || 0;
-
-return bTime-aTime;
-
-}
-);
-
+notifications.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
 let unread=0;
-
 let warningHTML="";
-
-
 list.innerHTML="";
 
+notifications.forEach(item=>{
 
-notifications.forEach(
-item=>{
+const type=String(item.type||"notification").toLowerCase();
+const isWarning=type==="warning"||type==="admin_warning";
+const title=safe(item.title||(isWarning?"Admin Warning":"StoryVerse Notification"));
+const msg=safe(item.message||item.body||"");
 
+if(item.read!==true)unread++;
 
-const type =
-String(
-item.type ||
-"notification"
-).toLowerCase();
+const div=document.createElement("div");
+div.className="notification "+(item.read!==true?"unread ":"")+(isWarning?"warningNotification":"");
 
+const readHTML=item.read!==true?
+`<button class="btn green" onclick="markNotificationRead('${item.id}')">Mark as Read</button>`:
+`<br><span class="status approved">Read</span>`;
 
-const isWarning =
-type === "warning" ||
-type === "admin_warning";
-
-
-const title =
-safe(
-item.title ||
-(
-isWarning
-?
-"⚠️ Admin Warning"
-:
-"🔔 StoryVerse Notification"
-)
-);
-
-
-const msg =
-safe(
-item.message ||
-item.body ||
-""
-);
-
-
-if(item.read !== true){
-
-unread++;
-
-}
-
-
-const div =
-document.createElement(
-"div"
-);
-
-
-div.className =
-"notification " +
-
-(
-item.read !== true
-?
-"unread "
-:
-""
-) +
-
-(
-isWarning
-?
-"warningNotification"
-:
-""
-);
-
-
-let readHTML="";
-
-
-if(item.read !== true){
-
-readHTML = `
-
-<button
-class="btn green"
-onclick="markNotificationRead('${item.id}')">
-
-✅ Mark as Read
-
-</button>
-
-`;
-
-}
-
-else{
-
-readHTML = `
-
-<br>
-
-<span class="status approved">
-✓ Read
-</span>
-
-`;
-
-}
-
-
-div.innerHTML = `
-
-<div class="notificationTitle">
-
-${title}
-
-</div>
-
-<div class="notificationMessage">
-
-${msg}
-
-</div>
-
-<div class="notificationDate">
-
-🕒 ${formatDate(item.createdAt)}
-
-</div>
-
-${readHTML}
-
-`;
-
+div.innerHTML=`
+<div class="notificationTitle">${title}</div>
+<div class="notificationMessage">${msg}</div>
+<div class="notificationDate">🕒 ${formatDate(item.createdAt)}</div>
+${readHTML}`;
 
 list.appendChild(div);
-
-
-/* Put warnings on Home */
 
 if(isWarning){
-
-warningHTML += `
-
+warningHTML+=`
 <div class="warning">
-
-<strong>
-⚠️ ADMIN WARNING
-</strong>
-
-<br><br>
-
-<strong>
-${title}
-</strong>
-
-<br><br>
-
-<div style="line-height:1.6">
-
-${msg}
-
-</div>
-
-<br>
-
-<small>
-🕒 ${formatDate(item.createdAt)}
-</small>
-
-</div>
-
-`;
-
+<strong>⚠️ ADMIN WARNING</strong><br><br>
+<strong>${title}</strong><br><br>
+<div style="line-height:1.6">${msg}</div>
+<br><small>${formatDate(item.createdAt)}</small>
+</div>`;
 }
-
 });
 
+updateNotificationBadge(unread);
+document.getElementById("homeWarningArea").innerHTML=warningHTML;
 
-updateNotificationBadge(
-unread
-);
-
-
-const warningArea =
-document.getElementById(
-"homeWarningArea"
-);
-
-
-if(warningArea){
-
-warningArea.innerHTML =
-warningHTML;
-
-}
-
-},
-
-(error)=>{
-
-console.error(
-"NOTIFICATION FIRESTORE ERROR:",
-error
-);
-
-
-list.innerHTML = `
-
-<div
-class="msg error"
-style="display:block">
-
-<strong>
-❌ Could not load notifications.
-</strong>
-
-<br><br>
-
-Please check your Firestore rules.
-
-<br><br>
-
-<small>
-
-${safe(error.message)}
-
-</small>
-
-</div>
-
-`;
-
-}
-
-);
-
+},error=>{
+console.error("NOTIFICATION ERROR:",error);
+list.innerHTML="<div class='msg error' style='display:block'>Could not load notifications. "+safe(error.message)+"</div>";
+});
 };
 
-
-/* ================================================= */
-/* NOTIFICATION BADGE */
-/* ================================================= */
 
 function updateNotificationBadge(count){
-
-const badge =
-document.getElementById(
-"notificationBadge"
-);
-
-
+const badge=document.getElementById("notificationBadge");
 if(!badge)return;
 
-
-if(count > 0){
-
-badge.style.display =
-"inline-flex";
-
-badge.textContent =
-count > 99
-?
-"99+"
-:
-String(count);
-
+if(count>0){
+badge.style.display="inline-flex";
+badge.textContent=count>99?"99+":String(count);
+}else{
+badge.style.display="none";
 }
-
-else{
-
-badge.style.display =
-"none";
-
-}
-
 }
 
 
-/* ================================================= */
 /* MARK NOTIFICATION READ */
-/* ================================================= */
 
-window.markNotificationRead =
-async function(notificationId){
+window.markNotificationRead=async function(notificationId){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user){
-
-alert(
-"Please login first."
-);
-
+alert("Please login first.");
 return;
-
 }
-
 
 try{
-
-const notificationRef =
-doc(
-db,
-"notifications",
-notificationId
-);
-
-
-const snap =
-await getDoc(
-notificationRef
-);
-
+const notificationRef=doc(db,"notifications",notificationId);
+const snap=await getDoc(notificationRef);
 
 if(!snap.exists()){
-
-alert(
-"Notification no longer exists."
-);
-
+alert("Notification no longer exists.");
 return;
-
 }
 
-
-const data =
-snap.data();
-
-
-/*
-Extra client-side protection.
-Firestore Rules must also enforce this.
-*/
-
-if(data.uid !== user.uid){
-
-alert(
-"You cannot modify this notification."
-);
-
+if(snap.data().uid!==user.uid){
+alert("You cannot modify this notification.");
 return;
-
 }
 
-
-await updateDoc(
-notificationRef,
-{
-
+await updateDoc(notificationRef,{
 read:true,
-
-readAt:
-serverTimestamp()
-
+readAt:serverTimestamp()
+});
 }
-);
-
-}
-
 catch(error){
-
-console.error(
-"MARK READ ERROR:",
-error
-);
-
-alert(
-"Could not mark notification as read:\n\n"+
-error.message
-);
-
+console.error("MARK READ ERROR:",error);
+alert("Could not mark notification as read: "+error.message);
 }
-
 };
 
 
-/* ================================================= */
 /* TASKS */
-/* ================================================= */
 
-window.loadTasks =
-async function(){
+window.loadTasks=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
-const list =
-document.getElementById(
-"taskList"
-);
-
-
-list.innerHTML =
-"<p class='small'>Loading tasks...</p>";
-
+const list=document.getElementById("taskList");
+list.innerHTML="<p class='small'>Loading tasks...</p>";
 
 try{
-
-const taskQuery =
-query(
-collection(db,"tasks"),
-where("active","==",true)
-);
-
-
-const taskSnap =
-await getDocs(taskQuery);
-
+const taskQuery=query(collection(db,"tasks"),where("active","==",true));
+const taskSnap=await getDocs(taskQuery);
 
 if(taskSnap.empty){
-
-list.innerHTML =
-"<p class='small'>No tasks available right now.</p>";
-
+list.innerHTML="<p class='small'>No tasks available right now.</p>";
 return;
-
 }
 
+const submissionQuery=query(collection(db,"taskSubmissions"),where("uid","==",user.uid));
+const submissionSnap=await getDocs(submissionQuery);
 
-const submissionQuery =
-query(
-collection(db,"taskSubmissions"),
-where("uid","==",user.uid)
-);
-
-
-const submissionSnap =
-await getDocs(
-submissionQuery
-);
-
-
-const completed =
-new Set();
-
-
-submissionSnap.forEach(
-d=>{
-
+const completed=new Set();
+submissionSnap.forEach(d=>{
 const data=d.data();
-
-if(data.taskId){
-
-completed.add(
-data.taskId
-);
-
-}
-
+if(data.taskId)completed.add(data.taskId);
 });
-
 
 list.innerHTML="";
 
+taskSnap.forEach(taskDoc=>{
 
-taskSnap.forEach(
-taskDoc=>{
-
-const task =
-taskDoc.data();
-
-const done =
-completed.has(
-taskDoc.id
-);
-
-
-const div =
-document.createElement(
-"div"
-);
-
+const task=taskDoc.data();
+const done=completed.has(taskDoc.id);
+const div=document.createElement("div");
 div.className="task";
 
-
-const title =
-safe(task.title||"Daily Task");
-
-const description =
-safe(
-task.description||
-"Complete this task."
-);
-
-const reward =
-Number(task.reward||0);
-
+const title=safe(task.title||"Daily Task");
+const description=safe(task.description||"Complete this task.");
+const reward=Number(task.reward||0);
 
 if(done){
-
-div.innerHTML = `
-
+div.innerHTML=`
 <h3>${title}</h3>
-
 <p>${description}</p>
-
-<div class="reward">
-💰 ₦${reward.toLocaleString()}
-</div>
-
-<div class="infoBox">
-
-<strong>
-✅ Already submitted
-</strong>
-
-</div>
-
-`;
-
-}
-
-else{
-
-div.innerHTML = `
-
+<div class="reward">₦${reward.toLocaleString()}</div>
+<div class="infoBox"><strong>Already submitted</strong></div>`;
+}else{
+div.innerHTML=`
 <h3>${title}</h3>
-
 <p>${description}</p>
-
-<div class="reward">
-💰 ₦${reward.toLocaleString()}
-</div>
-
-<button
-class="btn"
-onclick="openTask('${encodeURIComponent(task.link||"#")}')">
-
-🔗 Open Task
-
-</button>
-
-<button
-class="btn green"
-onclick="showProofForm('${taskDoc.id}')">
-
-🖼️ Submit Image Proof
-
-</button>
-
-<div id="proofArea_${taskDoc.id}">
-</div>
-
-`;
-
+<div class="reward">Reward: ₦${reward.toLocaleString()}</div>
+<button class="btn" onclick="openTask('${encodeURIComponent(task.link||"#")}')">Open Task</button>
+<button class="btn green" onclick="showProofForm('${taskDoc.id}')">Submit Image Proof</button>
+<div id="proofArea_${taskDoc.id}"></div>`;
 }
-
 
 list.appendChild(div);
-
 });
 
+}catch(error){
+console.error("TASK ERROR:",error);
+list.innerHTML="<p class='small'>Could not load tasks. Check Firestore rules.</p>";
 }
-
-catch(error){
-
-console.error(
-"TASK ERROR:",
-error
-);
-
-list.innerHTML =
-"<p class='small'>Could not load tasks. Check Firestore rules.</p>";
-
-}
-
 };
 
 
-/* ================================================= */
 /* OPEN TASK */
-/* ================================================= */
 
-window.openTask =
-function(encoded){
+window.openTask=function(encoded){
+const link=decodeURIComponent(encoded);
 
-const link =
-decodeURIComponent(encoded);
-
-
-if(!link || link==="#"){
-
-alert(
-"This task does not have a valid link."
-);
-
+if(!link||link==="#"){
+alert("This task does not have a valid link.");
 return;
-
 }
 
-
-window.open(
-link,
-"_blank"
-);
-
+try{
+const url=new URL(link);
+if(!["http:","https:"].includes(url.protocol)){
+alert("Invalid task link.");
+return;
+}
+window.open(url.href,"_blank","noopener");
+}catch(e){
+alert("Invalid task link.");
+}
 };
 
 
-/* ================================================= */
 /* PROOF FORM */
-/* ================================================= */
 
-window.showProofForm =
-async function(taskId){
+window.showProofForm=async function(taskId){
 
-const area =
-document.getElementById(
-"proofArea_"+taskId
-);
-
-
+const area=document.getElementById("proofArea_"+taskId);
 if(!area)return;
 
-
 try{
-
-const taskSnap =
-await getDoc(
-doc(db,"tasks",taskId)
-);
-
+const taskSnap=await getDoc(doc(db,"tasks",taskId));
 
 if(!taskSnap.exists()){
-
-area.innerHTML =
-"<div class='msg error' style='display:block'>Task not found.</div>";
-
+area.innerHTML="<div class='msg error' style='display:block'>Task not found.</div>";
 return;
-
 }
 
+const task=taskSnap.data();
 
-const task =
-taskSnap.data();
-
-
-area.innerHTML = `
-
+area.innerHTML=`
 <div class="proofBox">
-
-<h3>🖼️ Submit Proof</h3>
-
+<h3>Submit Task Proof</h3>
 <br>
+<p><strong>Task:</strong> ${safe(task.title||"Task")}</p>
+<p><strong>Reward:</strong> ₦${Number(task.reward||0).toLocaleString()}</p>
 
-<p>
-<strong>Task:</strong>
-${safe(task.title||"Task")}
-</p>
+<input type="file" id="proofImage_${taskId}" accept="image/jpeg,image/png,image/webp" onchange="previewProofImage(event,'${taskId}')">
 
-<p>
-<strong>Reward:</strong>
-₦${Number(task.reward||0).toLocaleString()}
-</p>
+<img id="proofPreview_${taskId}" class="preview">
 
-<input
-type="file"
-id="proofImage_${taskId}"
-accept="image/jpeg,image/png,image/webp"
-onchange="previewProofImage(event,'${taskId}')">
+<textarea id="proofText_${taskId}" placeholder="Optional explanation"></textarea>
 
-<img
-id="proofPreview_${taskId}"
-class="preview">
-
-<textarea
-id="proofText_${taskId}"
-placeholder="Optional explanation">
-</textarea>
-
-<button
-class="btn green"
-onclick="submitProof('${taskId}')">
-
-✅ Submit Proof
-
-</button>
-
-<button
-class="btn gray"
-onclick="loadTasks()">
-
-← Cancel
-
-</button>
-
-<div
-id="proofMessage_${taskId}"
-class="msg">
-</div>
-
-</div>
-
-`;
-
+<button class="btn green" onclick="submitProof('${taskId}')">Submit Proof</button>
+<button class="btn gray" onclick="loadTasks()">Cancel</button>
+<div id="proofMessage_${taskId}" class="msg"></div>
+</div>`;
+}catch(error){
+area.innerHTML="<div class='msg error' style='display:block'>Could not load task.</div>";
 }
-
-catch(error){
-
-area.innerHTML =
-"<div class='msg error' style='display:block'>Could not load task.</div>";
-
-}
-
 };
 
 
-/* ================================================= */
 /* PROOF PREVIEW */
-/* ================================================= */
 
-window.previewProofImage =
-function(event,taskId){
-
-const file =
-event.target.files[0];
-
-const preview =
-document.getElementById(
-"proofPreview_"+taskId
-);
-
-
+window.previewProofImage=function(event,taskId){
+const file=event.target.files[0];
+const preview=document.getElementById("proofPreview_"+taskId);
 if(!file)return;
 
-
 if(!file.type.startsWith("image/")){
-
-alert(
-"Please select an image."
-);
-
+alert("Please select an image.");
 event.target.value="";
-
 return;
-
 }
 
-
-const reader =
-new FileReader();
-
-
-reader.onload =
-e=>{
-
-preview.src =
-e.target.result;
-
-preview.style.display =
-"block";
-
+const reader=new FileReader();
+reader.onload=e=>{
+preview.src=e.target.result;
+preview.style.display="block";
 };
-
-
 reader.readAsDataURL(file);
-
 };
 
 
-/* ================================================= */
 /* IMAGE COMPRESSION */
-/* ================================================= */
 
 function compressImage(file){
+return new Promise((resolve,reject)=>{
 
-return new Promise(
-(resolve,reject)=>{
+const reader=new FileReader();
 
-const reader =
-new FileReader();
+reader.onload=event=>{
+const img=new Image();
 
-
-reader.onload =
-event=>{
-
-const img =
-new Image();
-
-
-img.onload =
-()=>{
-
+img.onload=()=>{
 const max=1200;
-
-let width =
-img.width;
-
-let height =
-img.height;
-
+let width=img.width;
+let height=img.height;
 
 if(width>max){
-
-height =
-Math.round(
-height*max/width
-);
-
+height=Math.round(height*max/width);
 width=max;
-
 }
-
 
 if(height>max){
-
-width =
-Math.round(
-width*max/height
-);
-
+width=Math.round(width*max/height);
 height=max;
-
 }
 
-
-const canvas =
-document.createElement(
-"canvas"
-);
-
-
+const canvas=document.createElement("canvas");
 canvas.width=width;
-
 canvas.height=height;
 
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,width,height);
 
-const ctx =
-canvas.getContext(
-"2d"
-);
-
-
-ctx.drawImage(
-img,
-0,
-0,
-width,
-height
-);
-
-
-resolve(
-canvas.toDataURL(
-"image/jpeg",
-0.65
-)
-);
-
+resolve(canvas.toDataURL("image/jpeg",0.65));
 };
 
-
-img.onerror =
-()=>{
-
-reject(
-new Error(
-"Could not process image."
-)
-);
-
+img.onerror=()=>reject(new Error("Could not process image."));
+img.src=event.target.result;
 };
 
-
-img.src =
-event.target.result;
-
-};
-
-
-reader.onerror =
-()=>{
-
-reject(
-new Error(
-"Could not read image."
-)
-);
-
-};
-
-
+reader.onerror=()=>reject(new Error("Could not read image."));
 reader.readAsDataURL(file);
-
-}
-);
-
+});
 }
 
 
-/* ================================================= */
 /* SUBMIT PROOF */
-/* ================================================= */
 
-window.submitProof =
-async function(taskId){
+window.submitProof=async function(taskId){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
+const input=document.getElementById("proofImage_"+taskId);
+const text=document.getElementById("proofText_"+taskId);
+const messageId="proofMessage_"+taskId;
 
-const input =
-document.getElementById(
-"proofImage_"+taskId
-);
-
-
-const text =
-document.getElementById(
-"proofText_"+taskId
-);
-
-
-const messageId =
-"proofMessage_"+taskId;
-
-
-if(
-!input ||
-!input.files[0]
-){
-
-message(
-messageId,
-"Please select a proof image.",
-"error"
-);
-
+if(!input||!input.files[0]){
+message(messageId,"Please select a proof image.","error");
 return;
-
 }
 
-
 try{
-
-const taskSnap =
-await getDoc(
-doc(db,"tasks",taskId)
-);
-
+const taskSnap=await getDoc(doc(db,"tasks",taskId));
 
 if(!taskSnap.exists()){
-
-message(
-messageId,
-"Task no longer exists.",
-"error"
-);
-
+message(messageId,"Task no longer exists.","error");
 return;
-
 }
 
+const task=taskSnap.data();
+const image=await compressImage(input.files[0]);
 
-const task =
-taskSnap.data();
-
-
-const image =
-await compressImage(
-input.files[0]
-);
-
-
-await addDoc(
-collection(db,"taskSubmissions"),
-{
-
+await addDoc(collection(db,"taskSubmissions"),{
 uid:user.uid,
-
 email:user.email||"",
-
-taskId:taskId,
-
-taskTitle:
-task.title||"Task",
-
-reward:
-Number(task.reward||0),
-
+taskId,
+taskTitle:task.title||"Task",
+reward:Number(task.reward||0),
 proofImage:image,
-
-proofText:
-text?.value.trim()||"",
-
+proofText:text?.value.trim()||"",
 status:"Pending",
+submittedAt:serverTimestamp()
+});
 
-submittedAt:
-serverTimestamp()
+message(messageId,"Proof submitted successfully. Waiting for admin approval.");
 
-}
-);
-
-
-message(
-messageId,
-"✅ Proof submitted successfully. Waiting for admin approval."
-);
-
-
-setTimeout(
-()=>{
-
+setTimeout(()=>{
 loadTasks();
-
 loadSubmissions();
+},800);
 
-},
-800
-);
-
+}catch(error){
+console.error("PROOF ERROR:",error);
+message(messageId,"Could not submit proof: "+error.message,"error");
 }
-
-catch(error){
-
-console.error(
-"PROOF ERROR:",
-error
-);
-
-message(
-messageId,
-"Could not submit proof: "+
-error.message,
-"error"
-);
-
-}
-
 };
 
 
-/* ================================================= */
 /* SUBMISSIONS */
-/* ================================================= */
 
-window.loadSubmissions =
-async function(){
+window.loadSubmissions=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
-const list =
-document.getElementById(
-"submissionList"
-);
-
+const list=document.getElementById("submissionList");
 
 try{
-
-const q =
-query(
-collection(db,"taskSubmissions"),
-where("uid","==",user.uid)
-);
-
-
-const snap =
-await getDocs(q);
-
+const q=query(collection(db,"taskSubmissions"),where("uid","==",user.uid));
+const snap=await getDocs(q);
 
 if(snap.empty){
-
-list.innerHTML =
-"<p class='small'>No task submissions yet.</p>";
-
+list.innerHTML="<p class='small'>No task submissions yet.</p>";
 return;
-
 }
-
 
 let records=[];
+snap.forEach(d=>records.push({id:d.id,...d.data()}));
 
-
-snap.forEach(
-d=>{
-
-records.push({
-id:d.id,
-...d.data()
-});
-
-});
-
-
-records.sort(
-(a,b)=>{
-
-const aTime =
-a.submittedAt?.seconds||0;
-
-const bTime =
-b.submittedAt?.seconds||0;
-
-return bTime-aTime;
-
-}
-);
-
+records.sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));
 
 list.innerHTML="";
 
-
-records.forEach(
-data=>{
-
-const div =
-document.createElement(
-"div"
-);
-
+records.forEach(data=>{
+const div=document.createElement("div");
 div.className="task";
 
-
-div.innerHTML = `
-
-<h3>
-${safe(data.taskTitle||"Task")}
-</h3>
-
-<p>
-Reward:
-₦${Number(data.reward||0).toLocaleString()}
-</p>
-
-<p>
-Submitted:
-${formatDate(data.submittedAt)}
-</p>
-
+div.innerHTML=`
+<h3>${safe(data.taskTitle||"Task")}</h3>
+<p>Reward: ₦${Number(data.reward||0).toLocaleString()}</p>
+<p class="small">Submitted: ${formatDate(data.submittedAt)}</p>
 <br>
-
-<span
-class="status ${getStatusClass(data.status)}">
-
-${safe(data.status||"Pending")}
-
-</span>
-
-`;
-
+<span class="status ${getStatusClass(data.status)}">${safe(data.status||"Pending")}</span>`;
 
 list.appendChild(div);
-
 });
 
-}
-
-catch(error){
-
+}catch(error){
 console.error(error);
-
-list.innerHTML =
-"<p class='small'>Could not load submissions.</p>";
-
+list.innerHTML="<p class='small'>Could not load submissions.</p>";
 }
-
 };
 
 
-/* ================================================= */
 /* PAYMENT PREVIEW */
-/* ================================================= */
 
-window.previewPaymentProof =
-function(event){
-
-const file =
-event.target.files[0];
-
-const preview =
-document.getElementById(
-"paymentProofPreview"
-);
-
+window.previewPaymentProof=function(event){
+const file=event.target.files[0];
+const preview=document.getElementById("paymentProofPreview");
 
 if(!file){
-
 preview.style.display="none";
-
 return;
-
 }
-
 
 if(!file.type.startsWith("image/")){
-
-alert(
-"Please select a valid image."
-);
-
+alert("Please select a valid image.");
 event.target.value="";
-
 return;
-
 }
 
-
-const reader =
-new FileReader();
-
-
-reader.onload =
-e=>{
-
-preview.src =
-e.target.result;
-
-preview.style.display =
-"block";
-
+const reader=new FileReader();
+reader.onload=e=>{
+preview.src=e.target.result;
+preview.style.display="block";
 };
-
-
 reader.readAsDataURL(file);
-
 };
 
 
-/* ================================================= */
 /* PROMOTION */
-/* ================================================= */
 
-window.submitPromotion =
-async function(){
+window.submitPromotion=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
-const type =
-document.getElementById(
-"promotionType"
-).value;
-
-const link =
-document.getElementById(
-"promotionLink"
-).value.trim();
-
-const amount =
-Number(
-document.getElementById(
-"promotionPackage"
-).value
-);
-
-const proof =
-document.getElementById(
-"paymentProofImage"
-);
-
-const note =
-document.getElementById(
-"paymentProofNote"
-).value.trim();
-
-const button =
-document.getElementById(
-"promotionSubmitButton"
-);
-
+const type=document.getElementById("promotionType").value;
+const link=document.getElementById("promotionLink").value.trim();
+const amount=Number(document.getElementById("promotionPackage").value);
+const proof=document.getElementById("paymentProofImage");
+const note=document.getElementById("paymentProofNote").value.trim();
+const button=document.getElementById("promotionSubmitButton");
 
 if(!link){
-
-message(
-"promotionMessage",
-"Please enter your promotion link.",
-"error"
-);
-
+message("promotionMessage","Please enter your promotion link.","error");
 return;
-
 }
-
-
-if(!proof.files[0]){
-
-message(
-"promotionMessage",
-"Please upload payment proof.",
-"error"
-);
-
-return;
-
-}
-
 
 try{
-
-button.disabled=true;
-
-button.textContent =
-"⏳ Processing...";
-
-
-const image =
-await compressImage(
-proof.files[0]
-);
-
-
-await addDoc(
-collection(db,"promotionOrders"),
-{
-
-uid:user.uid,
-
-email:user.email||"",
-
-promotionType:type,
-
-promotionLink:link,
-
-amount:amount,
-
-paymentProof:image,
-
-paymentProofNote:note,
-
-paymentStatus:"Pending",
-
-promotionStatus:"Pending",
-
-createdAt:
-serverTimestamp()
-
+const url=new URL(link);
+if(!["http:","https:"].includes(url.protocol))throw new Error();
+}catch(e){
+message("promotionMessage","Please enter a valid link starting with https:// or http://.","error");
+return;
 }
-);
 
+if(!proof.files[0]){
+message("promotionMessage","Please upload payment proof.","error");
+return;
+}
 
-message(
-"promotionMessage",
-"✅ Promotion submitted. Waiting for admin review."
-);
+try{
+button.disabled=true;
+button.textContent="Processing...";
 
+const image=await compressImage(proof.files[0]);
 
-document.getElementById(
-"promotionLink"
-).value="";
+await addDoc(collection(db,"promotionOrders"),{
+uid:user.uid,
+email:user.email||"",
+promotionType:type,
+promotionLink:link,
+amount,
+paymentProof:image,
+paymentProofNote:note,
+paymentStatus:"Pending",
+promotionStatus:"Pending",
+createdAt:serverTimestamp()
+});
 
+message("promotionMessage","Promotion submitted successfully. Waiting for admin review.");
 
-document.getElementById(
-"paymentProofImage"
-).value="";
-
-
-document.getElementById(
-"paymentProofNote"
-).value="";
-
-
-document.getElementById(
-"paymentProofPreview"
-).style.display="none";
-
+document.getElementById("promotionLink").value="";
+document.getElementById("paymentProofImage").value="";
+document.getElementById("paymentProofNote").value="";
+document.getElementById("paymentProofPreview").style.display="none";
 
 await loadPromotionOrders();
 
-}
-
-catch(error){
-
+}catch(error){
 console.error(error);
-
-message(
-"promotionMessage",
-"Could not submit promotion: "+
-error.message,
-"error"
-);
-
+message("promotionMessage","Could not submit promotion: "+error.message,"error");
 }
-
 finally{
-
 button.disabled=false;
-
-button.textContent =
-"📢 Submit Promotion";
-
+button.textContent="Submit Promotion Request";
 }
-
 };
 
 
-/* ================================================= */
 /* PROMOTION ORDERS */
-/* ================================================= */
 
-window.loadPromotionOrders =
-async function(){
+window.loadPromotionOrders=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
-const list =
-document.getElementById(
-"promotionOrders"
-);
-
+const list=document.getElementById("promotionOrders");
 
 try{
-
-const q =
-query(
-collection(db,"promotionOrders"),
-where("uid","==",user.uid)
-);
-
-
-const snap =
-await getDocs(q);
-
+const q=query(collection(db,"promotionOrders"),where("uid","==",user.uid));
+const snap=await getDocs(q);
 
 if(snap.empty){
-
-list.innerHTML =
-"<p class='small'>No promotion orders yet.</p>";
-
+list.innerHTML="<p class='small'>No promotion orders yet.</p>";
 return;
-
 }
-
 
 let records=[];
+snap.forEach(d=>records.push({id:d.id,...d.data()}));
 
-
-snap.forEach(
-d=>{
-
-records.push({
-id:d.id,
-...d.data()
-});
-
-});
-
-
-records.sort(
-(a,b)=>{
-
-const aTime =
-a.createdAt?.seconds||0;
-
-const bTime =
-b.createdAt?.seconds||0;
-
-return bTime-aTime;
-
-}
-);
-
+records.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
 list.innerHTML="";
 
-
-records.forEach(
-data=>{
-
-const div =
-document.createElement(
-"div"
-);
-
+records.forEach(data=>{
+const div=document.createElement("div");
 div.className="task";
 
-
-div.innerHTML = `
-
-<h3>
-📢 ${safe(data.promotionType||"Promotion")}
-</h3>
-
-<p>
-Amount:
-₦${Number(data.amount||0).toLocaleString()}
-</p>
-
-<p>
-Promotion Link:
-</p>
-
-<p
-style="word-break:break-all;color:#2563eb">
-
-${safe(data.promotionLink||"")}
-
-</p>
-
+div.innerHTML=`
+<h3>📢 ${safe(data.promotionType||"Promotion")}</h3>
+<p>Amount: ₦${Number(data.amount||0).toLocaleString()}</p>
+<p class="small">Promotion Link</p>
+<p style="word-break:break-all;color:#087c59">${safe(data.promotionLink||"")}</p>
 <br>
-
-<p>Payment:</p>
-
-<span
-class="status ${getStatusClass(data.paymentStatus)}">
-
-${safe(data.paymentStatus||"Pending")}
-
-</span>
-
+<p>Payment Status</p>
+<span class="status ${getStatusClass(data.paymentStatus)}">${safe(data.paymentStatus||"Pending")}</span>
 <br><br>
-
-<p>Promotion:</p>
-
-<span
-class="status ${getStatusClass(data.promotionStatus)}">
-
-${safe(data.promotionStatus||"Pending")}
-
-</span>
-
+<p>Promotion Status</p>
+<span class="status ${getStatusClass(data.promotionStatus)}">${safe(data.promotionStatus||"Pending")}</span>
 <br><br>
-
-<p class="small">
-
-Submitted:
-${formatDate(data.createdAt)}
-
-</p>
-
-`;
-
+<p class="small">Submitted: ${formatDate(data.createdAt)}</p>`;
 
 list.appendChild(div);
-
 });
 
-}
-
-catch(error){
-
+}catch(error){
 console.error(error);
-
-list.innerHTML =
-"<p class='small'>Could not load promotion orders.</p>";
-
+list.innerHTML="<p class='small'>Could not load promotion orders.</p>";
 }
-
 };
 
 
-/* ================================================= */
-/* WITHDRAW */
-/* ================================================= */
+/* WITHDRAWAL */
 
-window.submitWithdrawal =
-async function(){
+window.submitWithdrawal=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 
 if(!user){
-
-message(
-"withdrawMessage",
-"Please login first.",
-"error"
-);
-
+message("withdrawMessage","Please login first.","error");
 return;
-
 }
 
+const amount=Number(document.getElementById("withdrawAmount").value);
+const bank=document.getElementById("bankName").value.trim();
+const account=document.getElementById("accountNumber").value.trim();
+const name=document.getElementById("accountName").value.trim();
 
-const amount =
-Number(
-document.getElementById(
-"withdrawAmount"
-).value
-);
-
-const bank =
-document.getElementById(
-"bankName"
-).value.trim();
-
-const account =
-document.getElementById(
-"accountNumber"
-).value.trim();
-
-const name =
-document.getElementById(
-"accountName"
-).value.trim();
-
-
-if(
-!amount ||
-!bank ||
-!account ||
-!name
-){
-
-message(
-"withdrawMessage",
-"Please complete all fields.",
-"error"
-);
-
+if(!amount||!bank||!account||!name){
+message("withdrawMessage","Please complete all fields.","error");
 return;
-
 }
-
 
 if(amount<100){
-
-message(
-"withdrawMessage",
-"Minimum withdrawal is ₦100.",
-"error"
-);
-
+message("withdrawMessage","Minimum withdrawal is ₦100.","error");
 return;
-
 }
 
-
-if(
-!/^[0-9]{10}$/.test(account)
-){
-
-message(
-"withdrawMessage",
-"Account number must contain 10 digits.",
-"error"
-);
-
+if(!/^[0-9]{10}$/.test(account)){
+message("withdrawMessage","Account number must contain 10 digits.","error");
 return;
-
 }
-
 
 try{
-
-const userRef =
-doc(
-db,
-"users",
-user.uid
-);
-
-
-const userSnap =
-await getDoc(userRef);
-
+const userRef=doc(db,"users",user.uid);
+const userSnap=await getDoc(userRef);
 
 if(!userSnap.exists()){
-
-message(
-"withdrawMessage",
-"User account was not found. Please refresh your account.",
-"error"
-);
-
+message("withdrawMessage","User account was not found. Please refresh your account.","error");
 return;
-
 }
 
-
-const userData =
-userSnap.data();
-
-
-const balance =
-Number(
-userData.balance||0
-);
-
+const balance=Number(userSnap.data().balance||0);
 
 if(amount>balance){
-
-message(
-"withdrawMessage",
-"Insufficient balance.",
-"error"
-);
-
+message("withdrawMessage","Insufficient balance.","error");
 return;
-
 }
 
-
-await addDoc(
-collection(db,"withdrawals"),
-{
-
+await addDoc(collection(db,"withdrawals"),{
 uid:user.uid,
-
 email:user.email||"",
-
-amount:amount,
-
+amount,
 bankName:bank,
-
 accountNumber:account,
-
 accountName:name,
-
 status:"Pending",
+createdAt:serverTimestamp()
+});
 
-createdAt:
-serverTimestamp()
+message("withdrawMessage","Withdrawal submitted successfully. Status: Pending.");
 
-}
-);
-
-
-message(
-"withdrawMessage",
-"✅ Withdrawal submitted successfully. Status: Pending."
-);
-
-
-document.getElementById(
-"withdrawAmount"
-).value="";
-
-
-document.getElementById(
-"bankName"
-).value="";
-
-
-document.getElementById(
-"accountNumber"
-).value="";
-
-
-document.getElementById(
-"accountName"
-).value="";
-
+document.getElementById("withdrawAmount").value="";
+document.getElementById("bankName").value="";
+document.getElementById("accountNumber").value="";
+document.getElementById("accountName").value="";
 
 await loadWithdrawals();
 
+}catch(error){
+console.error("WITHDRAW ERROR:",error);
+message("withdrawMessage","Could not submit withdrawal: "+error.message,"error");
 }
-
-catch(error){
-
-console.error(
-"WITHDRAW ERROR:",
-error
-);
-
-message(
-"withdrawMessage",
-"Could not submit withdrawal: "+
-error.message,
-"error"
-);
-
-}
-
 };
 
 
-/* ================================================= */
-/* WITHDRAWALS */
-/* ================================================= */
+/* WITHDRAWAL HISTORY */
 
-window.loadWithdrawals =
-async function(){
+window.loadWithdrawals=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
-const list =
-document.getElementById(
-"withdrawalList"
-);
-
+const list=document.getElementById("withdrawalList");
 
 try{
-
-const q =
-query(
-collection(db,"withdrawals"),
-where("uid","==",user.uid)
-);
-
-
-const snap =
-await getDocs(q);
-
+const q=query(collection(db,"withdrawals"),where("uid","==",user.uid));
+const snap=await getDocs(q);
 
 if(snap.empty){
-
-list.innerHTML =
-"<p class='small'>No withdrawals yet.</p>";
-
+list.innerHTML="<p class='small'>No withdrawals yet.</p>";
 return;
-
 }
-
 
 let records=[];
+snap.forEach(d=>records.push({id:d.id,...d.data()}));
 
-
-snap.forEach(
-d=>{
-
-records.push({
-id:d.id,
-...d.data()
-});
-
-});
-
-
-records.sort(
-(a,b)=>{
-
-const aTime =
-a.createdAt?.seconds||0;
-
-const bTime =
-b.createdAt?.seconds||0;
-
-return bTime-aTime;
-
-}
-);
-
+records.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
 list.innerHTML="";
 
-
-records.forEach(
-data=>{
-
-const div =
-document.createElement(
-"div"
-);
-
+records.forEach(data=>{
+const div=document.createElement("div");
 div.className="task";
 
-
-div.innerHTML = `
-
-<h3>
-₦${Number(data.amount||0).toLocaleString()}
-</h3>
-
-<p>
-Bank:
-${safe(data.bankName||"")}
-</p>
-
-<p>
-Account:
-${safe(data.accountNumber||"")}
-</p>
-
-<p>
-Name:
-${safe(data.accountName||"")}
-</p>
-
+div.innerHTML=`
+<h3>₦${Number(data.amount||0).toLocaleString()}</h3>
+<p>Bank: ${safe(data.bankName||"")}</p>
+<p>Account: ${safe(data.accountNumber||"")}</p>
+<p>Name: ${safe(data.accountName||"")}</p>
 <br>
-
-<span
-class="status ${getStatusClass(data.status)}">
-
-${safe(data.status||"Pending")}
-
-</span>
-
+<span class="status ${getStatusClass(data.status)}">${safe(data.status||"Pending")}</span>
 <br><br>
-
-<p class="small">
-
-Submitted:
-${formatDate(data.createdAt)}
-
-</p>
-
-`;
-
+<p class="small">Submitted: ${formatDate(data.createdAt)}</p>`;
 
 list.appendChild(div);
-
 });
 
+}catch(error){
+console.error("WITHDRAWAL ERROR:",error);
+list.innerHTML="<p class='small'>Could not load withdrawals.</p>";
 }
-
-catch(error){
-
-console.error(
-"WITHDRAWAL ERROR:",
-error
-);
-
-list.innerHTML =
-"<p class='small'>Could not load withdrawals.</p>";
-
-}
-
 };
 
 
-/* ================================================= */
 /* REFERRALS */
-/* ================================================= */
 
-window.loadReferralData =
-async function(){
+window.loadReferralData=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
 try{
-
-const data =
-await getUserDocument();
-
+const data=await getUserDocument();
 
 if(data){
+document.getElementById("accountReferredBy").textContent=data.referredByCode||"None";
 
-document.getElementById(
-"accountReferredBy"
-).textContent =
-data.referredByCode ||
-"None";
-
-
-const box =
-document.getElementById(
-"myReferrer"
-);
-
+const box=document.getElementById("myReferrer");
 
 if(data.referredByUid){
-
-box.innerHTML = `
-
-<p>
-<strong>You were referred by:</strong>
-</p>
-
-<p>
-Referral Code:
-<strong>
-${safe(data.referredByCode||"")}
-</strong>
-</p>
-
-`;
-
+box.innerHTML=`
+<p><strong>You were referred by:</strong></p>
+<p>Referral Code: <strong>${safe(data.referredByCode||"")}</strong></p>`;
+}else{
+box.innerHTML="<p class='small'>You did not register with a referral code.</p>";
+}
 }
 
-else{
-
-box.innerHTML =
-"<p class='small'>You did not register with a referral code.</p>";
-
-}
-
-}
-
-
-const q =
-query(
-collection(db,"referrals"),
-where(
-"referrerUid",
-"==",
-user.uid
-)
-);
-
-
-const snap =
-await getDocs(q);
-
-
-const list =
-document.getElementById(
-"myReferralsList"
-);
-
+const q=query(collection(db,"referrals"),where("referrerUid","==",user.uid));
+const snap=await getDocs(q);
+const list=document.getElementById("myReferralsList");
 
 if(snap.empty){
-
-list.innerHTML =
-"<p class='small'>You have no referrals yet.</p>";
-
+list.innerHTML="<p class='small'>You have no referrals yet.</p>";
 return;
-
 }
-
 
 let referrals=[];
+snap.forEach(d=>referrals.push({id:d.id,...d.data()}));
 
-
-snap.forEach(
-d=>{
-
-referrals.push({
-id:d.id,
-...d.data()
-});
-
-});
-
-
-referrals.sort(
-(a,b)=>{
-
-const aTime =
-a.createdAt?.seconds||0;
-
-const bTime =
-b.createdAt?.seconds||0;
-
-return bTime-aTime;
-
-}
-);
-
+referrals.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
 list.innerHTML="";
 
-
-referrals.forEach(
-data=>{
-
-const div =
-document.createElement(
-"div"
-);
-
+referrals.forEach(data=>{
+const div=document.createElement("div");
 div.className="task";
 
-
-div.innerHTML = `
-
-<h3>
-👤 ${safe(data.referredEmail||"New User")}
-</h3>
-
-<p>
-Referral Bonus:
-<strong>
-₦${Number(
-data.bonus||REFERRAL_BONUS
-).toLocaleString()}
-</strong>
-</p>
-
+div.innerHTML=`
+<h3>👤 ${safe(data.referredEmail||"New User")}</h3>
+<p>Referral Bonus: <strong>₦${Number(data.bonus||REFERRAL_BONUS).toLocaleString()}</strong></p>
 <br>
-
-<span
-class="status ${getStatusClass(data.status)}">
-
-${safe(data.status||"Pending")}
-
-</span>
-
-`;
-
+<span class="status ${getStatusClass(data.status)}">${safe(data.status||"Pending")}</span>`;
 
 list.appendChild(div);
-
 });
 
+}catch(error){
+console.error("REFERRAL ERROR:",error);
+document.getElementById("myReferralsList").innerHTML="<p class='small'>Could not load referral information.</p>";
 }
-
-catch(error){
-
-console.error(
-"REFERRAL ERROR:",
-error
-);
-
-document.getElementById(
-"myReferralsList"
-).innerHTML =
-"<p class='small'>Could not load referral information.</p>";
-
-}
-
 };
 
 
-/* ================================================= */
 /* COPY REFERRAL */
-/* ================================================= */
 
-window.copyReferral =
-async function(){
+window.copyReferral=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
 try{
+const data=await getUserDocument();
+const code=data?.referralCode||makeReferralCode(user.uid);
 
-const data =
-await getUserDocument();
-
-
-const code =
-data?.referralCode ||
-makeReferralCode(user.uid);
-
-
-const link =
-window.location.origin+
-window.location.pathname+
-"?ref="+
-encodeURIComponent(code);
-
+const link=window.location.origin+window.location.pathname+"?ref="+encodeURIComponent(code);
 
 if(navigator.clipboard){
-
-await navigator.clipboard.writeText(
-link
-);
-
-alert(
-"✅ Referral link copied!\n\n"+
-link
-);
-
+await navigator.clipboard.writeText(link);
+alert("Referral link copied!\n\n"+link);
+}else{
+prompt("Copy your referral link:",link);
 }
-
-else{
-
-prompt(
-"Copy your referral link:",
-link
-);
-
-}
-
-}
-
-catch(error){
-
+}catch(error){
 console.error(error);
-
 }
-
 };
 
 
-/* ================================================= */
 /* SHARE REFERRAL */
-/* ================================================= */
 
-window.shareReferral =
-async function(){
+window.shareReferral=async function(){
 
-const user =
-auth.currentUser;
-
+const user=auth.currentUser;
 if(!user)return;
 
-
 try{
+const data=await getUserDocument();
+const code=data?.referralCode||makeReferralCode(user.uid);
+const link=window.location.origin+window.location.pathname+"?ref="+encodeURIComponent(code);
 
-const data =
-await getUserDocument();
-
-
-const code =
-data?.referralCode ||
-makeReferralCode(user.uid);
-
-
-const link =
-window.location.origin+
-window.location.pathname+
-"?ref="+
-encodeURIComponent(code);
-
-
-const text =
-"🚀 Join StoryVerse Promotion & Earning Hub!\n\n"+
-"Promote • Earn • Grow 💰\n\n"+
-"Register using my referral link:\n"+
-link;
-
+const text="🚀 Join StoryVerse Promotion & Earning Hub!\n\nPromote • Earn • Grow\n\nRegister using my referral link:\n"+link;
 
 if(navigator.share){
-
 await navigator.share({
-
-title:
-"StoryVerse Promotion & Earning Hub",
-
-text:text,
-
+title:"StoryVerse Promotion & Earning Hub",
+text,
 url:link
-
 });
-
+}else if(navigator.clipboard){
+await navigator.clipboard.writeText(text);
+alert("Referral message copied.");
+}else{
+prompt("Share this referral message:",text);
 }
-
-else if(navigator.clipboard){
-
-await navigator.clipboard.writeText(
-text
-);
-
-alert(
-"✅ Referral message copied."
-);
-
+}catch(error){
+console.error("SHARE ERROR:",error);
 }
-
-else{
-
-prompt(
-"Share this referral message:",
-text
-);
-
-}
-
-}
-
-catch(error){
-
-console.error(
-"SHARE ERROR:",
-error
-);
-
-}
-
 };
 
 
-/* ================================================= */
 /* SUPPORT */
-/* ================================================= */
 
-window.contactSupport =
-function(){
+window.contactSupport=function(){
 
-const text =
-encodeURIComponent(
-"Hello StoryVerse Customer Service, I need assistance."
-);
-
+const text=encodeURIComponent("Hello StoryVerse Customer Service, I need assistance.");
 
 window.open(
-"https://wa.me/"+
-SUPPORT_1+
-"?text="+
-text,
-"_blank"
+"https://wa.me/"+SUPPORT_1+"?text="+text,
+"_blank",
+"noopener"
 );
-
 };
 
 </script>
