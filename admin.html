@@ -375,14 +375,12 @@ border-radius:20px;padding:3px 7px;font-size:10px;margin-left:5px;
 </div>
 </section>
 
-<!-- SUPPORT CHAT ADMIN SECTION -->
 <section id="support" class="page">
 <div class="card">
 <h2>💬 Member Support Chat</h2>
 <p class="small">View member conversations and reply directly. Messages update in real time.</p>
 <br>
 <div class="supportLayout">
-
 <div class="supportSidebar">
 <div class="supportSidebarHeader">
 <strong>Member Conversations</strong>
@@ -417,7 +415,6 @@ border-radius:20px;padding:3px 7px;font-size:10px;margin-left:5px;
 Select a conversation before sending a reply.
 </div>
 </div>
-
 </div>
 </div>
 </section>
@@ -439,16 +436,16 @@ updateDoc,deleteDoc,serverTimestamp,runTransaction,
 onSnapshot,query,orderBy
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-/* SAME FIREBASE PROJECT AS MEMBER WEBSITE */
-const firebaseConfig={
-apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
-authDomain:"story-verse-earnig.firebaseapp.com",
-databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
-projectId:"story-verse-earnig",
-storageBucket:"story-verse-earnig.firebasestorage.app",
-messagingSenderId:"650131396615",
-appId:"1:650131396615:web:ad655e6412de909d8db2a2",
-measurementId:"G-ZLQ6G156LX"
+/* UPDATED FIREBASE CONFIGURATION */
+const firebaseConfig = {
+  apiKey: "AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
+  authDomain: "story-verse-earnig.firebaseapp.com",
+  databaseURL: "https://story-verse-earnig-default-rtdb.firebaseio.com",
+  projectId: "story-verse-earnig",
+  storageBucket: "story-verse-earnig.firebasestorage.app",
+  messagingSenderId: "650131396615",
+  appId: "1:650131396615:web:23c26a565e1ff80b8db2a2",
+  measurementId: "G-VZK1086E70"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -1077,13 +1074,7 @@ try{await deleteDoc(doc(db,"notifications",id));await loadAdminNotifications();}
 catch(error){alert("Could not delete notification: "+error.message);}
 };
 
-/* =================================================
-   STORYVERSE ADMIN SUPPORT CHAT
-   Uses:
-   supportChats/{memberUID}
-   supportChats/{memberUID}/messages/{messageID}
-================================================= */
-
+/* STORYVERSE ADMIN SUPPORT CHAT */
 function stopSupportListeners(){
 if(supportListUnsubscribe){supportListUnsubscribe();supportListUnsubscribe=null;}
 if(supportMessagesUnsubscribe){supportMessagesUnsubscribe();supportMessagesUnsubscribe=null;}
@@ -1206,7 +1197,6 @@ el("adminSupportMessages").innerHTML=empty("Could not load messages: "+error.mes
 }
 );
 
-/* Mark this conversation as read by admin */
 updateDoc(doc(db,"supportChats",uid),{
 unreadByAdmin:false
 }).catch(error=>console.warn("Could not update read status:",error));
