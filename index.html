@@ -3,7 +3,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b18">
-<title>StoryVerse | Promote • Earn • Grow</title><style>
+<title>StoryVerse | Promote • Earn • Grow</title>
+<style>
 :root{--bg:#f4f7f6;--dark:#071b18;--green:#079669;--green2:#087c59;--light:#e8f7f0;--white:#fff;--text:#172b25;--muted:#71817a;--border:#e4ece8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:var(--bg);color:var(--text)}
@@ -84,7 +85,9 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 .container{padding:14px 10px}
 .card{padding:16px}
 }
-</style></head><body><div id="authScreen">
+</style>
+</head>
+<body><div id="authScreen">
 <nav class="publicNav"><div class="brand">🟢 StoryVerse</div></nav><section class="hero">
 <span>STORYVERSE PROMOTION & EARNING HUB</span>
 <h1>Promote your brand.<br><span>Earn through tasks.</span></h1>
@@ -172,9 +175,9 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 </div>
 </section><section id="promotion" class="section">
 <div class="card">
-<h2>📢 Promote Your Platform</h2><label>Promotion Category</label>
+<h2>📢 Promote Your Platform</h2>
+<label>Promotion Category</label>
 <select id="promotionType">
-
 <option>WhatsApp Channel</option>
 <option>WhatsApp Group</option>
 <option>TikTok</option>
@@ -304,7 +307,6 @@ Account Name: <strong>ANSELEM CHUKWUEBUKA AGBOM</strong>
 </section></div>
 <footer class="appFooter">© 2026 StoryVerse Promotion & Earning Hub</footer>
 </div><script type="module">
-
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 
 import{
@@ -319,6 +321,7 @@ setDoc,updateDoc,doc,query,where,limit,
 serverTimestamp,onSnapshot
 }from"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
+/* UPDATED FIREBASE CONFIGURATION */
 const firebaseConfig={
 apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
 authDomain:"story-verse-earnig.firebaseapp.com",
@@ -326,8 +329,8 @@ databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
 projectId:"story-verse-earnig",
 storageBucket:"story-verse-earnig.firebasestorage.app",
 messagingSenderId:"650131396615",
-appId:"1:650131396615:web:ad655e6412de909d8db2a2",
-measurementId:"G-ZLQ6G156LX"
+appId:"1:650131396615:web:e8a01470c3334cc78db2a2",
+measurementId:"G-HE2W3BY34Y"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -395,7 +398,6 @@ setAuthMode(authMode==="register"?"login":"register");
 function setAuthMode(m){
 authMode=m;
 const reg=m==="register";
-
 $("registerButton").classList.toggle("hidden",!reg);
 $("loginButton").classList.toggle("hidden",reg);
 $("referralField").classList.toggle("hidden",!reg);
@@ -409,8 +411,7 @@ $("authSwitchButton").textContent=reg?
 "Login instead":"Create an account";
 }
 
-/* REGISTRATION AND REFERRAL SYSTEM */
-
+/* REGISTRATION */
 window.registerUser=async()=>{
 const email=$("authEmail").value.trim().toLowerCase();
 const password=$("authPassword").value;
@@ -448,14 +449,9 @@ const refData=refDoc.data();
 referrerUid=refData.uid||refDoc.id;
 referrerEmail=refData.email||"";
 referrerCode=refData.referralCode||code;
-
-if(!referrerUid){
-throw new Error("The referral account could not be verified.");
-}
 }
 
 btn.textContent="Creating Account...";
-
 const result=await createUserWithEmailAndPassword(auth,email,password);
 const uid=result.user.uid;
 
@@ -505,7 +501,6 @@ btn.textContent="Create Account";
 };
 
 /* LOGIN */
-
 window.loginUser=async()=>{
 const email=$("authEmail").value.trim().toLowerCase();
 const password=$("authPassword").value;
@@ -529,10 +524,8 @@ btn.textContent="Login to Account";
 };
 
 /* PASSWORD RESET */
-
 window.forgotPassword=async()=>{
 const email=$("authEmail").value.trim().toLowerCase();
-
 if(!email)
 return message("authMessage","Enter your email address first.","error");
 
@@ -556,7 +549,6 @@ if(notificationUnsubscribe){
 notificationUnsubscribe();
 notificationUnsubscribe=null;
 }
-
 stopSupportChat();
 
 try{
@@ -568,12 +560,10 @@ alert("Logout error: "+e.message);
 };
 
 /* AUTHENTICATION STATE */
-
 onAuthStateChanged(auth,async user=>{
 if(user){
 $("authScreen").style.display="none";
 $("app").style.display="block";
-
 $("userEmail").textContent=user.email||"";
 $("headerEmail").textContent=user.email||"";
 $("userId").textContent=user.uid;
@@ -586,19 +576,16 @@ alert("Your account is logged in, but some information could not load: "+e.messa
 }
 }else{
 stopSupportChat();
-
 if(notificationUnsubscribe){
 notificationUnsubscribe();
 notificationUnsubscribe=null;
 }
-
 $("authScreen").style.display="block";
 $("app").style.display="none";
 }
 });
 
 /* NAVIGATION */
-
 window.showSection=(name,button)=>{
 document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
 $(name)?.classList.add("active");
@@ -617,16 +604,13 @@ b.classList.add("navActive");
 
 if(name==="notifications")loadNotifications();
 if(name==="support")startSupportChat();
-
 window.scrollTo({top:0,behavior:"smooth"});
 };
 
 /* USER PROFILE */
-
 async function getUserDocument(){
 const u=auth.currentUser;
 if(!u)return null;
-
 const s=await getDoc(doc(db,"users",u.uid));
 return s.exists()?s.data():null;
 }
@@ -649,7 +633,6 @@ referredByEmail:"",
 referredByCode:"",
 createdAt:serverTimestamp()
 },{merge:true});
-
 d=await getUserDocument();
 }
 
@@ -665,18 +648,15 @@ $("accountReferredBy").textContent=d.referredByCode||"None";
 }
 
 /* BALANCE */
-
 async function loadBalance(){
 const d=await getUserDocument();
 const v=Number(d?.balance||0).toLocaleString();
-
 $("balance").textContent=v;
 $("earningBalance").textContent=v;
 $("withdrawBalance").textContent=v;
 }
 
-/* LOAD ALL ACCOUNT DATA */
-
+/* LOAD ALL DATA */
 window.loadAllData=async()=>{
 await loadUserData();
 await loadBalance();
@@ -689,14 +669,12 @@ loadNotifications();
 };
 
 /* NOTIFICATIONS */
-
 window.loadNotifications=()=>{
 const u=auth.currentUser;
 if(!u)return;
 
 const list=$("notificationList");
 if(!list)return;
-
 if(notificationUnsubscribe)notificationUnsubscribe();
 
 notificationUnsubscribe=onSnapshot(
@@ -704,9 +682,7 @@ query(collection(db,"notifications"),where("uid","==",u.uid)),
 snap=>{
 list.innerHTML="";
 let items=[];
-
 snap.forEach(d=>items.push({id:d.id,...d.data()}));
-
 items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
 if(!items.length){
@@ -716,12 +692,10 @@ return;
 }
 
 let warnings="";
-
 items.forEach(n=>{
 const title=safe(n.title||"StoryVerse Notification");
 const body=safe(n.message||n.body||"");
 const div=document.createElement("div");
-
 div.className="notification";
 div.innerHTML=`
 <strong>${title}</strong>
@@ -737,9 +711,7 @@ if(["warning","admin_warning"].includes(String(n.type||"").toLowerCase())){
 warnings+=`<div class="card"><strong>⚠️ ${title}</strong><p>${body}</p></div>`;
 }
 });
-
 $("homeWarningArea").innerHTML=warnings;
-
 },
 e=>{
 console.error("NOTIFICATION ERROR:",e);
@@ -751,11 +723,9 @@ list.textContent="Could not load notifications: "+e.message;
 window.markNotificationRead=async id=>{
 try{
 const s=await getDoc(doc(db,"notifications",id));
-
 if(!s.exists()||s.data().uid!==auth.currentUser?.uid){
 return alert("Notification not found.");
 }
-
 await updateDoc(doc(db,"notifications",id),{
 read:true,
 readAt:serverTimestamp()
@@ -765,8 +735,7 @@ alert("Could not update notification: "+e.message);
 }
 };
 
-/* TASKS - CORRECTED */
-
+/* TASKS - FIXED TEMPLATE STRING */
 window.loadTasks=async()=>{
 const u=auth.currentUser;
 if(!u)return;
@@ -822,7 +791,6 @@ list.textContent="Could not load tasks: "+e.message;
 window.openTask=encoded=>{
 try{
 const u=new URL(decodeURIComponent(encoded));
-
 if(["http:","https:"].includes(u.protocol)){
 window.open(u.href,"_blank","noopener");
 }else{
@@ -834,58 +802,48 @@ alert("Invalid task link");
 };
 
 /* IMAGE COMPRESSION */
-
 function compressImage(file){
 return new Promise((resolve,reject)=>{
 const r=new FileReader();
-
 r.onload=e=>{
 const img=new Image();
-
 img.onload=()=>{
 let w=img.width;
 let h=img.height;
 const max=1200;
 
 if(w>max){
-h=Math.round(h*max/w);
+h=Math.round(hmax/w);
 w=max;
 }
-
 if(h>max){
-w=Math.round(w*max/h);
+w=Math.round(wmax/h);
 h=max;
 }
 
 const c=document.createElement("canvas");
 c.width=w;
 c.height=h;
-
 c.getContext("2d").drawImage(img,0,0,w,h);
 resolve(c.toDataURL("image/jpeg",.65));
 };
-
 img.onerror=reject;
 img.src=e.target.result;
 };
-
 r.onerror=reject;
 r.readAsDataURL(file);
 });
 }
 
 /* SUBMIT TASK PROOF */
-
 window.submitProof=async taskId=>{
 const u=auth.currentUser;
 const file=$("proof_"+taskId)?.files[0];
-
 if(!file)return alert("Select a proof image.");
 
 try{
 const t=await getDoc(doc(db,"tasks",taskId));
 if(!t.exists())throw Error("Task not found");
-
 const d=t.data();
 
 await addDoc(collection(db,"taskSubmissions"),{
@@ -903,7 +861,6 @@ submittedAt:serverTimestamp()
 alert("Proof submitted. Waiting for admin approval.");
 loadTasks();
 loadSubmissions();
-
 }catch(e){
 console.error(e);
 alert("Could not submit proof: "+e.message);
@@ -911,11 +868,9 @@ alert("Could not submit proof: "+e.message);
 };
 
 /* MY SUBMISSIONS */
-
 window.loadSubmissions=async()=>{
 const u=auth.currentUser;
 if(!u)return;
-
 const list=$("submissionList");
 
 try{
@@ -926,7 +881,6 @@ where("uid","==",u.uid)
 
 let a=[];
 s.forEach(d=>a.push(d.data()));
-
 a.sort((x,y)=>(y.submittedAt?.seconds||0)-(x.submittedAt?.seconds||0));
 
 list.innerHTML=a.length?"":"<div class='empty'>No task submissions yet.</div>";
@@ -945,11 +899,9 @@ list.innerHTML+=`
 list.textContent=e.message;
 }
 };/* PAYMENT RECEIPT PREVIEW */
-
 window.previewPaymentProof=event=>{
 const f=event.target.files[0];
 if(!f)return;
-
 const r=new FileReader();
 r.onload=e=>{
 $("paymentProofPreview").src=e.target.result;
@@ -959,7 +911,6 @@ r.readAsDataURL(f);
 };
 
 /* PROMOTION SUBMISSION */
-
 window.submitPromotion=async()=>{
 const u=auth.currentUser;
 const link=$("promotionLink").value.trim();
@@ -997,12 +948,10 @@ createdAt:serverTimestamp()
 });
 
 message("promotionMessage","Promotion submitted successfully. Waiting for admin review.");
-
 $("promotionLink").value="";
 $("paymentProofImage").value="";
 $("paymentProofNote").value="";
 $("paymentProofPreview").style.display="none";
-
 loadPromotionOrders();
 
 }catch(e){
@@ -1015,11 +964,9 @@ b.textContent="Submit Promotion Request";
 };
 
 /* PROMOTION HISTORY */
-
 window.loadPromotionOrders=async()=>{
 const u=auth.currentUser;
 if(!u)return;
-
 const list=$("promotionOrders");
 
 try{
@@ -1030,7 +977,6 @@ where("uid","==",u.uid)
 
 let a=[];
 s.forEach(d=>a.push(d.data()));
-
 a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
 
 list.innerHTML=a.length?"":"<div class='empty'>No promotion orders yet.</div>";
@@ -1051,10 +997,8 @@ list.innerHTML+=`
 list.textContent=e.message;
 }
 };/* WITHDRAWAL REQUEST */
-
 window.submitWithdrawal=async()=>{
 const u=auth.currentUser;
-
 const amount=Number($("withdrawAmount").value);
 const bank=$("bankName").value.trim();
 const account=$("accountNumber").value.trim();
@@ -1063,7 +1007,6 @@ const name=$("accountName").value.trim();
 if(!amount||!bank||!name||!/^\d{10}$/.test(account)){
 return message("withdrawMessage","Complete all fields and enter a valid 10-digit account number.","error");
 }
-
 if(amount<100){
 return message("withdrawMessage","Minimum withdrawal is ₦100.","error");
 }
@@ -1089,12 +1032,10 @@ createdAt:serverTimestamp()
 });
 
 message("withdrawMessage","Withdrawal request submitted. Waiting for review.");
-
 $("withdrawAmount").value="";
 $("bankName").value="";
 $("accountNumber").value="";
 $("accountName").value="";
-
 loadWithdrawals();
 
 }catch(e){
@@ -1103,7 +1044,6 @@ message("withdrawMessage",e.message,"error");
 };
 
 /* WITHDRAWAL HISTORY */
-
 window.loadWithdrawals=async()=>{
 const u=auth.currentUser;
 if(!u)return;
@@ -1116,7 +1056,6 @@ where("uid","==",u.uid)
 
 let a=[];
 s.forEach(d=>a.push(d.data()));
-
 a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
 
 $("withdrawalList").innerHTML=a.length?"":"<div class='empty'>No withdrawals yet.</div>";
@@ -1136,14 +1075,12 @@ $("withdrawalList").innerHTML+=`
 $("withdrawalList").textContent=e.message;
 }
 };/* REFERRAL HISTORY */
-
 window.loadReferralData=async()=>{
 const u=auth.currentUser;
 if(!u)return;
 
 try{
 const d=await getUserDocument();
-
 $("myReferrer").textContent=d?.referredByCode||"You did not register with a referral code.";
 
 const s=await getDocs(query(
@@ -1153,7 +1090,6 @@ where("referrerUid","==",u.uid)
 
 let a=[];
 s.forEach(x=>a.push(x.data()));
-
 a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
 
 $("myReferralsList").innerHTML=a.length?"":"<div class='empty'>No referrals yet.</div>";
@@ -1171,7 +1107,6 @@ $("myReferralsList").innerHTML+=`
 $("myReferralsList").textContent=e.message;
 }
 };/* COPY REFERRAL LINK */
-
 window.copyReferral=async()=>{
 try{
 const d=await getUserDocument();
@@ -1190,13 +1125,11 @@ alert("Could not get referral link: "+e.message);
 };
 
 /* SHARE REFERRAL LINK */
-
 window.shareReferral=async()=>{
 try{
 const d=await getUserDocument();
 const code=d?.referralCode||referralCode(auth.currentUser.uid);
 const link=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
-
 const text="Join StoryVerse Promotion & Earning Hub!\nPromote • Earn • Grow\n"+link;
 
 if(navigator.share){
@@ -1215,7 +1148,6 @@ alert("Could not share referral link: "+e.message);
 };
 
 /* REAL-TIME SUPPORT CHAT */
-
 function startSupportChat(){
 const u=auth.currentUser;
 if(!u)return;
@@ -1224,7 +1156,6 @@ stopSupportChat();
 
 const box=$("supportMessages");
 const status=$("supportChatStatus");
-
 box.innerHTML="<div class='empty'>Loading messages...</div>";
 status.textContent="Connecting to StoryVerse support...";
 
@@ -1232,11 +1163,8 @@ const ref=collection(db,"supportChats",u.uid,"messages");
 
 supportUnsubscribe=onSnapshot(ref,snap=>{
 let messages=[];
-
 snap.forEach(d=>messages.push({id:d.id,...d.data()}));
-
 messages.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
-
 box.innerHTML="";
 
 if(!messages.length){
@@ -1246,7 +1174,6 @@ box.innerHTML="<div class='empty'>💬 Welcome to StoryVerse Support.<br><br>Sen
 messages.forEach(m=>{
 const admin=m.sender==="admin";
 const div=document.createElement("div");
-
 div.className="chatMessage "+(admin?"admin":"member");
 div.innerHTML=`
 
@@ -1255,20 +1182,15 @@ div.innerHTML=`
 <div class="chatTime">${formatDate(m.createdAt)}</div>
 `;
 box.appendChild(div);
-});box.scrollTop=box.scrollHeight;
+});
+box.scrollTop=box.scrollHeight;
 status.textContent="● Connected to StoryVerse Support";
-
 },error=>{
 console.error("SUPPORT CHAT ERROR",error);
 status.textContent="Unable to connect to support.";
-box.innerHTML=`
-
-<div class="msg error" style="display:block">
-Could not load messages: ${safe(error.message)}
-</div>`;
+box.innerHTML=`<div class="msg error" style="display:block">Could not load messages: ${safe(error.message)}</div>`;
 });
 }/* SEND SUPPORT MESSAGE */
-
 window.sendSupportMessage=async()=>{
 const u=auth.currentUser;
 if(!u)return alert("Please login first.");
@@ -1280,7 +1202,6 @@ const text=input.value.trim();
 if(!text){
 return message("supportMessageNotice","Please type a message.","error");
 }
-
 if(text.length>2000){
 return message("supportMessageNotice","Message is too long.","error");
 }
@@ -1307,7 +1228,6 @@ createdAt:serverTimestamp()
 
 input.value="";
 $("supportMessageNotice").style.display="none";
-
 }catch(e){
 console.error(e);
 message("supportMessageNotice","Message could not be sent: "+e.message,"error");
@@ -1316,7 +1236,7 @@ button.disabled=false;
 button.textContent="Send ➤";
 }
 };
-
 </script>
+
 </body>
 </html>
