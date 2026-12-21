@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -17,6 +16,10 @@ main{max-width:1200px;margin:20px auto;padding:0 14px}.panel,.stat{background:va
 h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.item{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.item p{margin:7px 0;overflow-wrap:anywhere}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700;background:#edf0f5;color:#455064}.badge.pending{background:#fff0d4;color:#8b5b08}.badge.approved,.badge.paid,.badge.completed,.badge.active{background:#dff5e9;color:#11633c}.badge.rejected,.badge.inactive{background:#ffe4e7;color:#a32636}
 .proof{max-width:240px;max-height:220px;display:block;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:8px}.empty{padding:25px;text-align:center;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .notice{padding:11px 13px;border-radius:9px;background:#edf3ff;color:#29436e;margin-bottom:13px;font-size:13px}.error{background:#ffe8eb;color:#8d2332}.ok{background:#e3f7ec;color:#145b38}
+.chat-message{padding:11px;border-radius:9px;margin:8px 0;border:1px solid var(--line);overflow-wrap:anywhere}
+.chat-user{background:#fff}
+.chat-admin{background:#e3f7ec}
+.chat-box{background:#f3f5f9;padding:12px;border-radius:10px;margin:12px 0}
 @media(max-width:600px){main{margin:12px auto}.panel{padding:13px}.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:18px}}
 </style>
 </head>
@@ -24,9 +27,7 @@ h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}.muted{color:
 <header>
   <div><h1>StoryVerse Admin Dashboard</h1><p id="adminIdentity">Sign in with your administrator account</p></div>
   <button id="logoutBtn" class="danger hidden" type="button">Log out</button>
-</header>
-
-<main>
+</header><main>
   <section id="loginPanel" class="panel login">
     <h2>Admin Login</h2>
     <div class="notice">Use the administrator email and password already registered in Firebase Authentication. Do not share your password.</div>
@@ -36,9 +37,7 @@ h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}.muted{color:
       <button type="submit" style="width:100%">Sign in</button>
     </form>
     <p id="loginMessage" class="muted" role="status"></p>
-  </section>
-
-  <section id="dashboard" class="hidden">
+  </section>  <section id="dashboard" class="hidden">
     <div id="globalMessage" class="notice hidden" role="status"></div>
     <div class="stats">
       <div class="stat"><span>Registered users</span><strong id="statUsers">0</strong></div>
@@ -46,64 +45,73 @@ h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}.muted{color:
       <div class="stat"><span>Pending referrals</span><strong id="statReferrals">0</strong></div>
       <div class="stat"><span>Pending promotions</span><strong id="statPromotions">0</strong></div>
       <div class="stat"><span>Pending withdrawals</span><strong id="statWithdrawals">0</strong></div>
+    </div><nav class="tabs" aria-label="Admin sections">
+  <button class="active" data-tab="users">Users</button>
+  <button data-tab="tasks">Tasks</button>
+  <button data-tab="proofs">Task proofs</button>
+  <button data-tab="referrals">Referrals</button>
+  <button data-tab="promotions">Promotions</button>
+  <button data-tab="withdrawals">Withdrawals</button>
+  <button data-tab="notifications">Notifications & warnings</button>
+  <button data-tab="support">Customer Service Support</button>
+</nav>
+
+<section id="tab-users" class="panel tab-panel">
+  <h2>Registered users</h2>
+  <div class="toolbar"><input id="userSearch" placeholder="Search name, email or UID"><button id="refreshBtn" class="secondary">Refresh data</button></div>
+  <div id="usersList"></div>
+</section>
+
+<section id="tab-tasks" class="panel tab-panel hidden">
+  <h2>Create a task</h2>
+  <form id="taskForm">
+    <div class="grid2">
+      <div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required maxlength="100"></div>
+      <div class="field"><label for="taskReward">Reward (₦)</label><input id="taskReward" type="number" min="1" step="1" required></div>
     </div>
+    <div class="field"><label for="taskDescription">Description / instructions</label><textarea id="taskDescription" required></textarea></div>
+    <div class="field"><label for="taskLink">Task link (optional)</label><input id="taskLink" type="url" placeholder="https://..."></div>
+    <button type="submit">Create task</button>
+  </form>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h2>Existing tasks</h2><div id="tasksList"></div>
+</section>
 
-    <nav class="tabs" aria-label="Admin sections">
-      <button class="active" data-tab="users">Users</button>
-      <button data-tab="tasks">Tasks</button>
-      <button data-tab="proofs">Task proofs</button>
-      <button data-tab="referrals">Referrals</button>
-      <button data-tab="promotions">Promotions</button>
-      <button data-tab="withdrawals">Withdrawals</button>
-      <button data-tab="notifications">Notifications & warnings</button>
-    </nav>
+<section id="tab-proofs" class="panel tab-panel hidden"><h2>Task proof submissions</h2><div id="proofsList"></div></section>
 
-    <section id="tab-users" class="panel tab-panel">
-      <h2>Registered users</h2>
-      <div class="toolbar"><input id="userSearch" placeholder="Search name, email or UID"><button id="refreshBtn" class="secondary">Refresh data</button></div>
-      <div id="usersList"></div>
-    </section>
+<section id="tab-referrals" class="panel tab-panel hidden">
+  <h2>Referral approvals</h2>
+  <div class="field" style="max-width:260px"><label for="referralBonus">Referral bonus (₦)</label><input id="referralBonus" type="number" min="0" step="1" value="200"></div>
+  <div id="referralsList"></div>
+</section>
 
-    <section id="tab-tasks" class="panel tab-panel hidden">
-      <h2>Create a task</h2>
-      <form id="taskForm">
-        <div class="grid2">
-          <div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required maxlength="100"></div>
-          <div class="field"><label for="taskReward">Reward (₦)</label><input id="taskReward" type="number" min="1" step="1" required></div>
-        </div>
-        <div class="field"><label for="taskDescription">Description / instructions</label><textarea id="taskDescription" required></textarea></div>
-        <div class="field"><label for="taskLink">Task link (optional)</label><input id="taskLink" type="url" placeholder="https://..."></div>
-        <button type="submit">Create task</button>
-      </form>
-      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-      <h2>Existing tasks</h2><div id="tasksList"></div>
-    </section>
+<section id="tab-promotions" class="panel tab-panel hidden"><h2>Promotion orders</h2><div id="promotionsList"></div></section>
+<section id="tab-withdrawals" class="panel tab-panel hidden"><h2>Withdrawal requests</h2><div id="withdrawalsList"></div></section>
 
-    <section id="tab-proofs" class="panel tab-panel hidden"><h2>Task proof submissions</h2><div id="proofsList"></div></section>
-    <section id="tab-referrals" class="panel tab-panel hidden">
-      <h2>Referral approvals</h2>
-      <div class="field" style="max-width:260px"><label for="referralBonus">Referral bonus (₦)</label><input id="referralBonus" type="number" min="0" step="1" value="200"></div>
-      <div id="referralsList"></div>
-    </section>
-    <section id="tab-promotions" class="panel tab-panel hidden"><h2>Promotion orders</h2><div id="promotionsList"></div></section>
-    <section id="tab-withdrawals" class="panel tab-panel hidden"><h2>Withdrawal requests</h2><div id="withdrawalsList"></div></section>
+<section id="tab-notifications" class="panel tab-panel hidden">
+  <h2>Send a notification or warning</h2>
+  <form id="notificationForm">
+    <div class="field"><label for="noticeUser">Select user</label><select id="noticeUser" required><option value="">Choose a user</option></select></div>
+    <div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle" required maxlength="100" placeholder="Account warning"></div>
+    <div class="field"><label for="noticeType">Message type</label><select id="noticeType"><option value="notification">Normal notification</option><option value="warning">Admin warning</option></select></div>
+    <div class="field"><label for="noticeMessage">Message</label><textarea id="noticeMessage" required maxlength="1500" placeholder="Write your message to this user..."></textarea></div>
+    <button type="submit">Send message</button>
+  </form>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <h2>Recently sent messages</h2><div id="notificationsList"></div>
+</section>
 
-    <section id="tab-notifications" class="panel tab-panel hidden">
-      <h2>Send a notification or warning</h2>
-      <form id="notificationForm">
-        <div class="field"><label for="noticeUser">Select user</label><select id="noticeUser" required><option value="">Choose a user</option></select></div>
-        <div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle" required maxlength="100" placeholder="Account warning"></div>
-        <div class="field"><label for="noticeType">Message type</label><select id="noticeType"><option value="notification">Normal notification</option><option value="warning">Admin warning</option></select></div>
-        <div class="field"><label for="noticeMessage">Message</label><textarea id="noticeMessage" required maxlength="1500" placeholder="Write your message to this user..."></textarea></div>
-        <button type="submit">Send message</button>
-      </form>
-      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-      <h2>Recently sent messages</h2><div id="notificationsList"></div>
-    </section>
+<section id="tab-support" class="panel tab-panel hidden">
+  <h2>Customer Service Support</h2>
+  <div class="notice">View messages sent by StoryVerse members and reply directly to their conversations.</div>
+  <button id="refreshSupportBtn" class="secondary" type="button">Refresh Support Messages</button>
+  <div id="supportChatsList">
+    <div class="empty">Open this section to load customer conversations.</div>
+  </div>
+</section>
+
   </section>
-</main>
-
-<script type="module">
+</main><script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import {
   getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
@@ -129,6 +137,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
+
 let allUsers = [], allTasks = [], allProofs = [], allReferrals = [], allPromotions = [], allWithdrawals = [], allNotifications = [];
 let currentAdmin = null;
 
@@ -455,73 +464,279 @@ $("notificationForm").addEventListener("submit", async e => {
   } catch(err) { showMessage("Could not send message: " + err.message, true); }
 });
 
-document.addEventListener("click", async e => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
+/* CUSTOMER SERVICE SUPPORT */
+async function loadSupportChats() {
   requireAdmin();
-  const action = btn.dataset.action, id = btn.dataset.id;
-  if (!id) return;
-  if (!confirm(actionConfirmText(action))) return;
-  btn.disabled = true;
+
+  const container = $("supportChatsList");
+  container.innerHTML = `<div class="empty">Loading customer messages...</div>`;
+
   try {
-    if (action === "toggle-task") {
-      await updateDoc(doc(db,"tasks",id),{active:btn.dataset.active === "true"});
-    } else if (action === "delete-task") {
-      await deleteDoc(doc(db,"tasks",id));
-    } else if (action === "approve-proof") {
-      await approveProof(id);
-    } else if (action === "reject-proof") {
-      await updateDoc(doc(db,"taskSubmissions",id),{status:"Rejected",rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
-    } else if (action === "approve-referral") {
-      await approveReferral(id);
-    } else if (action === "reject-referral") {
-      await updateDoc(doc(db,"referrals",id),{status:"Rejected",credited:false,rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
-    } else if (action === "approve-promotion") {
-      await updateDoc(doc(db,"promotionOrders",id),{paymentStatus:"Approved",paymentApprovedAt:serverTimestamp(),processedBy:currentAdmin.uid});
-    } else if (action === "reject-promotion") {
-      await updateDoc(doc(db,"promotionOrders",id),{paymentStatus:"Rejected",promotionStatus:"Rejected",rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
-    } else if (action === "complete-promotion") {
-      await updateDoc(doc(db,"promotionOrders",id),{promotionStatus:"Completed",completedAt:serverTimestamp(),processedBy:currentAdmin.uid});
-    } else if (action === "pay-withdrawal") {
-      await payWithdrawal(id);
-    } else if (action === "reject-withdrawal") {
-      await updateDoc(doc(db,"withdrawals",id),{status:"Rejected",rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
-    } else if (action === "delete-notification") {
-      await deleteDoc(doc(db,"notifications",id));
+    const chatsSnap = await getDocs(collection(db,"supportChats"));
+
+    if (chatsSnap.empty) {
+      container.innerHTML = `<div class="empty">No customer support conversations found. Check that the member website creates a supportChats document for each customer.</div>`;
+      return;
     }
-    await loadAllData();
-    showMessage("Action completed successfully.");
-  } catch(err) {
-    showMessage("Action failed: " + (err.message || err), true);
-    btn.disabled = false;
+
+    const chats = [];
+
+    for (const chatDoc of chatsSnap.docs) {
+      const uid = chatDoc.id;
+      const chatData = chatDoc.data();
+
+      const messagesSnap = await getDocs(
+        collection(db,"supportChats",uid,"messages")
+      );
+
+      const messages = messagesSnap.docs.map(d => ({
+        id:d.id,
+        ...d.data()
+      }));
+
+      messages.sort((a,b) => toMillis(a.createdAt)-toMillis(b.createdAt));
+
+      chats.push({uid,chatData,messages});
+    }
+
+    chats.sort((a,b) => {
+      const aTime = a.messages.length
+        ? toMillis(a.messages[a.messages.length-1].createdAt)
+        : 0;
+      const bTime = b.messages.length
+        ? toMillis(b.messages[b.messages.length-1].createdAt)
+        : 0;
+      return bTime-aTime;
+    });
+
+    container.innerHTML = chats.map(chat => {
+      const member = findUser(chat.uid);
+      const displayName =
+        chat.chatData.name ||
+        chat.chatData.fullName ||
+        (member ? userName(member) : "") ||
+        chat.chatData.email ||
+        (member ? member.email : "") ||
+        "StoryVerse Member";
+
+      return `
+        <article class="item">
+          <div class="item-top">
+            <strong>Customer Conversation</strong>
+            <span class="badge active">${chat.messages.length} messages</span>
+          </div>
+
+          <p><b>Customer:</b> ${esc(displayName)}</p>
+          <p><b>Email:</b> ${esc(chat.chatData.email || (member && member.email) || "Not provided")}</p>
+          <p><b>Customer UID:</b> ${esc(chat.uid)}</p>
+
+          <div class="chat-box">
+            ${
+              chat.messages.length
+              ? chat.messages.map(m => `
+                <div class="chat-message ${m.sender === "admin" ? "chat-admin" : "chat-user"}">
+                  <strong>${m.sender === "admin" ? "StoryVerse Admin" : "Customer"}</strong>
+                  <p>${esc(m.text || m.message || "")}</p>
+                  <small class="muted">${dateText(m.createdAt)}</small>
+                </div>
+              `).join("")
+              : `<p class="muted">No messages in this conversation yet.</p>`
+            }
+          </div>
+
+          <form class="support-reply-form" data-support-form="${esc(chat.uid)}">
+            <div class="field">
+              <label>Reply to this customer</label>
+              <textarea name="reply" maxlength="2000" placeholder="Type your customer service reply..." required></textarea>        </div>
+        <button type="submit" class="success">Send Reply</button>
+      </form>
+    </article>
+  `;
+}).join("");
+
+} catch(error) {
+container.innerHTML = "<div class="notice error"> Could not load support messages: ${esc(error.message)} </div>";
+}
+}
+
+$("refreshSupportBtn").addEventListener("click", async () => {
+try {
+await loadSupportChats();
+} catch(error) {
+showMessage(error.message,true);
+}
+});
+
+document.addEventListener("submit", async e => {
+const form = e.target.closest("form[data-support-form]");
+if (!form) return;
+
+e.preventDefault();
+
+try {
+requireAdmin();
+
+const uid = form.dataset.supportForm;
+const textarea = form.querySelector('[name="reply"]');
+const message = textarea.value.trim();
+
+if (!uid || !message) {
+  showMessage("Enter a reply before sending.",true);
+  return;
+}
+
+const button = form.querySelector('button[type="submit"]');
+button.disabled = true;
+button.textContent = "Sending...";
+
+await addDoc(
+  collection(db,"supportChats",uid,"messages"),
+  {
+    uid:uid,
+    sender:"admin",
+    text:message,
+    read:false,
+    createdAt:serverTimestamp()
   }
+);
+
+await loadSupportChats();
+showMessage("Your customer service reply has been sent.");
+
+} catch(error) {
+showMessage("Could not send reply: " + error.message,true);
+
+const button = form.querySelector('button[type="submit"]');
+if (button) {
+  button.disabled = false;
+  button.textContent = "Send Reply";
+}
+
+}
+});
+
+/* ADMIN ACTIONS */
+document.addEventListener("click", async e => {
+const btn = e.target.closest("button[data-action]");
+if (!btn) return;
+
+try {
+requireAdmin();
+} catch(error) {
+showMessage(error.message,true);
+return;
+}
+
+const action = btn.dataset.action;
+const id = btn.dataset.id;
+if (!id) return;
+
+if (!confirm(actionConfirmText(action))) return;
+
+btn.disabled = true;
+
+try {
+if (action === "toggle-task") {
+await updateDoc(doc(db,"tasks",id),{
+active:btn.dataset.active === "true"
+});
+} else if (action === "delete-task") {
+await deleteDoc(doc(db,"tasks",id));
+} else if (action === "approve-proof") {
+await approveProof(id);
+} else if (action === "reject-proof") {
+await updateDoc(doc(db,"taskSubmissions",id),{
+status:"Rejected",
+rejectedAt:serverTimestamp(),
+processedBy:currentAdmin.uid
+});
+} else if (action === "approve-referral") {
+await approveReferral(id);
+} else if (action === "reject-referral") {
+await updateDoc(doc(db,"referrals",id),{
+status:"Rejected",
+credited:false,
+rejectedAt:serverTimestamp(),
+processedBy:currentAdmin.uid
+});
+} else if (action === "approve-promotion") {
+await updateDoc(doc(db,"promotionOrders",id),{
+paymentStatus:"Approved",
+paymentApprovedAt:serverTimestamp(),
+processedBy:currentAdmin.uid
+});
+} else if (action === "reject-promotion") {
+await updateDoc(doc(db,"promotionOrders",id),{
+paymentStatus:"Rejected",
+promotionStatus:"Rejected",
+rejectedAt:serverTimestamp(),
+processedBy:currentAdmin.uid
+});
+} else if (action === "complete-promotion") {
+await updateDoc(doc(db,"promotionOrders",id),{
+promotionStatus:"Completed",
+completedAt:serverTimestamp(),
+processedBy:currentAdmin.uid
+});
+} else if (action === "pay-withdrawal") {
+await payWithdrawal(id);
+} else if (action === "reject-withdrawal") {
+await updateDoc(doc(db,"withdrawals",id),{
+status:"Rejected",
+rejectedAt:serverTimestamp(),
+processedBy:currentAdmin.uid
+});
+} else if (action === "delete-notification") {
+await deleteDoc(doc(db,"notifications",id));
+}
+
+await loadAllData();
+showMessage("Action completed successfully.");
+
+} catch(err) {
+showMessage("Action failed: " + (err.message || err), true);
+btn.disabled = false;
+}
 });
 
 function actionConfirmText(action) {
-  const messages = {
-    "toggle-task":"Change this task's active status?",
-    "delete-task":"Delete this task? This cannot be undone.",
-    "approve-proof":"Approve this proof and credit the user's balance?",
-    "reject-proof":"Reject this task proof?",
-    "approve-referral":"Approve this referral and credit the referrer?",
-    "reject-referral":"Reject this referral?",
-    "approve-promotion":"Approve the payment for this promotion?",
-    "reject-promotion":"Reject this promotion payment?",
-    "complete-promotion":"Mark this promotion as completed?",
-    "pay-withdrawal":"Confirm that you have actually paid this withdrawal? The amount will be deducted from the user's balance.",
-    "reject-withdrawal":"Reject this withdrawal request? No balance will be deducted.",
-    "delete-notification":"Delete this notification?"
-  };
-  return messages[action] || "Continue with this action?";
+const messages = {
+"toggle-task":"Change this task's active status?",
+"delete-task":"Delete this task? This cannot be undone.",
+"approve-proof":"Approve this proof and credit the user's balance?",
+"reject-proof":"Reject this task proof?",
+"approve-referral":"Approve this referral and credit the referrer?",
+"reject-referral":"Reject this referral?",
+"approve-promotion":"Approve the payment for this promotion?",
+"reject-promotion":"Reject this promotion payment?",
+"complete-promotion":"Mark this promotion as completed?",
+"pay-withdrawal":"Confirm that you have actually paid this withdrawal? The amount will be deducted from the user's balance.",
+"reject-withdrawal":"Reject this withdrawal request? No balance will be deducted.",
+"delete-notification":"Delete this notification?"
+};
+return messages[action] || "Continue with this action?";
 }
 
+/* TAB NAVIGATION */
 document.querySelectorAll(".tabs button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active",b===button));
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-    $("tab-" + button.dataset.tab).classList.remove("hidden");
-  });
+button.addEventListener("click", async () => {
+document.querySelectorAll(".tabs button").forEach(b =>
+b.classList.toggle("active",b===button)
+);
+
+document.querySelectorAll(".tab-panel").forEach(p =>
+  p.classList.add("hidden")
+);
+
+$("tab-" + button.dataset.tab).classList.remove("hidden");
+
+if (button.dataset.tab === "support") {
+  await loadSupportChats();
+}
+
+});
 });
 </script>
+
 </body>
 </html>
