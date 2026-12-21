@@ -121,7 +121,8 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <div id="authMessage" class="msg"></div>
 </div>
 </section><footer class="publicFooter">StoryVerse Promotion & Earning Hub<br>© 2026 StoryVerse</footer>
-</div><div id="app"><header class="appHeader">
+</div><div id="app">
+<header class="appHeader">
 <div class="appHeaderInner">
 <div class="brand">🟢 StoryVerse<p>Promotion & Earning Hub</p></div>
 <div class="headerUser" id="headerEmail"></div>
@@ -135,7 +136,8 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <button onclick="showSection('account',this)">👤 Account</button>
 <button onclick="showSection('support',this)">💬 Support</button>
 </nav><div class="container"><section id="home" class="section active">
-<div id="homeWarningArea"></div><div class="card">
+<div id="homeWarningArea"></div>
+<div class="card">
 <h2>Welcome to StoryVerse 👋</h2>
 <p class="small">Manage your promotions, tasks, referrals and account activity.</p>
 </div><div class="balanceBox">
@@ -487,8 +489,7 @@ createdAt:serverTimestamp()
 });
 }
 
-message(
-"authMessage",
+message("authMessage",
 referrerUid?
 "Account created successfully! Your referral has been recorded.":
 "Account created successfully. Welcome to StoryVerse!"
@@ -517,9 +518,7 @@ const btn=$("loginButton");
 try{
 btn.disabled=true;
 btn.textContent="Logging in...";
-
 await signInWithEmailAndPassword(auth,email,password);
-
 }catch(e){
 console.error("LOGIN ERROR:",e);
 message("authMessage","Login failed: "+e.message,"error");
@@ -585,7 +584,6 @@ await loadAllData();
 console.error("ACCOUNT LOADING ERROR:",e);
 alert("Your account is logged in, but some information could not load: "+e.message);
 }
-
 }else{
 stopSupportChat();
 
@@ -603,7 +601,6 @@ $("app").style.display="none";
 
 window.showSection=(name,button)=>{
 document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-
 $(name)?.classList.add("active");
 
 document.querySelectorAll(".appNav button").forEach(b=>b.classList.remove("navActive"));
@@ -710,9 +707,7 @@ let items=[];
 
 snap.forEach(d=>items.push({id:d.id,...d.data()}));
 
-items.sort((a,b)=>
-(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-);
+items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
 
 if(!items.length){
 list.innerHTML="<div class='empty'>No notifications yet.</div>";
@@ -728,7 +723,6 @@ const body=safe(n.message||n.body||"");
 const div=document.createElement("div");
 
 div.className="notification";
-
 div.innerHTML=`
 <strong>${title}</strong>
 <p>${body}</p>
@@ -737,7 +731,6 @@ ${n.read===true?
 "<span class='status approved'>Read</span>":
 `<button class="btn green" onclick="markNotificationRead('${n.id}')">Mark as Read</button>`}
 `;
-
 list.appendChild(div);
 
 if(["warning","admin_warning"].includes(String(n.type||"").toLowerCase())){
@@ -767,13 +760,12 @@ await updateDoc(doc(db,"notifications",id),{
 read:true,
 readAt:serverTimestamp()
 });
-
 }catch(e){
 alert("Could not update notification: "+e.message);
 }
 };
 
-/* TASKS */
+/* TASKS - CORRECTED */
 
 window.loadTasks=async()=>{
 const u=auth.currentUser;
@@ -806,18 +798,17 @@ return;
 tasks.forEach(d=>{
 const t=d.data();
 const div=document.createElement("div");
-
 div.className="task";
 
 div.innerHTML=`
 <h3>${safe(t.title||"Task")}</h3>
 <p>${safe(t.description||"Complete this task.")}</p>
 <span class="reward">Reward: ₦${Number(t.reward||0).toLocaleString()}</span>
-${done.has(d.id)?
-"<p>Already submitted</p>":
-`<button class="btn" onclick="openTask('${encodeURIComponent(t.link||"#")}')">Open Task</button>
+${done.has(d.id)
+? "<p>Already submitted</p>"
+: `<button class="btn" onclick="openTask('${encodeURIComponent(t.link||"#")}')">Open Task</button>
 <input type="file" id="proof_${d.id}" accept="image/*">
-<textarea id="proofText_${d.id}" placeholder="Optional explanation"></textarea><button class="btn green" onclick="submitProof('${d.id}')">Submit Image Proof</button>"} ";
+<textarea id="proofText_${d.id}" placeholder="Optional explanation"></textarea><button class="btn green" onclick="submitProof('${d.id}')">Submit Image Proof</button>"}";
 
 list.appendChild(div);
 });
@@ -837,7 +828,6 @@ window.open(u.href,"_blank","noopener");
 }else{
 alert("Invalid task link");
 }
-
 }catch(e){
 alert("Invalid task link");
 }
@@ -872,7 +862,6 @@ c.width=w;
 c.height=h;
 
 c.getContext("2d").drawImage(img,0,0,w,h);
-
 resolve(c.toDataURL("image/jpeg",.65));
 };
 
@@ -895,7 +884,6 @@ if(!file)return alert("Select a proof image.");
 
 try{
 const t=await getDoc(doc(db,"tasks",taskId));
-
 if(!t.exists())throw Error("Task not found");
 
 const d=t.data();
@@ -913,7 +901,6 @@ submittedAt:serverTimestamp()
 });
 
 alert("Proof submitted. Waiting for admin approval.");
-
 loadTasks();
 loadSubmissions();
 
@@ -940,9 +927,7 @@ where("uid","==",u.uid)
 let a=[];
 s.forEach(d=>a.push(d.data()));
 
-a.sort((x,y)=>
-(y.submittedAt?.seconds||0)-(x.submittedAt?.seconds||0)
-);
+a.sort((x,y)=>(y.submittedAt?.seconds||0)-(x.submittedAt?.seconds||0));
 
 list.innerHTML=a.length?"":"<div class='empty'>No task submissions yet.</div>";
 
@@ -955,24 +940,21 @@ list.innerHTML+=`
 <p class="small">${formatDate(d.submittedAt)}</p>
 <span class="status ${statusClass(d.status)}">${safe(d.status||"Pending")}</span>
 </div>`;
-});}catch(e){
+});
+}catch(e){
 list.textContent=e.message;
 }
-};
-
-/* PAYMENT RECEIPT PREVIEW */
+};/* PAYMENT RECEIPT PREVIEW */
 
 window.previewPaymentProof=event=>{
 const f=event.target.files[0];
 if(!f)return;
 
 const r=new FileReader();
-
 r.onload=e=>{
 $("paymentProofPreview").src=e.target.result;
 $("paymentProofPreview").style.display="block";
 };
-
 r.readAsDataURL(f);
 };
 
@@ -1049,9 +1031,7 @@ where("uid","==",u.uid)
 let a=[];
 s.forEach(d=>a.push(d.data()));
 
-a.sort((x,y)=>
-(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)
-);
+a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
 
 list.innerHTML=a.length?"":"<div class='empty'>No promotion orders yet.</div>";
 
@@ -1066,12 +1046,11 @@ list.innerHTML+=`
 <p>Promotion: <span class="status ${statusClass(d.promotionStatus)}">${safe(d.promotionStatus||"Pending")}</span></p>
 <p class="small">${formatDate(d.createdAt)}</p>
 </div>`;
-});}catch(e){
+});
+}catch(e){
 list.textContent=e.message;
 }
-};
-
-/* WITHDRAWAL REQUEST */
+};/* WITHDRAWAL REQUEST */
 
 window.submitWithdrawal=async()=>{
 const u=auth.currentUser;
@@ -1138,9 +1117,7 @@ where("uid","==",u.uid)
 let a=[];
 s.forEach(d=>a.push(d.data()));
 
-a.sort((x,y)=>
-(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)
-);
+a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
 
 $("withdrawalList").innerHTML=a.length?"":"<div class='empty'>No withdrawals yet.</div>";
 
@@ -1154,12 +1131,11 @@ $("withdrawalList").innerHTML+=`
 <span class="status ${statusClass(d.status)}">${safe(d.status||"Pending")}</span>
 <p class="small">${formatDate(d.createdAt)}</p>
 </div>`;
-});}catch(e){
+});
+}catch(e){
 $("withdrawalList").textContent=e.message;
 }
-};
-
-/* REFERRAL HISTORY */
+};/* REFERRAL HISTORY */
 
 window.loadReferralData=async()=>{
 const u=auth.currentUser;
@@ -1168,8 +1144,7 @@ if(!u)return;
 try{
 const d=await getUserDocument();
 
-$("myReferrer").textContent=
-d?.referredByCode||"You did not register with a referral code.";
+$("myReferrer").textContent=d?.referredByCode||"You did not register with a referral code.";
 
 const s=await getDocs(query(
 collection(db,"referrals"),
@@ -1179,9 +1154,7 @@ where("referrerUid","==",u.uid)
 let a=[];
 s.forEach(x=>a.push(x.data()));
 
-a.sort((x,y)=>
-(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)
-);
+a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
 
 $("myReferralsList").innerHTML=a.length?"":"<div class='empty'>No referrals yet.</div>";
 
@@ -1193,12 +1166,11 @@ $("myReferralsList").innerHTML+=`
 <p>Bonus: ₦${Number(x.bonus||200).toLocaleString()}</p>
 <span class="status ${statusClass(x.status)}">${safe(x.status||"Pending")}</span>
 </div>`;
-});}catch(e){
+});
+}catch(e){
 $("myReferralsList").textContent=e.message;
 }
-};
-
-/* COPY REFERRAL LINK */
+};/* COPY REFERRAL LINK */
 
 window.copyReferral=async()=>{
 try{
@@ -1212,7 +1184,6 @@ alert("Referral link copied!\n"+link);
 }catch(e){
 prompt("Copy referral link:",link);
 }
-
 }catch(e){
 alert("Could not get referral link: "+e.message);
 }
@@ -1238,7 +1209,6 @@ alert("Referral message copied");
 prompt("Copy this message:",text);
 }
 }
-
 }catch(e){
 alert("Could not share referral link: "+e.message);
 }
@@ -1265,9 +1235,7 @@ let messages=[];
 
 snap.forEach(d=>messages.push({id:d.id,...d.data()}));
 
-messages.sort((a,b)=>
-(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)
-);
+messages.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
 
 box.innerHTML="";
 
@@ -1280,23 +1248,19 @@ const admin=m.sender==="admin";
 const div=document.createElement("div");
 
 div.className="chatMessage "+(admin?"admin":"member");
-
 div.innerHTML=`
 
 <div class="chatSender">${admin?"StoryVerse Support":"You"}</div>
 <div>${safe(m.text||"")}</div>
 <div class="chatTime">${formatDate(m.createdAt)}</div>
-`;box.appendChild(div);
-});
-
-box.scrollTop=box.scrollHeight;
+`;
+box.appendChild(div);
+});box.scrollTop=box.scrollHeight;
 status.textContent="● Connected to StoryVerse Support";
 
 },error=>{
 console.error("SUPPORT CHAT ERROR",error);
-
 status.textContent="Unable to connect to support.";
-
 box.innerHTML=`
 
 <div class="msg error" style="display:block">
@@ -1307,7 +1271,6 @@ Could not load messages: ${safe(error.message)}
 
 window.sendSupportMessage=async()=>{
 const u=auth.currentUser;
-
 if(!u)return alert("Please login first.");
 
 const input=$("supportMessageInput");
@@ -1352,8 +1315,8 @@ message("supportMessageNotice","Message could not be sent: "+e.message,"error");
 button.disabled=false;
 button.textContent="Send ➤";
 }
-
 };
 
-</script></body>
+</script>
+</body>
 </html>
