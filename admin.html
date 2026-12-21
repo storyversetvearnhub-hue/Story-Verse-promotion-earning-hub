@@ -5,331 +5,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>StoryVerse Admin Dashboard</title>
-
 <style>
 :root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#687386;--primary:#5b4bdb;--green:#138a55;--red:#c83d4d;--amber:#b8750a;--line:#e5e9f0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{border:0;border-radius:9px;padding:10px 13px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-.secondary{background:#e9eaf7;color:#39327f}
-.success{background:var(--green)}
-.danger{background:var(--red)}
-.warning{background:#fff0d4;color:#784900}
-.small{padding:7px 9px;font-size:13px}
-.hidden{display:none!important}
-header{background:#101827;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{font-size:20px;margin:0}
-header p{margin:5px 0 0;color:#cbd3e1;font-size:13px}
-main{max-width:1200px;margin:20px auto;padding:0 14px}
-.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px;box-shadow:0 3px 14px #17203308}
-.login{max-width:430px;margin:55px auto}
-.login h2{margin-top:0}
-.field{margin:12px 0}
-.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
-.field input,.field textarea,.field select,.toolbar input,.toolbar select{width:100%;border:1px solid #d9deea;border-radius:9px;padding:11px;background:white;color:var(--ink)}
-textarea{min-height:85px;resize:vertical}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:16px}
-.stat{margin:0}
-.stat span{display:block;color:var(--muted);font-size:12px}
-.stat strong{display:block;font-size:24px;margin-top:7px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}
-.tabs button{white-space:nowrap;background:#e6e8f1;color:#343b4b}
-.tabs button.active{background:var(--primary);color:white}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.toolbar input{max-width:330px}
-.toolbar select{max-width:200px}
-h2{font-size:19px;margin:0 0 12px}
-h3{font-size:16px;margin:0 0 9px}
-.muted{color:var(--muted);font-size:13px}
-.item{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}
-.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.item p{margin:7px 0;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700;background:#edf0f5;color:#455064}
-.badge.pending{background:#fff0d4;color:#8b5b08}
-.badge.approved,.badge.paid,.badge.completed,.badge.active{background:#dff5e9;color:#11633c}
-.badge.rejected,.badge.inactive{background:#ffe4e7;color:#a32636}
-.proof{max-width:240px;max-height:220px;display:block;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:8px}
-.empty{padding:25px;text-align:center;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.notice{padding:11px 13px;border-radius:9px;background:#edf3ff;color:#29436e;margin-bottom:13px;font-size:13px}
-.error{background:#ffe8eb;color:#8d2332}
-.ok{background:#e3f7ec;color:#145b38}
-
-/* CUSTOMER SUPPORT */
-.supportLayout{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:12px}
-.supportList{max-height:550px;overflow-y:auto}
-.supportMemberButton{width:100%;display:block;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin:6px 0;padding:12px}
-.supportMemberButton.selected{border:2px solid var(--primary);background:#f1efff}
-.supportMemberButton strong{display:block;overflow-wrap:anywhere}
-.supportMemberButton .muted{display:block;margin-top:5px;overflow-wrap:anywhere}
-.supportConversation{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:white}
-.supportConversationHeader{padding:13px;background:#f3f5f9;border-bottom:1px solid var(--line);font-weight:bold;overflow-wrap:anywhere}
-.supportMessages{height:390px;overflow-y:auto;padding:13px;background:#f7f8fb}
-.supportBubble{max-width:85%;padding:11px;border-radius:12px;margin:9px 0;overflow-wrap:anywhere;white-space:pre-wrap}
-.supportBubble.user{background:#e8eaff;margin-right:auto}
-.supportBubble.admin{background:#dcf5e7;margin-left:auto}
-.supportBubble .muted{display:block;margin-top:6px}
-.supportComposer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.supportComposer textarea{flex:1;min-width:0;min-height:55px}
-
-@media(max-width:700px){
-.supportLayout{grid-template-columns:1fr}
-.supportList{max-height:230px}
-.supportMessages{height:320px}
-.supportComposer{flex-direction:column}
-}
-@media(max-width:600px){
-main{margin:12px auto}
-.panel{padding:13px}
-.stats{grid-template-columns:repeat(2,1fr)}
-header h1{font-size:18px}
-}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}button,input,textarea,select{font:inherit}button{border:0;border-radius:9px;padding:10px 13px;background:var(--primary);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e9eaf7;color:#39327f}.success{background:var(--green)}.danger{background:var(--red)}.warning{background:#fff0d4;color:#784900}.small{padding:7px 9px;font-size:13px}.hidden{display:none!important}
+header{background:#101827;color:white;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header h1{font-size:20px;margin:0}header p{margin:5px 0 0;color:#cbd3e1;font-size:13px}
+main{max-width:1200px;margin:20px auto;padding:0 14px}.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px;box-shadow:0 3px 14px #17203308}
+.login{max-width:430px;margin:55px auto}.login h2{margin-top:0}.field{margin:12px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input,.field textarea,.field select,.toolbar input,.toolbar select{width:100%;border:1px solid #d9deea;border-radius:9px;padding:11px;background:white;color:var(--ink)}textarea{min-height:85px;resize:vertical}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:16px}.stat{margin:0}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:7px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.tabs button{white-space:nowrap;background:#e6e8f1;color:#343b4b}.tabs button.active{background:var(--primary);color:white}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input{max-width:330px}.toolbar select{max-width:200px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}.muted{color:var(--muted);font-size:13px}.item{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:#fff}.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.item p{margin:7px 0;overflow-wrap:anywhere}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.badge{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700;background:#edf0f5;color:#455064}.badge.pending{background:#fff0d4;color:#8b5b08}.badge.approved,.badge.paid,.badge.completed,.badge.active{background:#dff5e9;color:#11633c}.badge.rejected,.badge.inactive{background:#ffe4e7;color:#a32636}
+.proof{max-width:240px;max-height:220px;display:block;object-fit:contain;border:1px solid var(--line);border-radius:8px;margin-top:8px}.empty{padding:25px;text-align:center;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.notice{padding:11px 13px;border-radius:9px;background:#edf3ff;color:#29436e;margin-bottom:13px;font-size:13px}.error{background:#ffe8eb;color:#8d2332}.ok{background:#e3f7ec;color:#145b38}
+@media(max-width:600px){main{margin:12px auto}.panel{padding:13px}.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:18px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div>
-    <h1>StoryVerse Admin Dashboard</h1>
-    <p id="adminIdentity">Sign in with your administrator account</p>
-  </div>
+  <div><h1>StoryVerse Admin Dashboard</h1><p id="adminIdentity">Sign in with your administrator account</p></div>
   <button id="logoutBtn" class="danger hidden" type="button">Log out</button>
 </header>
 
 <main>
-
-<section id="loginPanel" class="panel login">
-  <h2>Admin Login</h2>
-  <div class="notice">Use the administrator email and password already registered in Firebase Authentication. Do not share your password.</div>
-
-  <form id="loginForm">
-    <div class="field">
-      <label for="email">Admin email</label>
-      <input id="email" type="email" autocomplete="username" required>
-    </div>
-
-    <div class="field">
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-    </div>
-
-    <button type="submit" style="width:100%">Sign in</button>
-  </form>
-
-  <p id="loginMessage" class="muted" role="status"></p>
-</section>
-
-<section id="dashboard" class="hidden">
-
-  <div id="globalMessage" class="notice hidden" role="status"></div>
-
-  <div class="stats">
-    <div class="stat"><span>Registered users</span><strong id="statUsers">0</strong></div>
-    <div class="stat"><span>Pending task proofs</span><strong id="statTasks">0</strong></div>
-    <div class="stat"><span>Pending referrals</span><strong id="statReferrals">0</strong></div>
-    <div class="stat"><span>Pending promotions</span><strong id="statPromotions">0</strong></div>
-    <div class="stat"><span>Pending withdrawals</span><strong id="statWithdrawals">0</strong></div>
-  </div>
-
-  <nav class="tabs" aria-label="Admin sections">
-    <button class="active" data-tab="users">Users</button>
-    <button data-tab="tasks">Tasks</button>
-    <button data-tab="proofs">Task proofs</button>
-    <button data-tab="referrals">Referrals</button>
-    <button data-tab="promotions">Promotions</button>
-    <button data-tab="withdrawals">Withdrawals</button>
-    <button data-tab="notifications">Notifications & warnings</button>
-    <button data-tab="support">Customer Support</button>
-  </nav>
-
-  <section id="tab-users" class="panel tab-panel">
-    <h2>Registered users</h2>
-    <div class="toolbar">
-      <input id="userSearch" placeholder="Search name, email or UID">
-      <button id="refreshBtn" class="secondary">Refresh data</button>
-    </div>
-    <div id="usersList"></div>
-  </section>
-
-  <section id="tab-tasks" class="panel tab-panel hidden">
-    <h2>Create a task</h2>
-
-    <form id="taskForm">
-      <div class="grid2">
-        <div class="field">
-          <label for="taskTitle">Task title</label>
-          <input id="taskTitle" required maxlength="100">
-        </div>
-
-        <div class="field">
-          <label for="taskReward">Reward (₦)</label>
-          <input id="taskReward" type="number" min="1" step="1" required>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="taskDescription">Description / instructions</label>
-        <textarea id="taskDescription" required></textarea>
-      </div>
-
-      <div class="field">
-        <label for="taskLink">Task link (optional)</label>
-        <input id="taskLink" type="url" placeholder="https://...">
-      </div>
-
-      <button type="submit">Create task</button>
+  <section id="loginPanel" class="panel login">
+    <h2>Admin Login</h2>
+    <div class="notice">Use the administrator email and password already registered in Firebase Authentication. Do not share your password.</div>
+    <form id="loginForm">
+      <div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button type="submit" style="width:100%">Sign in</button>
     </form>
-
-    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-    <h2>Existing tasks</h2>
-    <div id="tasksList"></div>
+    <p id="loginMessage" class="muted" role="status"></p>
   </section>
 
-  <section id="tab-proofs" class="panel tab-panel hidden">
-    <h2>Task proof submissions</h2>
-    <div id="proofsList"></div>
-  </section>
-
-  <section id="tab-referrals" class="panel tab-panel hidden">
-    <h2>Referral approvals</h2>
-
-    <div class="field" style="max-width:260px">
-      <label for="referralBonus">Referral bonus (₦)</label>
-      <input id="referralBonus" type="number" min="0" step="1" value="200">
+  <section id="dashboard" class="hidden">
+    <div id="globalMessage" class="notice hidden" role="status"></div>
+    <div class="stats">
+      <div class="stat"><span>Registered users</span><strong id="statUsers">0</strong></div>
+      <div class="stat"><span>Pending task proofs</span><strong id="statTasks">0</strong></div>
+      <div class="stat"><span>Pending referrals</span><strong id="statReferrals">0</strong></div>
+      <div class="stat"><span>Pending promotions</span><strong id="statPromotions">0</strong></div>
+      <div class="stat"><span>Pending withdrawals</span><strong id="statWithdrawals">0</strong></div>
     </div>
 
-    <div id="referralsList"></div>
-  </section>
+    <nav class="tabs" aria-label="Admin sections">
+      <button class="active" data-tab="users">Users</button>
+      <button data-tab="tasks">Tasks</button>
+      <button data-tab="proofs">Task proofs</button>
+      <button data-tab="referrals">Referrals</button>
+      <button data-tab="promotions">Promotions</button>
+      <button data-tab="withdrawals">Withdrawals</button>
+      <button data-tab="notifications">Notifications & warnings</button>
+    </nav>
 
-  <section id="tab-promotions" class="panel tab-panel hidden">
-    <h2>Promotion orders</h2>
-    <div id="promotionsList"></div>
-  </section>
+    <section id="tab-users" class="panel tab-panel">
+      <h2>Registered users</h2>
+      <div class="toolbar"><input id="userSearch" placeholder="Search name, email or UID"><button id="refreshBtn" class="secondary">Refresh data</button></div>
+      <div id="usersList"></div>
+    </section>
 
-  <section id="tab-withdrawals" class="panel tab-panel hidden">
-    <h2>Withdrawal requests</h2>
-    <div id="withdrawalsList"></div>
-  </section>
-
-  <section id="tab-notifications" class="panel tab-panel hidden">
-    <h2>Send a notification or warning</h2>
-
-    <form id="notificationForm">
-      <div class="field">
-        <label for="noticeUser">Select user</label>
-        <select id="noticeUser" required>
-          <option value="">Choose a user</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="noticeTitle">Title</label>
-        <input id="noticeTitle" required maxlength="100" placeholder="Account warning">
-      </div>
-
-      <div class="field">
-        <label for="noticeType">Message type</label>
-        <select id="noticeType">
-          <option value="notification">Normal notification</option>
-          <option value="warning">Admin warning</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="noticeMessage">Message</label>
-        <textarea id="noticeMessage" required maxlength="1500" placeholder="Write your message to this user..."></textarea>
-      </div>
-
-      <button type="submit">Send message</button>
-    </form>
-
-    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-    <h2>Recently sent messages</h2>
-    <div id="notificationsList"></div>
-  </section>
-
-  <!-- CUSTOMER SUPPORT PANEL -->
-  <section id="tab-support" class="panel tab-panel hidden">
-
-    <h2>Customer Support Messages</h2>
-
-    <p class="muted">
-      Read and reply to messages sent by members from the StoryVerse website.
-    </p>
-
-    <div class="supportLayout">
-
-      <div>
-        <h3>Member conversations</h3>
-
-        <div id="supportMembers" class="supportList">
-          <div class="empty">Loading conversations...</div>
+    <section id="tab-tasks" class="panel tab-panel hidden">
+      <h2>Create a task</h2>
+      <form id="taskForm">
+        <div class="grid2">
+          <div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required maxlength="100"></div>
+          <div class="field"><label for="taskReward">Reward (₦)</label><input id="taskReward" type="number" min="1" step="1" required></div>
         </div>
-      </div>
+        <div class="field"><label for="taskDescription">Description / instructions</label><textarea id="taskDescription" required></textarea></div>
+        <div class="field"><label for="taskLink">Task link (optional)</label><input id="taskLink" type="url" placeholder="https://..."></div>
+        <button type="submit">Create task</button>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h2>Existing tasks</h2><div id="tasksList"></div>
+    </section>
 
-      <div class="supportConversation">
+    <section id="tab-proofs" class="panel tab-panel hidden"><h2>Task proof submissions</h2><div id="proofsList"></div></section>
+    <section id="tab-referrals" class="panel tab-panel hidden">
+      <h2>Referral approvals</h2>
+      <div class="field" style="max-width:260px"><label for="referralBonus">Referral bonus (₦)</label><input id="referralBonus" type="number" min="0" step="1" value="200"></div>
+      <div id="referralsList"></div>
+    </section>
+    <section id="tab-promotions" class="panel tab-panel hidden"><h2>Promotion orders</h2><div id="promotionsList"></div></section>
+    <section id="tab-withdrawals" class="panel tab-panel hidden"><h2>Withdrawal requests</h2><div id="withdrawalsList"></div></section>
 
-        <div id="supportSelectedHeader" class="supportConversationHeader">
-          Select a member to view messages.
-        </div>
-
-        <div id="adminSupportMessages" class="supportMessages">
-          <div class="empty">No conversation selected.</div>
-        </div>
-
-        <form id="adminSupportForm" class="supportComposer">
-
-          <textarea
-            id="adminSupportInput"
-            maxlength="2000"
-            placeholder="Write your reply to this member..."
-            disabled
-            required></textarea>
-
-          <button id="adminSupportSend" type="submit" disabled>
-            Send Reply
-          </button>
-
-        </form>
-
-      </div>
-    </div>
+    <section id="tab-notifications" class="panel tab-panel hidden">
+      <h2>Send a notification or warning</h2>
+      <form id="notificationForm">
+        <div class="field"><label for="noticeUser">Select user</label><select id="noticeUser" required><option value="">Choose a user</option></select></div>
+        <div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle" required maxlength="100" placeholder="Account warning"></div>
+        <div class="field"><label for="noticeType">Message type</label><select id="noticeType"><option value="notification">Normal notification</option><option value="warning">Admin warning</option></select></div>
+        <div class="field"><label for="noticeMessage">Message</label><textarea id="noticeMessage" required maxlength="1500" placeholder="Write your message to this user..."></textarea></div>
+        <button type="submit">Send message</button>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h2>Recently sent messages</h2><div id="notificationsList"></div>
+    </section>
   </section>
-
-</section>
 </main>
 
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
-
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-
 import {
-  getFirestore,
-  collection,
-  doc,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  query,
-  where,
-  serverTimestamp,
-  runTransaction,
-  onSnapshot,
-  setDoc
+  getFirestore, collection, doc, getDocs, addDoc, updateDoc, deleteDoc,
+  query, where, serverTimestamp, runTransaction
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
-
 
 const firebaseConfig = {
   apiKey: "AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
@@ -338,8 +120,8 @@ const firebaseConfig = {
   projectId: "story-verse-earnig",
   storageBucket: "story-verse-earnig.firebasestorage.app",
   messagingSenderId: "650131396615",
-  appId: "1:650131396615:web:e8a01470c3334cc78db2a2",
-  measurementId: "G-HE2W3BY34Y"
+  appId: "1:650131396615:web:23c26a565e1ff80b8db2a2",
+  measurementId: "G-VZK1086E70"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -347,1305 +129,399 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-
-let allUsers = [];
-let allTasks = [];
-let allProofs = [];
-let allReferrals = [];
-let allPromotions = [];
-let allWithdrawals = [];
-let allNotifications = [];
-
+let allUsers = [], allTasks = [], allProofs = [], allReferrals = [], allPromotions = [], allWithdrawals = [], allNotifications = [];
 let currentAdmin = null;
 
-// Customer support state
-let allSupportChats = [];
-let selectedSupportUid = null;
-let supportChatsUnsubscribe = null;
-let supportMessagesUnsubscribe = null;
-
-// Authorised StoryVerse administrator
 const ADMIN_UID = "Jz496mxO0kNk6a9Xsyy0a4T9XrS2";
 const ADMIN_EMAIL = "storyverseinternational@gmail.com";
 
-
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[ch]));
 }
-
 function money(value) {
   return "₦" + Number(value || 0).toLocaleString("en-NG");
 }
-
 function dateText(value) {
   if (!value) return "Date unavailable";
-
   const d = value.toDate ? value.toDate() : new Date(value);
-
-  return Number.isNaN(d.getTime())
-    ? "Date unavailable"
-    : d.toLocaleString();
+  return Number.isNaN(d.getTime()) ? "Date unavailable" : d.toLocaleString();
 }
-
 function statusBadge(value) {
   const s = String(value || "Pending");
-
   return `<span class="badge ${esc(s.toLowerCase())}">${esc(s)}</span>`;
 }
-
 function showMessage(message, isError=false) {
   const box = $("globalMessage");
-
   box.textContent = message;
   box.className = "notice " + (isError ? "error" : "ok");
   box.classList.remove("hidden");
-
   window.scrollTo({top:0,behavior:"smooth"});
-
   setTimeout(() => box.classList.add("hidden"), 6000);
 }
-
 function setLoginMessage(message, isError=false) {
   $("loginMessage").textContent = message;
   $("loginMessage").style.color = isError ? "#b32636" : "#687386";
 }
-
 function requireAdmin() {
-  if (!currentAdmin) {
-    throw new Error("Admin session is not active. Please sign in again.");
-  }
+  if (!currentAdmin) throw new Error("Admin session is not active. Please sign in again.");
 }
-
 function userName(u) {
   return u.displayName || u.name || u.fullName || u.email || u.uid || "Unknown user";
 }
-
 function findUser(uid) {
   return allUsers.find(u => u.uid === uid || u.id === uid);
 }
-
 function safeImage(data, alt) {
   if (typeof data !== "string" || !data.startsWith("data:image/")) return "";
-
   return `<img class="proof" src="${esc(data)}" alt="${esc(alt)}" loading="lazy">`;
 }
 
-
-/* LOGIN */
-
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
-
   setLoginMessage("Signing in...");
-
   try {
-    await signInWithEmailAndPassword(
-      auth,
-      $("email").value.trim(),
-      $("password").value
-    );
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
   } catch (err) {
     setLoginMessage(err.message || "Login failed.", true);
   }
 });
 
-
 $("logoutBtn").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-  } catch (e) {
-    showMessage(e.message, true);
-  }
+  try { await signOut(auth); } catch (e) { showMessage(e.message, true); }
 });
 
-
-/* AUTHENTICATION */
-
 onAuthStateChanged(auth, async user => {
-
   currentAdmin = null;
-
   if (!user) {
-
-    stopSupportListeners();
-
-    selectedSupportUid = null;
-    allSupportChats = [];
-
     $("loginPanel").classList.remove("hidden");
     $("dashboard").classList.add("hidden");
     $("logoutBtn").classList.add("hidden");
-
-    $("adminIdentity").textContent =
-      "Sign in with your administrator account";
-
+    $("adminIdentity").textContent = "Sign in with your administrator account";
     return;
   }
-
   try {
-
-    if (
-      user.uid !== ADMIN_UID ||
-      (user.email || "").toLowerCase() !== ADMIN_EMAIL
-    ) {
+    if (user.uid !== ADMIN_UID || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
       await signOut(auth);
-
-      setLoginMessage(
-        "This Firebase account is not the authorised StoryVerse administrator.",
-        true
-      );
-
+      setLoginMessage("This Firebase account is not the authorised StoryVerse administrator.", true);
       return;
     }
-
     currentAdmin = user;
-
     $("loginPanel").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
     $("logoutBtn").classList.remove("hidden");
-
     $("adminIdentity").textContent = "Signed in: " + user.email;
-
     await loadAllData();
-
-    // Start live Customer Support listener
-    startSupportChats();
-
   } catch (err) {
-
-    stopSupportListeners();
-
     await signOut(auth);
-
-    setLoginMessage(
-      "Could not open the admin dashboard: " + err.message,
-      true
-    );
+    setLoginMessage("Could not open the admin dashboard: " + err.message, true);
   }
 });
 
-
-/* LOAD DASHBOARD DATA */
-
 async function loadAllData() {
-
   requireAdmin();
-
-  const names = [
-    "users",
-    "tasks",
-    "taskSubmissions",
-    "referrals",
-    "promotionOrders",
-    "withdrawals",
-    "notifications"
-  ];
-
-  const results = await Promise.all(
-    names.map(name => getDocs(collection(db, name)))
-  );
-
-  [
-    allUsers,
-    allTasks,
-    allProofs,
-    allReferrals,
-    allPromotions,
-    allWithdrawals,
-    allNotifications
-  ] = results.map(snap =>
-    snap.docs.map(d => ({id:d.id,...d.data()}))
-  );
-
+  const names = ["users","tasks","taskSubmissions","referrals","promotionOrders","withdrawals","notifications"];
+  const results = await Promise.all(names.map(name => getDocs(collection(db, name))));
+  [allUsers,allTasks,allProofs,allReferrals,allPromotions,allWithdrawals,allNotifications] =
+    results.map(snap => snap.docs.map(d => ({id:d.id,...d.data()})));
   allUsers.sort((a,b) => toMillis(b.createdAt)-toMillis(a.createdAt));
   allProofs.sort((a,b) => toMillis(b.submittedAt)-toMillis(a.submittedAt));
   allReferrals.sort((a,b) => toMillis(b.createdAt)-toMillis(a.createdAt));
   allPromotions.sort((a,b) => toMillis(b.createdAt)-toMillis(a.createdAt));
   allWithdrawals.sort((a,b) => toMillis(b.createdAt)-toMillis(a.createdAt));
   allNotifications.sort((a,b) => toMillis(b.createdAt)-toMillis(a.createdAt));
-
   renderAll();
 }
-
-
 function toMillis(v) {
   if (!v) return 0;
-
   if (v.toMillis) return v.toMillis();
-
   const n = new Date(v).getTime();
-
   return Number.isNaN(n) ? 0 : n;
 }
-
-
 function renderAll() {
-
   $("statUsers").textContent = allUsers.length;
-
-  $("statTasks").textContent =
-    allProofs.filter(x => x.status === "Pending").length;
-
-  $("statReferrals").textContent =
-    allReferrals.filter(x => x.status === "Pending" && !x.credited).length;
-
-  $("statPromotions").textContent =
-    allPromotions.filter(x => x.paymentStatus === "Pending").length;
-
-  $("statWithdrawals").textContent =
-    allWithdrawals.filter(x => x.status === "Pending").length;
-
-  renderUsers();
-  renderTasks();
-  renderProofs();
-  renderReferrals();
-  renderPromotions();
-  renderWithdrawals();
-  renderNotifications();
-  fillUserSelect();
+  $("statTasks").textContent = allProofs.filter(x => x.status === "Pending").length;
+  $("statReferrals").textContent = allReferrals.filter(x => x.status === "Pending" && !x.credited).length;
+  $("statPromotions").textContent = allPromotions.filter(x => x.paymentStatus === "Pending").length;
+  $("statWithdrawals").textContent = allWithdrawals.filter(x => x.status === "Pending").length;
+  renderUsers(); renderTasks(); renderProofs(); renderReferrals(); renderPromotions(); renderWithdrawals(); renderNotifications(); fillUserSelect();
 }
-
-
 $("refreshBtn").addEventListener("click", async () => {
-
-  try {
-    await loadAllData();
-    showMessage("Dashboard data refreshed.");
-  } catch(e) {
-    showMessage(e.message, true);
-  }
-
+  try { await loadAllData(); showMessage("Dashboard data refreshed."); }
+  catch(e) { showMessage(e.message, true); }
 });
-
 $("userSearch").addEventListener("input", renderUsers);
 
+function getReferrerForUser(u) {
+  const uid = u.referredByUid || u.referrerUid ||
+    (typeof u.referredBy === "string" && u.referredBy.length > 20 ? u.referredBy : "");
+  const email = u.referredByEmail || u.referrerEmail ||
+    (typeof u.referredBy === "string" && u.referredBy.includes("@") ? u.referredBy : "");
+  const code = u.referredByCode || u.referrerCode ||
+    (typeof u.referredBy === "string" && !u.referredBy.includes("@") && u.referredBy.length <= 20 ? u.referredBy : "");
+  let found = uid ? findUser(uid) : null;
+  if (!found && email) found = allUsers.find(x => (x.email || "").toLowerCase() === String(email).toLowerCase());
+  if (!found && code) found = allUsers.find(x => String(x.referralCode || "").toLowerCase() === String(code).toLowerCase());
+  if (found) return userName(found);
+  return email || uid || code || "Direct / not recorded";
+}
 
-/* USERS */
+function getReferredUsersCount(user) {
+  const ownerUid = user.uid || user.id;
+  const referred = new Set();
+
+  allReferrals.forEach(r => {
+    if ((r.referrerUid || r.referrerId) === ownerUid) {
+      const referredUid = r.referredUid || r.newUserUid || r.uid || r.id;
+      if (referredUid) referred.add(String(referredUid));
+    }
+  });
+
+  allUsers.forEach(u => {
+    const refUid = u.referredByUid || u.referrerUid;
+    const refEmail = u.referredByEmail || u.referrerEmail;
+    const refCode = u.referredByCode || u.referrerCode;
+    if (refUid === ownerUid ||
+        (refEmail && String(refEmail).toLowerCase() === String(user.email || "").toLowerCase()) ||
+        (refCode && String(refCode).toLowerCase() === String(user.referralCode || "").toLowerCase())) {
+      const referredUid = u.uid || u.id;
+      if (referredUid && referredUid !== ownerUid) referred.add(String(referredUid));
+    }
+  });
+  return referred.size;
+}
 
 function renderUsers() {
-
   const term = $("userSearch").value.trim().toLowerCase();
-
-  const list = allUsers.filter(u =>
-    [u.email,u.name,u.fullName,u.uid,u.referralCode]
-      .some(v => String(v||"").toLowerCase().includes(term))
-  );
-
-  $("usersList").innerHTML = list.length
-    ? list.map(u => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(userName(u))}</strong>
-          ${statusBadge(u.role || "user")}
-        </div>
-
-        <p><b>Email:</b> ${esc(u.email || "Not provided")}</p>
-        <p><b>UID:</b> ${esc(u.uid || u.id)}</p>
-        <p><b>Balance:</b> ${money(u.balance)}</p>
-        <p><b>Referral code:</b> ${esc(u.referralCode || "—")}</p>
-        <p><b>Registered:</b> ${dateText(u.createdAt)}</p>
-
-      </article>
-    `).join("")
-    : `<div class="empty">No users found.</div>`;
+  const list = allUsers.filter(u => {
+    const referredBy = getReferrerForUser(u);
+    const referredCount = getReferredUsersCount(u);
+    return [u.email,u.name,u.fullName,u.uid,u.id,u.referralCode,referredBy,String(referredCount)]
+      .some(v => String(v || "").toLowerCase().includes(term));
+  });
+  $("usersList").innerHTML = list.length ? list.map(u => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(userName(u))}</strong>${statusBadge(u.role || "user")}</div>
+      <p><b>Email:</b> ${esc(u.email || "Not provided")}</p>
+      <p><b>UID:</b> ${esc(u.uid || u.id)}</p>
+      <p><b>Balance:</b> ${money(u.balance)}</p>
+      <p><b>Referral code:</b> ${esc(u.referralCode || "—")}</p>
+      <p><b>Referred By:</b> ${esc(getReferrerForUser(u))}</p>
+      <p><b>Referred Users:</b> ${getReferredUsersCount(u)}</p>
+      <p><b>Registered:</b> ${dateText(u.createdAt)}</p>
+    </article>`).join("") : `<div class="empty">No users found.</div>`;
 }
-
-
-/* TASK CREATION */
 
 $("taskForm").addEventListener("submit", async e => {
-
-  e.preventDefault();
-  requireAdmin();
-
-  const title = $("taskTitle").value.trim();
-  const description = $("taskDescription").value.trim();
-  const reward = Number($("taskReward").value);
-  const link = $("taskLink").value.trim();
-
-  if (!title || !description || !Number.isFinite(reward) || reward <= 0) {
-    return showMessage(
-      "Enter a valid title, description and reward.",
-      true
-    );
-  }
-
+  e.preventDefault(); requireAdmin();
+  const title = $("taskTitle").value.trim(), description = $("taskDescription").value.trim();
+  const reward = Number($("taskReward").value), link = $("taskLink").value.trim();
+  if (!title || !description || !Number.isFinite(reward) || reward <= 0) return showMessage("Enter a valid title, description and reward.", true);
   try {
-
-    await addDoc(collection(db,"tasks"), {
-      title,
-      description,
-      reward,
-      link,
-      active:true,
-      createdAt:serverTimestamp(),
-      createdBy:currentAdmin.uid
-    });
-
-    e.target.reset();
-
-    await loadAllData();
-
-    showMessage("Task created successfully.");
-
-  } catch(err) {
-    showMessage("Could not create task: " + err.message, true);
-  }
+    await addDoc(collection(db,"tasks"), {title,description,reward,link,active:true,createdAt:serverTimestamp(),createdBy:currentAdmin.uid});
+    e.target.reset(); await loadAllData(); showMessage("Task created successfully.");
+  } catch(err) { showMessage("Could not create task: " + err.message, true); }
 });
-
 
 function renderTasks() {
-
-  $("tasksList").innerHTML = allTasks.length
-    ? allTasks.map(t => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(t.title || "Untitled task")}</strong>
-          ${statusBadge(t.active === false ? "Inactive" : "Active")}
-        </div>
-
-        <p>${esc(t.description || "")}</p>
-        <p><b>Reward:</b> ${money(t.reward)}</p>
-
-        ${t.link ? `
-          <p>
-            <b>Link:</b>
-            <a href="${esc(t.link)}" target="_blank" rel="noopener">Open task link</a>
-          </p>
-        ` : ""}
-
-        <div class="actions">
-
-          <button
-            class="small ${t.active === false ? "success" : "warning"}"
-            data-action="toggle-task"
-            data-id="${esc(t.id)}"
-            data-active="${t.active === false ? "true":"false"}">
-
-            ${t.active === false ? "Activate":"Deactivate"}
-
-          </button>
-
-          <button
-            class="small danger"
-            data-action="delete-task"
-            data-id="${esc(t.id)}">
-
-            Delete task
-
-          </button>
-
-        </div>
-      </article>
-    `).join("")
-    : `<div class="empty">No tasks created yet.</div>`;
+  $("tasksList").innerHTML = allTasks.length ? allTasks.map(t => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(t.title || "Untitled task")}</strong>${statusBadge(t.active === false ? "Inactive" : "Active")}</div>
+      <p>${esc(t.description || "")}</p><p><b>Reward:</b> ${money(t.reward)}</p>
+      ${t.link ? `<p><b>Link:</b> <a href="${esc(t.link)}" target="_blank" rel="noopener">Open task link</a></p>` : ""}
+      <div class="actions">
+        <button class="small ${t.active === false ? "success" : "warning"}" data-action="toggle-task" data-id="${esc(t.id)}" data-active="${t.active === false ? "true":"false"}">${t.active === false ? "Activate":"Deactivate"}</button>
+        <button class="small danger" data-action="delete-task" data-id="${esc(t.id)}">Delete task</button>
+      </div>
+    </article>`).join("") : `<div class="empty">No tasks created yet.</div>`;
 }
-
-
-/* TASK PROOFS */
 
 function renderProofs() {
-
-  $("proofsList").innerHTML = allProofs.length
-    ? allProofs.map(p => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(p.taskTitle || "Task submission")}</strong>
-          ${statusBadge(p.status)}
-        </div>
-
-        <p>
-          <b>User:</b> ${esc(p.email || p.uid || "Unknown")}<br>
-          <b>Reward requested:</b> ${money(p.reward)}<br>
-          <b>Submitted:</b> ${dateText(p.submittedAt)}
-        </p>
-
-        ${p.proofText ? `<p><b>Proof note:</b> ${esc(p.proofText)}</p>` : ""}
-
-        ${safeImage(p.proofImage,"Task proof")}
-
-        ${p.status === "Pending" ? `
-          <div class="actions">
-
-            <button
-              class="small success"
-              data-action="approve-proof"
-              data-id="${esc(p.id)}">
-              Approve & credit
-            </button>
-
-            <button
-              class="small danger"
-              data-action="reject-proof"
-              data-id="${esc(p.id)}">
-              Reject
-            </button>
-
-          </div>
-        ` : ""}
-
-      </article>
-    `).join("")
-    : `<div class="empty">No task submissions yet.</div>`;
+  $("proofsList").innerHTML = allProofs.length ? allProofs.map(p => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(p.taskTitle || "Task submission")}</strong>${statusBadge(p.status)}</div>
+      <p><b>User:</b> ${esc(p.email || p.uid || "Unknown")}<br><b>Reward requested:</b> ${money(p.reward)}<br><b>Submitted:</b> ${dateText(p.submittedAt)}</p>
+      ${p.proofText ? `<p><b>Proof note:</b> ${esc(p.proofText)}</p>` : ""}
+      ${safeImage(p.proofImage,"Task proof")}
+      ${p.status === "Pending" ? `<div class="actions"><button class="small success" data-action="approve-proof" data-id="${esc(p.id)}">Approve & credit</button><button class="small danger" data-action="reject-proof" data-id="${esc(p.id)}">Reject</button></div>` : ""}
+    </article>`).join("") : `<div class="empty">No task submissions yet.</div>`;
 }
-
 
 async function approveProof(id) {
-
   await runTransaction(db, async tx => {
-
-    const subRef = doc(db,"taskSubmissions",id);
-    const subSnap = await tx.get(subRef);
-
+    const subRef = doc(db,"taskSubmissions",id), subSnap = await tx.get(subRef);
     if (!subSnap.exists()) throw new Error("Submission not found.");
-
     const s = subSnap.data();
-
-    if (s.status !== "Pending") {
-      throw new Error("This submission has already been processed.");
-    }
-
-    const uid = s.uid;
-
-    if (!uid) throw new Error("Submission has no user UID.");
-
-    const userRef = doc(db,"users",uid);
-    const userSnap = await tx.get(userRef);
-
-    if (!userSnap.exists()) {
-      throw new Error("User account was not found.");
-    }
-
+    if (s.status !== "Pending") throw new Error("This submission has already been processed.");
+    const uid = s.uid; if (!uid) throw new Error("Submission has no user UID.");
+    const userRef = doc(db,"users",uid), userSnap = await tx.get(userRef);
+    if (!userSnap.exists()) throw new Error("User account was not found.");
     const reward = Number(s.reward || 0);
-
-    if (!Number.isFinite(reward) || reward <= 0) {
-      throw new Error("Invalid task reward.");
-    }
-
-    tx.update(userRef,{
-      balance:Number(userSnap.data().balance||0)+reward
-    });
-
-    tx.update(subRef,{
-      status:"Approved",
-      credited:true,
-      approvedAt:serverTimestamp(),
-      approvedBy:currentAdmin.uid
-    });
-
+    if (!Number.isFinite(reward) || reward <= 0) throw new Error("Invalid task reward.");
+    tx.update(userRef,{balance:Number(userSnap.data().balance||0)+reward});
+    tx.update(subRef,{status:"Approved",credited:true,approvedAt:serverTimestamp(),approvedBy:currentAdmin.uid});
   });
 }
-
-
-/* REFERRALS */
 
 function renderReferrals() {
-
-  $("referralsList").innerHTML = allReferrals.length
-    ? allReferrals.map(r => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(r.referredEmail || r.referredUid || "Referral")}</strong>
-          ${statusBadge(r.status)}
-        </div>
-
-        <p>
-          <b>Referrer:</b> ${esc(r.referrerEmail || r.referrerUid || "Unknown")}<br>
-          <b>New user:</b> ${esc(r.referredEmail || r.referredUid || "Unknown")}<br>
-          <b>Referral code:</b> ${esc(r.referrerCode || "—")}<br>
-          <b>Created:</b> ${dateText(r.createdAt)}<br>
-          <b>Credited:</b> ${r.credited ? "Yes":"No"}
-        </p>
-
-        ${r.status === "Pending" && !r.credited ? `
-          <div class="actions">
-
-            <button
-              class="small success"
-              data-action="approve-referral"
-              data-id="${esc(r.id)}">
-              Approve & credit referrer
-            </button>
-
-            <button
-              class="small danger"
-              data-action="reject-referral"
-              data-id="${esc(r.id)}">
-              Reject
-            </button>
-
-          </div>
-        ` : ""}
-
-      </article>
-    `).join("")
-    : `<div class="empty">No referrals found.</div>`;
+  $("referralsList").innerHTML = allReferrals.length ? allReferrals.map(r => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(r.referredEmail || r.referredUid || "Referral")}</strong>${statusBadge(r.status)}</div>
+      <p><b>Referrer:</b> ${esc(r.referrerEmail || r.referrerUid || "Unknown")}<br><b>New user:</b> ${esc(r.referredEmail || r.referredUid || "Unknown")}<br><b>Referral code:</b> ${esc(r.referrerCode || "—")}<br><b>Created:</b> ${dateText(r.createdAt)}<br><b>Credited:</b> ${r.credited ? "Yes":"No"}</p>
+      ${r.status === "Pending" && !r.credited ? `<div class="actions"><button class="small success" data-action="approve-referral" data-id="${esc(r.id)}">Approve & credit referrer</button><button class="small danger" data-action="reject-referral" data-id="${esc(r.id)}">Reject</button></div>` : ""}
+    </article>`).join("") : `<div class="empty">No referrals found.</div>`;
 }
-
 
 async function approveReferral(id) {
-
   const bonus = Number($("referralBonus").value);
-
-  if (!Number.isFinite(bonus) || bonus < 0) {
-    throw new Error("Enter a valid referral bonus.");
-  }
-
+  if (!Number.isFinite(bonus) || bonus < 0) throw new Error("Enter a valid referral bonus.");
   await runTransaction(db, async tx => {
-
-    const refRef = doc(db,"referrals",id);
-    const refSnap = await tx.get(refRef);
-
+    const refRef = doc(db,"referrals",id), refSnap = await tx.get(refRef);
     if (!refSnap.exists()) throw new Error("Referral not found.");
-
     const r = refSnap.data();
-
-    if (r.status !== "Pending" || r.credited) {
-      throw new Error("Referral already processed.");
-    }
-
-    if (!r.referrerUid) {
-      throw new Error("Referral has no referrer UID.");
-    }
-
-    const userRef = doc(db,"users",r.referrerUid);
-    const userSnap = await tx.get(userRef);
-
-    if (!userSnap.exists()) {
-      throw new Error("Referrer account was not found.");
-    }
-
-    tx.update(userRef,{
-      balance:Number(userSnap.data().balance||0)+bonus
-    });
-
-    tx.update(refRef,{
-      status:"Approved",
-      credited:true,
-      bonus,
-      approvedAt:serverTimestamp(),
-      approvedBy:currentAdmin.uid
-    });
-
+    if (r.status !== "Pending" || r.credited) throw new Error("Referral already processed.");
+    if (!r.referrerUid) throw new Error("Referral has no referrer UID.");
+    const userRef = doc(db,"users",r.referrerUid), userSnap = await tx.get(userRef);
+    if (!userSnap.exists()) throw new Error("Referrer account was not found.");
+    tx.update(userRef,{balance:Number(userSnap.data().balance||0)+bonus});
+    tx.update(refRef,{status:"Approved",credited:true,bonus,approvedAt:serverTimestamp(),approvedBy:currentAdmin.uid});
   });
 }
-
-
-/* PROMOTIONS */
 
 function renderPromotions() {
-
-  $("promotionsList").innerHTML = allPromotions.length
-    ? allPromotions.map(o => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(o.promotionType || "Promotion order")}</strong>
-          ${statusBadge(o.paymentStatus)}
-        </div>
-
-        <p>
-          <b>User:</b> ${esc(o.email || o.uid || "Unknown")}<br>
-          <b>Amount:</b> ${money(o.amount)}<br>
-          <b>Promotion status:</b> ${esc(o.promotionStatus || "Pending")}<br>
-          <b>Link:</b>
-          ${o.promotionLink
-            ? `<a href="${esc(o.promotionLink)}" target="_blank" rel="noopener">Open submitted link</a>`
-            : "—"
-          }<br>
-          <b>Submitted:</b> ${dateText(o.createdAt)}
-        </p>
-
-        ${o.paymentProofNote ? `<p><b>Payment note:</b> ${esc(o.paymentProofNote)}</p>` : ""}
-
-        ${safeImage(o.paymentProof,"Promotion payment proof")}
-
-        <div class="actions">
-
-          ${o.paymentStatus === "Pending" ? `
-            <button
-              class="small success"
-              data-action="approve-promotion"
-              data-id="${esc(o.id)}">
-              Approve payment
-            </button>
-
-            <button
-              class="small danger"
-              data-action="reject-promotion"
-              data-id="${esc(o.id)}">
-              Reject payment
-            </button>
-          ` : ""}
-
-          ${o.paymentStatus === "Approved" && o.promotionStatus !== "Completed" ? `
-            <button
-              class="small success"
-              data-action="complete-promotion"
-              data-id="${esc(o.id)}">
-              Mark promotion completed
-            </button>
-          ` : ""}
-
-        </div>
-      </article>
-    `).join("")
-    : `<div class="empty">No promotion orders yet.</div>`;
+  $("promotionsList").innerHTML = allPromotions.length ? allPromotions.map(o => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(o.promotionType || "Promotion order")}</strong>${statusBadge(o.paymentStatus)}</div>
+      <p><b>User:</b> ${esc(o.email || o.uid || "Unknown")}<br><b>Amount:</b> ${money(o.amount)}<br><b>Promotion status:</b> ${esc(o.promotionStatus || "Pending")}<br><b>Link:</b> ${o.promotionLink ? `<a href="${esc(o.promotionLink)}" target="_blank" rel="noopener">Open submitted link</a>` : "—"}<br><b>Submitted:</b> ${dateText(o.createdAt)}</p>
+      ${o.paymentProofNote ? `<p><b>Payment note:</b> ${esc(o.paymentProofNote)}</p>` : ""}
+      ${safeImage(o.paymentProof,"Promotion payment proof")}
+      <div class="actions">
+        ${o.paymentStatus === "Pending" ? `<button class="small success" data-action="approve-promotion" data-id="${esc(o.id)}">Approve payment</button><button class="small danger" data-action="reject-promotion" data-id="${esc(o.id)}">Reject payment</button>` : ""}
+        ${o.paymentStatus === "Approved" && o.promotionStatus !== "Completed" ? `<button class="small success" data-action="complete-promotion" data-id="${esc(o.id)}">Mark promotion completed</button>` : ""}
+      </div>
+    </article>`).join("") : `<div class="empty">No promotion orders yet.</div>`;
 }
-
-
-/* WITHDRAWALS */
 
 function renderWithdrawals() {
-
-  $("withdrawalsList").innerHTML = allWithdrawals.length
-    ? allWithdrawals.map(w => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(w.email || w.uid || "Withdrawal request")}</strong>
-          ${statusBadge(w.status)}
-        </div>
-
-        <p>
-          <b>Amount:</b> ${money(w.amount)}<br>
-          <b>Bank:</b> ${esc(w.bankName || "—")}<br>
-          <b>Account number:</b> ${esc(w.accountNumber || "—")}<br>
-          <b>Account name:</b> ${esc(w.accountName || "—")}<br>
-          <b>Requested:</b> ${dateText(w.createdAt)}
-        </p>
-
-        ${w.status === "Pending" ? `
-          <div class="actions">
-
-            <button
-              class="small success"
-              data-action="pay-withdrawal"
-              data-id="${esc(w.id)}">
-              Mark paid & deduct balance
-            </button>
-
-            <button
-              class="small danger"
-              data-action="reject-withdrawal"
-              data-id="${esc(w.id)}">
-              Reject request
-            </button>
-
-          </div>
-        ` : ""}
-
-      </article>
-    `).join("")
-    : `<div class="empty">No withdrawal requests yet.</div>`;
+  $("withdrawalsList").innerHTML = allWithdrawals.length ? allWithdrawals.map(w => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(w.email || w.uid || "Withdrawal request")}</strong>${statusBadge(w.status)}</div>
+      <p><b>Amount:</b> ${money(w.amount)}<br><b>Bank:</b> ${esc(w.bankName || "—")}<br><b>Account number:</b> ${esc(w.accountNumber || "—")}<br><b>Account name:</b> ${esc(w.accountName || "—")}<br><b>Requested:</b> ${dateText(w.createdAt)}</p>
+      ${w.status === "Pending" ? `<div class="actions"><button class="small success" data-action="pay-withdrawal" data-id="${esc(w.id)}">Mark paid & deduct balance</button><button class="small danger" data-action="reject-withdrawal" data-id="${esc(w.id)}">Reject request</button></div>` : ""}
+    </article>`).join("") : `<div class="empty">No withdrawal requests yet.</div>`;
 }
 
-
 async function payWithdrawal(id) {
-
   await runTransaction(db, async tx => {
-
-    const wRef = doc(db,"withdrawals",id);
-    const wSnap = await tx.get(wRef);
-
+    const wRef = doc(db,"withdrawals",id), wSnap = await tx.get(wRef);
     if (!wSnap.exists()) throw new Error("Withdrawal not found.");
-
     const w = wSnap.data();
-
-    if (w.status !== "Pending") {
-      throw new Error("This withdrawal has already been processed.");
-    }
-
+    if (w.status !== "Pending") throw new Error("This withdrawal has already been processed.");
     const amount = Number(w.amount);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-      throw new Error("Invalid withdrawal amount.");
-    }
-
-    const uRef = doc(db,"users",w.uid);
-    const uSnap = await tx.get(uRef);
-
-    if (!uSnap.exists()) {
-      throw new Error("User account was not found.");
-    }
-
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error("Invalid withdrawal amount.");
+    const uRef = doc(db,"users",w.uid), uSnap = await tx.get(uRef);
+    if (!uSnap.exists()) throw new Error("User account was not found.");
     const balance = Number(uSnap.data().balance || 0);
-
-    if (balance < amount) {
-      throw new Error("User balance is too low. Do not mark this withdrawal paid.");
-    }
-
+    if (balance < amount) throw new Error("User balance is too low. Do not mark this withdrawal paid.");
     tx.update(uRef,{balance:balance-amount});
-
-    tx.update(wRef,{
-      status:"Paid",
-      paidAt:serverTimestamp(),
-      processedBy:currentAdmin.uid
-    });
-
+    tx.update(wRef,{status:"Paid",paidAt:serverTimestamp(),processedBy:currentAdmin.uid});
   });
 }
 
-
-/* NOTIFICATIONS */
-
 function renderNotifications() {
-
-  $("notificationsList").innerHTML =
-    allNotifications.slice(0,100).map(n => `
-      <article class="item">
-
-        <div class="item-top">
-          <strong>${esc(n.title || "Notification")}</strong>
-          ${statusBadge(n.type || "notification")}
-        </div>
-
-        <p>
-          <b>To:</b> ${esc(n.uid || "Unknown user")}<br>
-          ${esc(n.message || "")}<br>
-          <b>Sent:</b> ${dateText(n.createdAt)}
-        </p>
-
-        <div class="actions">
-          <button
-            class="small danger"
-            data-action="delete-notification"
-            data-id="${esc(n.id)}">
-            Delete message
-          </button>
-        </div>
-
-      </article>
-    `).join("") || `<div class="empty">No messages sent yet.</div>`;
+  $("notificationsList").innerHTML = allNotifications.slice(0,100).map(n => `
+    <article class="item">
+      <div class="item-top"><strong>${esc(n.title || "Notification")}</strong>${statusBadge(n.type || "notification")}</div>
+      <p><b>To:</b> ${esc(n.uid || "Unknown user")}<br>${esc(n.message || "")}<br><b>Sent:</b> ${dateText(n.createdAt)}</p>
+      <div class="actions"><button class="small danger" data-action="delete-notification" data-id="${esc(n.id)}">Delete message</button></div>
+    </article>`).join("") || `<div class="empty">No messages sent yet.</div>`;
 }
-
 
 function fillUserSelect() {
-
-  const select = $("noticeUser");
-  const old = select.value;
-
-  select.innerHTML =
-    `<option value="">Choose a user</option>` +
-    allUsers
-      .filter(u => (u.uid || u.id) !== (currentAdmin && currentAdmin.uid))
-      .map(u => `
-        <option value="${esc(u.uid || u.id)}">
-          ${esc(userName(u))} — ${esc(u.email || u.uid || u.id)}
-        </option>
-      `).join("");
-
-  if (old && allUsers.some(u => (u.uid || u.id) === old)) {
-    select.value = old;
-  }
+  const select = $("noticeUser"), old = select.value;
+  select.innerHTML = `<option value="">Choose a user</option>` + allUsers.filter(u => (u.uid || u.id) !== (currentAdmin && currentAdmin.uid)).map(u =>
+    `<option value="${esc(u.uid || u.id)}">${esc(userName(u))} — ${esc(u.email || u.uid || u.id)}</option>`).join("");
+  if (old && allUsers.some(u => (u.uid || u.id) === old)) select.value = old;
 }
-
 
 $("notificationForm").addEventListener("submit", async e => {
-
-  e.preventDefault();
-  requireAdmin();
-
-  const uid = $("noticeUser").value;
-  const title = $("noticeTitle").value.trim();
-  const message = $("noticeMessage").value.trim();
-  const type = $("noticeType").value;
-
-  if (!uid || !title || !message) {
-    return showMessage(
-      "Choose a user and complete the title and message.",
-      true
-    );
-  }
-
+  e.preventDefault(); requireAdmin();
+  const uid = $("noticeUser").value, title = $("noticeTitle").value.trim(), message = $("noticeMessage").value.trim(), type = $("noticeType").value;
+  if (!uid || !title || !message) return showMessage("Choose a user and complete the title and message.", true);
   try {
-
-    await addDoc(collection(db,"notifications"),{
-      uid,
-      title,
-      message,
-      type,
-      read:false,
-      createdAt:serverTimestamp(),
-      sentBy:currentAdmin.uid
-    });
-
-    e.target.reset();
-
-    await loadAllData();
-
-    showMessage(
-      type === "warning" ? "Admin warning sent." : "Notification sent."
-    );
-
-  } catch(err) {
-    showMessage("Could not send message: " + err.message, true);
-  }
+    await addDoc(collection(db,"notifications"),{uid,title,message,type,read:false,createdAt:serverTimestamp(),sentBy:currentAdmin.uid});
+    e.target.reset(); await loadAllData(); showMessage(type === "warning" ? "Admin warning sent." : "Notification sent.");
+  } catch(err) { showMessage("Could not send message: " + err.message, true); }
 });
-
-
-/* ======================================
-   CUSTOMER SUPPORT SYSTEM
-====================================== */
-
-function stopSupportListeners() {
-
-  if (supportChatsUnsubscribe) {
-    supportChatsUnsubscribe();
-    supportChatsUnsubscribe = null;
-  }
-
-  if (supportMessagesUnsubscribe) {
-    supportMessagesUnsubscribe();
-    supportMessagesUnsubscribe = null;
-  }
-}
-
-
-function startSupportChats() {
-
-  requireAdmin();
-
-  if (supportChatsUnsubscribe) {
-    supportChatsUnsubscribe();
-  }
-
-  supportChatsUnsubscribe = onSnapshot(
-    collection(db,"supportChats"),
-
-    snapshot => {
-
-      allSupportChats = snapshot.docs.map(d => ({
-        id:d.id,
-        ...d.data()
-      }));
-
-      allSupportChats.sort(
-        (a,b) => toMillis(b.updatedAt)-toMillis(a.updatedAt)
-      );
-
-      renderSupportMembers();
-
-      if (selectedSupportUid) {
-
-        const chat = allSupportChats.find(
-          c => c.id === selectedSupportUid
-        );
-
-        if (chat) {
-          $("supportSelectedHeader").textContent =
-            chat.email || chat.uid || chat.id;
-        }
-      }
-
-    },
-
-    error => {
-      showMessage(
-        "Could not load support conversations: " + error.message,
-        true
-      );
-    }
-  );
-}
-
-
-function renderSupportMembers() {
-
-  const list = $("supportMembers");
-
-  if (!allSupportChats.length) {
-    list.innerHTML =
-      '<div class="empty">No customer support messages yet.</div>';
-    return;
-  }
-
-  list.innerHTML = allSupportChats.map(chat => `
-
-    <button
-      type="button"
-      class="supportMemberButton ${
-        selectedSupportUid === chat.id ? "selected" : ""
-      }"
-      data-support-uid="${esc(chat.id)}">
-
-      <strong>${esc(chat.email || chat.uid || chat.id)}</strong>
-
-      <span class="muted">
-        ${esc(chat.lastMessage || "No message yet")}
-      </span>
-
-      <span class="muted">
-        ${dateText(chat.updatedAt)}
-      </span>
-
-    </button>
-
-  `).join("");
-}
-
-
-function openSupportConversation(uid) {
-
-  requireAdmin();
-
-  selectedSupportUid = uid;
-
-  const chat = allSupportChats.find(c => c.id === uid);
-
-  $("supportSelectedHeader").textContent =
-    chat?.email || chat?.uid || uid;
-
-  $("adminSupportInput").disabled = false;
-  $("adminSupportSend").disabled = false;
-
-  renderSupportMembers();
-
-  if (supportMessagesUnsubscribe) {
-    supportMessagesUnsubscribe();
-    supportMessagesUnsubscribe = null;
-  }
-
-  $("adminSupportMessages").innerHTML =
-    '<div class="empty">Loading messages...</div>';
-
-  const messagesRef = collection(
-    db,
-    "supportChats",
-    uid,
-    "messages"
-  );
-
-  supportMessagesUnsubscribe = onSnapshot(
-    messagesRef,
-
-    snapshot => {
-
-      const messages = snapshot.docs.map(d => ({
-        id:d.id,
-        ...d.data()
-      }));
-
-      messages.sort(
-        (a,b) => toMillis(a.createdAt)-toMillis(b.createdAt)
-      );
-
-      const box = $("adminSupportMessages");
-
-      if (!messages.length) {
-        box.innerHTML =
-          '<div class="empty">No messages in this conversation.</div>';
-        return;
-      }
-
-      box.innerHTML = messages.map(message => `
-
-        <div class="supportBubble ${
-          message.sender === "admin" ? "admin" : "user"
-        }">
-
-          <strong>
-            ${
-              message.sender === "admin"
-                ? "You (StoryVerse Admin)"
-                : esc(message.email || "Member")
-            }
-          </strong>
-
-          <div>${esc(message.text || "")}</div>
-
-          <span class="muted">
-            ${dateText(message.createdAt)}
-          </span>
-
-        </div>
-
-      `).join("");
-
-      box.scrollTop = box.scrollHeight;
-
-    },
-
-    error => {
-      showMessage(
-        "Could not load member messages: " + error.message,
-        true
-      );
-    }
-  );
-}
-
-
-// Select a member's conversation
-$("supportMembers").addEventListener("click", event => {
-
-  const button = event.target.closest("[data-support-uid]");
-
-  if (!button) return;
-
-  openSupportConversation(button.dataset.supportUid);
-
-});
-
-
-// Send admin reply
-$("adminSupportForm").addEventListener("submit", async event => {
-
-  event.preventDefault();
-
-  const sendButton = $("adminSupportSend");
-
-  if (sendButton.disabled) return;
-
-  sendButton.disabled = true;
-  sendButton.textContent = "Sending...";
-
-  try {
-
-    requireAdmin();
-
-    const uid = selectedSupportUid;
-    const messageText = $("adminSupportInput").value.trim();
-
-    if (!uid) {
-      throw new Error("Please select a member first.");
-    }
-
-    if (!messageText) {
-      throw new Error("Please type a message.");
-    }
-
-    const chat = allSupportChats.find(c => c.id === uid);
-    const email = chat?.email || "";
-
-    // Save admin reply in the member's existing messages collection.
-    await addDoc(
-      collection(db,"supportChats",uid,"messages"),
-      {
-        uid:uid,
-        email:email,
-        sender:"admin",
-        text:messageText,
-        createdAt:serverTimestamp()
-      }
-    );
-
-    // Update the parent conversation.
-    await setDoc(
-      doc(db,"supportChats",uid),
-      {
-        uid:uid,
-        email:email,
-        lastMessage:messageText,
-        updatedAt:serverTimestamp(),
-        status:"open",
-        unreadByMember:true
-      },
-      {merge:true}
-    );
-
-    $("adminSupportInput").value = "";
-
-    showMessage("Your reply has been sent successfully.");
-
-  } catch(error) {
-
-    showMessage(
-      "Could not send reply: " + error.message,
-      true
-    );
-
-  } finally {
-
-    sendButton.disabled = !selectedSupportUid;
-    sendButton.textContent = "Send Reply";
-
-  }
-
-});
-
-
-/* DASHBOARD ACTIONS */
 
 document.addEventListener("click", async e => {
-
   const btn = e.target.closest("button[data-action]");
-
   if (!btn) return;
-
   requireAdmin();
-
-  const action = btn.dataset.action;
-  const id = btn.dataset.id;
-
+  const action = btn.dataset.action, id = btn.dataset.id;
   if (!id) return;
-
   if (!confirm(actionConfirmText(action))) return;
-
   btn.disabled = true;
-
   try {
-
     if (action === "toggle-task") {
-
-      await updateDoc(doc(db,"tasks",id),{
-        active:btn.dataset.active === "true"
-      });
-
+      await updateDoc(doc(db,"tasks",id),{active:btn.dataset.active === "true"});
     } else if (action === "delete-task") {
-
       await deleteDoc(doc(db,"tasks",id));
-
     } else if (action === "approve-proof") {
-
       await approveProof(id);
-
     } else if (action === "reject-proof") {
-
-      await updateDoc(doc(db,"taskSubmissions",id),{
-        status:"Rejected",
-        rejectedAt:serverTimestamp(),
-        processedBy:currentAdmin.uid
-      });
-
+      await updateDoc(doc(db,"taskSubmissions",id),{status:"Rejected",rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
     } else if (action === "approve-referral") {
-
       await approveReferral(id);
-
     } else if (action === "reject-referral") {
-
-      await updateDoc(doc(db,"referrals",id),{
-        status:"Rejected",
-        credited:false,
-        rejectedAt:serverTimestamp(),
-        processedBy:currentAdmin.uid
-      });
-
+      await updateDoc(doc(db,"referrals",id),{status:"Rejected",credited:false,rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
     } else if (action === "approve-promotion") {
-
-      await updateDoc(doc(db,"promotionOrders",id),{
-        paymentStatus:"Approved",
-        paymentApprovedAt:serverTimestamp(),
-        processedBy:currentAdmin.uid
-      });
-
+      await updateDoc(doc(db,"promotionOrders",id),{paymentStatus:"Approved",paymentApprovedAt:serverTimestamp(),processedBy:currentAdmin.uid});
     } else if (action === "reject-promotion") {
-
-      await updateDoc(doc(db,"promotionOrders",id),{
-        paymentStatus:"Rejected",
-        promotionStatus:"Rejected",
-        rejectedAt:serverTimestamp(),
-        processedBy:currentAdmin.uid
-      });
-
+      await updateDoc(doc(db,"promotionOrders",id),{paymentStatus:"Rejected",promotionStatus:"Rejected",rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
     } else if (action === "complete-promotion") {
-
-      await updateDoc(doc(db,"promotionOrders",id),{
-        promotionStatus:"Completed",
-        completedAt:serverTimestamp(),
-        processedBy:currentAdmin.uid
-      });
-
+      await updateDoc(doc(db,"promotionOrders",id),{promotionStatus:"Completed",completedAt:serverTimestamp(),processedBy:currentAdmin.uid});
     } else if (action === "pay-withdrawal") {
-
       await payWithdrawal(id);
-
     } else if (action === "reject-withdrawal") {
-
-      await updateDoc(doc(db,"withdrawals",id),{
-        status:"Rejected",
-        rejectedAt:serverTimestamp(),
-        processedBy:currentAdmin.uid
-      });
-
+      await updateDoc(doc(db,"withdrawals",id),{status:"Rejected",rejectedAt:serverTimestamp(),processedBy:currentAdmin.uid});
     } else if (action === "delete-notification") {
-
       await deleteDoc(doc(db,"notifications",id));
-
     }
-
     await loadAllData();
-
     showMessage("Action completed successfully.");
-
   } catch(err) {
-
-    showMessage(
-      "Action failed: " + (err.message || err),
-      true
-    );
-
+    showMessage("Action failed: " + (err.message || err), true);
     btn.disabled = false;
-
   }
-
 });
 
-
 function actionConfirmText(action) {
-
   const messages = {
-
     "toggle-task":"Change this task's active status?",
-
     "delete-task":"Delete this task? This cannot be undone.",
-
     "approve-proof":"Approve this proof and credit the user's balance?",
-
     "reject-proof":"Reject this task proof?",
-
     "approve-referral":"Approve this referral and credit the referrer?",
-
     "reject-referral":"Reject this referral?",
-
     "approve-promotion":"Approve the payment for this promotion?",
-
     "reject-promotion":"Reject this promotion payment?",
-
     "complete-promotion":"Mark this promotion as completed?",
-
     "pay-withdrawal":"Confirm that you have actually paid this withdrawal? The amount will be deducted from the user's balance.",
-
     "reject-withdrawal":"Reject this withdrawal request? No balance will be deducted.",
-
     "delete-notification":"Delete this notification?"
-
   };
-
   return messages[action] || "Continue with this action?";
 }
 
-
-/* TAB NAVIGATION */
-
 document.querySelectorAll(".tabs button").forEach(button => {
-
   button.addEventListener("click", () => {
-
-    document.querySelectorAll(".tabs button").forEach(b => {
-      b.classList.toggle("active",b===button);
-    });
-
-    document.querySelectorAll(".tab-panel").forEach(p => {
-      p.classList.add("hidden");
-    });
-
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active",b===button));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
     $("tab-" + button.dataset.tab).classList.remove("hidden");
-
   });
-
 });
-
 </script>
 </body>
 </html>
