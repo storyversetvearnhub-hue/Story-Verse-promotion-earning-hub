@@ -3,8 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b18">
-<title>StoryVerse | Promote • Earn • Grow</title>
-<style>
+<title>StoryVerse | Promote • Earn • Grow</title><style>
 :root{--bg:#f4f7f6;--dark:#071b18;--green:#079669;--green2:#087c59;--light:#e8f7f0;--white:#fff;--text:#172b25;--muted:#71817a;--border:#e4ece8}
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:var(--bg);color:var(--text)}
@@ -79,12 +78,14 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 .chatComposer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
 .chatComposer textarea{height:48px;min-height:48px;margin:0;resize:none}
 .chatComposer button{width:90px;min-width:90px;margin:0}
-@media(max-width:750px){.hero h1{font-size:35px}.featureGrid,.stepsGrid,.dashboardGrid{grid-template-columns:1fr}.container{padding:14px 10px}.card{padding:16px}}
-</style>
-</head>
-<body><div id="authScreen">
-<nav class="publicNav"><div class="brand">🟢 StoryVerse</div></nav>
-<section class="hero">
+@media(max-width:750px){
+.hero h1{font-size:35px}
+.featureGrid,.stepsGrid,.dashboardGrid{grid-template-columns:1fr}
+.container{padding:14px 10px}
+.card{padding:16px}
+}
+</style></head><body><div id="authScreen">
+<nav class="publicNav"><div class="brand">🟢 StoryVerse</div></nav><section class="hero">
 <span>STORYVERSE PROMOTION & EARNING HUB</span>
 <h1>Promote your brand.<br><span>Earn through tasks.</span></h1>
 <p>Submit promotions, complete available tasks, invite members and manage your account in one place.</p>
@@ -100,25 +101,27 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 </section><section class="authArea" id="authArea">
 <div class="authBox">
 <h2 id="authHeading">Create your account</h2>
-<p class="small" id="authDescription">Join StoryVerse Promotion & Earning Hub.</p>
-<label>Email Address</label>
-<input type="email" id="authEmail" placeholder="Enter your email">
+<p class="small" id="authDescription">Join StoryVerse Promotion & Earning Hub.</p><label>Email Address</label>
+<input type="email" id="authEmail" placeholder="Enter your email" autocomplete="email">
+
 <label>Password</label>
-<input type="password" id="authPassword" placeholder="Enter password">
+<input type="password" id="authPassword" placeholder="Enter password" autocomplete="current-password">
+
 <div id="referralField">
 <label>Referral Code (Optional)</label>
 <input id="referralCodeInput" placeholder="Enter referral code">
-</div>
-<button id="registerButton" class="btn" onclick="registerUser()">Create Account</button>
+</div><button id="registerButton" class="btn" onclick="registerUser()">Create Account</button>
 <button id="loginButton" class="btn green hidden" onclick="loginUser()">Login to Account</button>
-<div class="authBottom"><p class="small" id="authSwitchText">Already have an account?</p><button id="authSwitchButton" onclick="switchAuthMode()">Login instead</button></div>
-<button class="btn gray" onclick="forgotPassword()">Forgot Password?</button>
+
+<div class="authBottom">
+<p class="small" id="authSwitchText">Already have an account?</p>
+<button id="authSwitchButton" onclick="switchAuthMode()">Login instead</button>
+</div><button class="btn gray" onclick="forgotPassword()">Forgot Password?</button>
+
 <div id="authMessage" class="msg"></div>
 </div>
-</section>
-<footer class="publicFooter">StoryVerse Promotion & Earning Hub<br>© 2026 StoryVerse</footer>
-</div><div id="app">
-<header class="appHeader">
+</section><footer class="publicFooter">StoryVerse Promotion & Earning Hub<br>© 2026 StoryVerse</footer>
+</div><div id="app"><header class="appHeader">
 <div class="appHeaderInner">
 <div class="brand">🟢 StoryVerse<p>Promotion & Earning Hub</p></div>
 <div class="headerUser" id="headerEmail"></div>
@@ -131,73 +134,188 @@ hr{border:0;border-top:1px solid var(--border);margin:18px 0}
 <button onclick="showSection('notifications',this)">🔔 Notice</button>
 <button onclick="showSection('account',this)">👤 Account</button>
 <button onclick="showSection('support',this)">💬 Support</button>
-</nav><div class="container">
-<section id="home" class="section active">
-<div id="homeWarningArea"></div>
-<div class="card"><h2>Welcome to StoryVerse 👋</h2><p class="small">Manage your promotions, tasks, referrals and account activity.</p></div>
-<div class="balanceBox"><p>YOUR AVAILABLE BALANCE</p><div class="balance">₦<span id="balance">0</span></div></div>
-<div class="dashboardGrid">
-<div class="dashboardTile"><h3>📢 Promotion Hub</h3><p>Submit a promotion request.</p><button class="btn" onclick="showSection('promotion')">Promote Now</button></div>
-<div class="dashboardTile"><h3>💰 Earning Hub</h3><p>View available tasks.</p><button class="btn green" onclick="showSection('earning')">View Tasks</button></div>
-<div class="dashboardTile"><h3>💸 Withdrawals</h3><p>Request withdrawal.</p><button class="btn" onclick="showSection('withdraw')">Withdraw</button></div>
-<div class="dashboardTile"><h3>💬 Support</h3><p>Chat directly with StoryVerse administration.</p><button class="btn" onclick="showSection('support')">Open Support</button></div>
+</nav><div class="container"><section id="home" class="section active">
+<div id="homeWarningArea"></div><div class="card">
+<h2>Welcome to StoryVerse 👋</h2>
+<p class="small">Manage your promotions, tasks, referrals and account activity.</p>
+</div><div class="balanceBox">
+<p>YOUR AVAILABLE BALANCE</p>
+<div class="balance">₦<span id="balance">0</span></div>
+</div><div class="dashboardGrid">
+<div class="dashboardTile">
+<h3>📢 Promotion Hub</h3><p>Submit a promotion request.</p>
+<button class="btn" onclick="showSection('promotion')">Promote Now</button>
 </div>
-<div class="card"><h2>👥 Your Referral Programme</h2><div class="referralBox"><p>Your Referral Code</p><div id="homeReferralCode" class="referralCode">Loading...</div><div id="homeReferralLink" class="referralLink"></div><button class="btn" onclick="copyReferral()">Copy Referral Link</button><button class="btn whatsapp" onclick="shareReferral()">Share Referral Link</button></div></div>
+<div class="dashboardTile">
+<h3>💰 Earning Hub</h3><p>View available tasks.</p>
+<button class="btn green" onclick="showSection('earning')">View Tasks</button>
+</div>
+<div class="dashboardTile">
+<h3>💸 Withdrawals</h3><p>Request withdrawal.</p>
+<button class="btn" onclick="showSection('withdraw')">Withdraw</button>
+</div>
+<div class="dashboardTile">
+<h3>💬 Support</h3><p>Chat directly with StoryVerse administration.</p>
+<button class="btn" onclick="showSection('support')">Open Support</button>
+</div>
+</div><div class="card">
+<h2>👥 Your Referral Programme</h2>
+<div class="referralBox">
+<p>Your Referral Code</p>
+<div id="homeReferralCode" class="referralCode">Loading...</div>
+<div id="homeReferralLink" class="referralLink"></div>
+<button class="btn" onclick="copyReferral()">Copy Referral Link</button>
+<button class="btn whatsapp" onclick="shareReferral()">Share Referral Link</button>
+</div>
+</div>
 </section><section id="promotion" class="section">
 <div class="card">
-<h2>📢 Promote Your Platform</h2>
-<label>Promotion Category</label>
+<h2>📢 Promote Your Platform</h2><label>Promotion Category</label>
 <select id="promotionType">
-<option>WhatsApp Channel</option><option>WhatsApp Group</option><option>TikTok</option><option>YouTube</option><option>Telegram</option><option>Facebook</option><option>Website</option><option>Referral Link</option><option>Mobile App</option>
-</select>
-<label>Promotion Link</label><input id="promotionLink" type="url" placeholder="Paste promotion link">
+
+<option>WhatsApp Channel</option>
+<option>WhatsApp Group</option>
+<option>TikTok</option>
+<option>YouTube</option>
+<option>Telegram</option>
+<option>Facebook</option>
+<option>Website</option>
+<option>Referral Link</option>
+<option>Mobile App</option>
+</select><label>Promotion Link</label>
+<input id="promotionLink" type="url" placeholder="Paste promotion link">
+
 <label>Select Package</label>
 <select id="promotionPackage">
-<option value="500">₦500 = 30 Followers</option><option value="1000">₦1,000 = 80 Followers</option><option value="1500">₦1,500 = 120 Followers</option><option value="2000">₦2,000 = 180 Followers</option><option value="2500">₦2,500 = 250 Followers</option><option value="3000">₦3,000 = 320 Followers</option><option value="4000">₦4,000 = 450 Followers</option><option value="5000">₦5,000 = 600 Followers</option><option value="7500">₦7,500 = 900 Followers</option><option value="10000">₦10,000 = 1,300 Followers</option><option value="15000">₦15,000 = 2,000 Followers</option><option value="20000">₦20,000 = 3,000 Followers</option>
-</select>
-<div class="paymentBox"><strong>OPay Payment Details</strong><br>Account Number: <strong>6587578800</strong><br>Account Name: <strong>ANSELEM CHUKWUEBUKA AGBOM</strong></div>
-<label>Upload Payment Receipt</label><input type="file" id="paymentProofImage" accept="image/*" onchange="previewPaymentProof(event)">
+
+<option value="500">₦500 = 30 Followers</option>
+<option value="1000">₦1,000 = 80 Followers</option>
+<option value="1500">₦1,500 = 120 Followers</option>
+<option value="2000">₦2,000 = 180 Followers</option>
+<option value="2500">₦2,500 = 250 Followers</option>
+<option value="3000">₦3,000 = 320 Followers</option>
+<option value="4000">₦4,000 = 450 Followers</option>
+<option value="5000">₦5,000 = 600 Followers</option>
+<option value="7500">₦7,500 = 900 Followers</option>
+<option value="10000">₦10,000 = 1,300 Followers</option>
+<option value="15000">₦15,000 = 2,000 Followers</option>
+<option value="20000">₦20,000 = 3,000 Followers</option>
+</select><div class="paymentBox">
+<strong>OPay Payment Details</strong><br>
+Account Number: <strong>6587578800</strong><br>
+Account Name: <strong>ANSELEM CHUKWUEBUKA AGBOM</strong>
+</div><label>Upload Payment Receipt</label>
+<input type="file" id="paymentProofImage" accept="image/*" onchange="previewPaymentProof(event)">
 <img id="paymentProofPreview" class="preview">
-<textarea id="paymentProofNote" placeholder="Optional payment note"></textarea>
-<button id="promotionSubmitButton" class="btn" onclick="submitPromotion()">Submit Promotion Request</button><div id="promotionMessage" class="msg"></div>
+
+<textarea id="paymentProofNote" placeholder="Optional payment note"></textarea><button id="promotionSubmitButton" class="btn" onclick="submitPromotion()">Submit Promotion Request</button>
+
+<div id="promotionMessage" class="msg"></div>
+</div><div class="card">
+<h2>📋 My Promotion Orders</h2>
+<button class="btn gray" onclick="loadPromotionOrders()">Refresh Orders</button>
+<div id="promotionOrders"></div>
 </div>
-<div class="card"><h2>📋 My Promotion Orders</h2><button class="btn gray" onclick="loadPromotionOrders()">Refresh Orders</button><div id="promotionOrders"></div></div>
 </section><section id="earning" class="section">
-<div class="balanceBox">AVAILABLE BALANCE<div class="balance">₦<span id="earningBalance">0</span></div></div>
-<div class="card"><h2>📋 Available Tasks</h2><button class="btn" onclick="loadTasks()">Refresh Tasks</button><div id="taskList"></div></div>
-<div class="card"><h2>📝 My Task Submissions</h2><button class="btn gray" onclick="loadSubmissions()">Refresh Submissions</button><div id="submissionList"></div></div>
-<div class="card"><h2>👥 My Referrals</h2><div class="referralBox"><div id="referralId" class="referralCode"></div><div id="referralLinkDisplay" class="referralLink"></div><button class="btn" onclick="copyReferral()">Copy Referral Link</button><button class="btn whatsapp" onclick="shareReferral()">Share Referral Link</button></div><hr><h3>Who Referred Me?</h3><div id="myReferrer"></div><hr><h3>Referral History</h3><div id="myReferralsList"></div></div>
+<div class="balanceBox">AVAILABLE BALANCE
+<div class="balance">₦<span id="earningBalance">0</span></div>
+</div><div class="card">
+<h2>📋 Available Tasks</h2>
+<button class="btn" onclick="loadTasks()">Refresh Tasks</button>
+<div id="taskList"></div>
+</div><div class="card">
+<h2>📝 My Task Submissions</h2>
+<button class="btn gray" onclick="loadSubmissions()">Refresh Submissions</button>
+<div id="submissionList"></div>
+</div><div class="card">
+<h2>👥 My Referrals</h2>
+<div class="referralBox">
+<div id="referralId" class="referralCode"></div>
+<div id="referralLinkDisplay" class="referralLink"></div>
+<button class="btn" onclick="copyReferral()">Copy Referral Link</button>
+<button class="btn whatsapp" onclick="shareReferral()">Share Referral Link</button>
+</div>
+<hr>
+<h3>Who Referred Me?</h3>
+<div id="myReferrer"></div>
+<hr>
+<h3>Referral History</h3>
+<div id="myReferralsList"></div>
+</div>
 </section><section id="withdraw" class="section">
-<div class="card"><h2>💸 Withdrawal Request</h2><div class="infoBox">Minimum withdrawal: ₦100<br>Available balance: ₦<span id="withdrawBalance">0</span></div>
-<label>Amount (₦)</label><input type="number" id="withdrawAmount" min="100">
-<label>Bank Name</label><input id="bankName">
-<label>Account Number</label><input id="accountNumber" maxlength="10">
-<label>Account Name</label><input id="accountName">
-<button class="btn" onclick="submitWithdrawal()">Submit Withdrawal Request</button><div id="withdrawMessage" class="msg"></div></div>
-<div class="card"><h2>📜 Withdrawal History</h2><button class="btn gray" onclick="loadWithdrawals()">Refresh History</button><div id="withdrawalList"></div></div>
+<div class="card">
+<h2>💸 Withdrawal Request</h2>
+<div class="infoBox">Minimum withdrawal: ₦100<br>Available balance: ₦<span id="withdrawBalance">0</span></div><label>Amount (₦)</label>
+<input type="number" id="withdrawAmount" min="100">
+
+<label>Bank Name</label>
+<input id="bankName">
+
+<label>Account Number</label>
+<input id="accountNumber" maxlength="10">
+
+<label>Account Name</label>
+<input id="accountName">
+
+<button class="btn" onclick="submitWithdrawal()">Submit Withdrawal Request</button>
+
+<div id="withdrawMessage" class="msg"></div>
+</div><div class="card">
+<h2>📜 Withdrawal History</h2>
+<button class="btn gray" onclick="loadWithdrawals()">Refresh History</button>
+<div id="withdrawalList"></div>
+</div>
 </section><section id="notifications" class="section">
-<div class="card"><h2>🔔 Notifications</h2><button class="btn" onclick="loadNotifications()">Refresh Notifications</button><div id="notificationList"></div></div>
+<div class="card">
+<h2>🔔 Notifications</h2>
+<button class="btn" onclick="loadNotifications()">Refresh Notifications</button>
+<div id="notificationList"></div>
+</div>
 </section><section id="account" class="section">
-<div class="card"><h2>👤 My Account</h2><label>Email Address</label><p id="userEmail"></p><br><label>Account ID</label><p id="userId" class="small"></p><br><label>Referral Code</label><p id="accountReferral"></p><br><label>Referred By</label><p id="accountReferredBy">None</p><br><label>Account Status</label><p>Logged In</p><button class="btn gray" onclick="loadAllData()">Refresh Account</button><button class="btn red" onclick="logoutUser()">Logout</button></div>
+<div class="card">
+<h2>👤 My Account</h2>
+<label>Email Address</label><p id="userEmail"></p><br>
+<label>Account ID</label><p id="userId" class="small"></p><br>
+<label>Referral Code</label><p id="accountReferral"></p><br>
+<label>Referred By</label><p id="accountReferredBy">None</p><br>
+<label>Account Status</label><p>Logged In</p>
+<button class="btn gray" onclick="loadAllData()">Refresh Account</button>
+<button class="btn red" onclick="logoutUser()">Logout</button>
+</div>
 </section><section id="support" class="section">
 <div class="card">
 <h2>💬 StoryVerse Support Chat</h2>
-<p class="small">Need help with your account, promotions, tasks, referrals or withdrawals? Send a message directly to our support team.</p><br>
-<div class="supportChat">
-<div class="supportChatHeader"><strong>StoryVerse Customer Support</strong><p>Send us a message. Our administrator will reply here.</p></div>
+<p class="small">Need help with your account, promotions, tasks, referrals or withdrawals? Send a message directly to our support team.</p><br><div class="supportChat">
+<div class="supportChatHeader">
+<strong>StoryVerse Customer Support</strong>
+<p>Send us a message. Our administrator will reply here.</p>
+</div>
 <div class="chatStatus" id="supportChatStatus">Connecting to support...</div>
 <div class="chatMessages" id="supportMessages"><div class="empty">Loading your conversation...</div></div>
-<div class="chatComposer"><textarea id="supportMessageInput" placeholder="Type your message..." maxlength="2000"></textarea><button id="supportSendButton" class="btn" onclick="sendSupportMessage()">Send ➤</button></div>
+<div class="chatComposer">
+<textarea id="supportMessageInput" placeholder="Type your message..." maxlength="2000"></textarea>
+<button id="supportSendButton" class="btn" onclick="sendSupportMessage()">Send ➤</button>
+</div>
 </div>
 <div id="supportMessageNotice" class="msg"></div>
 </div>
-</section>
-</div>
+</section></div>
 <footer class="appFooter">© 2026 StoryVerse Promotion & Earning Hub</footer>
 </div><script type="module">
+
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-import{getFirestore,collection,addDoc,getDocs,getDoc,setDoc,updateDoc,doc,query,where,limit,serverTimestamp,onSnapshot}from"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+import{
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,sendPasswordResetEmail,
+signOut,onAuthStateChanged
+}from"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import{
+getFirestore,collection,addDoc,getDocs,getDoc,
+setDoc,updateDoc,doc,query,where,limit,
+serverTimestamp,onSnapshot
+}from"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
@@ -206,358 +324,586 @@ databaseURL:"https://story-verse-earnig-default-rtdb.firebaseio.com",
 projectId:"story-verse-earnig",
 storageBucket:"story-verse-earnig.firebasestorage.app",
 messagingSenderId:"650131396615",
-appId:"1:1:650131396615:web:ad655e6412de909d8db2a2",
+appId:"1:650131396615:web:ad655e6412de909d8db2a2",
 measurementId:"G-ZLQ6G156LX"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
 const REFERRAL_BONUS=200;
-let notificationUnsubscribe=null,supportUnsubscribe=null,authMode="register";
+let notificationUnsubscribe=null;
+let supportUnsubscribe=null;
+let authMode="register";
+
 const $=id=>document.getElementById(id);
 
 function message(id,text,type="success"){
- const b=$(id);if(!b)return;
- b.style.display="block";
- b.className="msg "+(type==="error"?"error":"success");
- b.textContent=text;
+const b=$(id);
+if(!b)return;
+b.style.display="block";
+b.className="msg "+(type==="error"?"error":"success");
+b.textContent=text;
 }
+
 function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[c]));
 }
+
 function formatDate(t){
- try{return t?.toDate?t.toDate().toLocaleString():t?.seconds?new Date(t.seconds*1000).toLocaleString():""}catch(e){return""}
+try{
+return t?.toDate?t.toDate().toLocaleString():
+t?.seconds?new Date(t.seconds*1000).toLocaleString():"";
+}catch(e){return""}
 }
+
 function statusClass(s){
- s=String(s||"").toLowerCase();
- return["approved","credited","completed"].includes(s)?"approved":["rejected","failed"].includes(s)?"rejected":""
+s=String(s||"").toLowerCase();
+return["approved","credited","completed"].includes(s)?"approved":
+["rejected","failed"].includes(s)?"rejected":"";
 }
-function referralCode(uid){return"SV"+uid.substring(0,8).toUpperCase()}
-function getReferral(){return(new URLSearchParams(location.search).get("ref")||"").trim().toUpperCase()}
+
+function referralCode(uid){
+return"SV"+uid.substring(0,8).toUpperCase();
+}
+
+function getReferral(){
+return(new URLSearchParams(location.search).get("ref")||"").trim().toUpperCase();
+}
+
 if(getReferral())$("referralCodeInput").value=getReferral();
 
-window.goToLogin=()=>{setAuthMode("login");$("authArea").scrollIntoView({behavior:"smooth"})};
-window.goToRegister=()=>{setAuthMode("register");$("authArea").scrollIntoView({behavior:"smooth"})};
-window.switchAuthMode=()=>setAuthMode(authMode==="register"?"login":"register");
+window.goToLogin=()=>{
+setAuthMode("login");
+$("authArea").scrollIntoView({behavior:"smooth"});
+};
+
+window.goToRegister=()=>{
+setAuthMode("register");
+$("authArea").scrollIntoView({behavior:"smooth"});
+};
+
+window.switchAuthMode=()=>{
+setAuthMode(authMode==="register"?"login":"register");
+};
 
 function setAuthMode(m){
- authMode=m;
- const reg=m==="register";
- $("registerButton").classList.toggle("hidden",!reg);
- $("loginButton").classList.toggle("hidden",reg);
- $("referralField").classList.toggle("hidden",!reg);
- $("authHeading").textContent=reg?"Create your account":"Welcome back";
- $("authDescription").textContent=reg?"Join StoryVerse Promotion & Earning Hub.":"Login to access your dashboard.";
- $("authSwitchText").textContent=reg?"Already have an account?":"New to StoryVerse?";
- $("authSwitchButton").textContent=reg?"Login instead":"Create an account";
+authMode=m;
+const reg=m==="register";
+
+$("registerButton").classList.toggle("hidden",!reg);
+$("loginButton").classList.toggle("hidden",reg);
+$("referralField").classList.toggle("hidden",!reg);
+$("authHeading").textContent=reg?"Create your account":"Welcome back";
+$("authDescription").textContent=reg?
+"Join StoryVerse Promotion & Earning Hub.":
+"Login to access your dashboard.";
+$("authSwitchText").textContent=reg?
+"Already have an account?":"New to StoryVerse?";
+$("authSwitchButton").textContent=reg?
+"Login instead":"Create an account";
 }
 
-/* FIXED REFERRAL REGISTRATION */
+/* REGISTRATION AND REFERRAL SYSTEM */
+
 window.registerUser=async()=>{
- const email=$("authEmail").value.trim().toLowerCase();
- const password=$("authPassword").value;
- const code=$("referralCodeInput").value.trim().toUpperCase();
- const btn=$("registerButton");
+const email=$("authEmail").value.trim().toLowerCase();
+const password=$("authPassword").value;
+const code=$("referralCodeInput").value.trim().toUpperCase();
+const btn=$("registerButton");
 
- if(!email||!password)
-  return message("authMessage","Enter your email and password.","error");
+if(!email||!password)
+return message("authMessage","Enter your email and password.","error");
 
- if(password.length<6)
-  return message("authMessage","Password must be at least 6 characters.","error");
+if(password.length<6)
+return message("authMessage","Password must be at least 6 characters.","error");
 
- let referrerUid="",referrerEmail="",referrerCode="";
+let referrerUid="";
+let referrerEmail="";
+let referrerCode="";
 
- try{
-  btn.disabled=true;
-  btn.textContent="Checking referral code...";
+try{
+btn.disabled=true;
+btn.textContent="Checking referral code...";
 
-  // Verify the referral code before creating the new account.
-  if(code){
-   const s=await getDocs(query(
-    collection(db,"users"),
-    where("referralCode","==",code),
-    limit(1)
-   ));
+if(code){
+const s=await getDocs(query(
+collection(db,"users"),
+where("referralCode","==",code),
+limit(1)
+));
 
-   if(s.empty){
-    throw new Error("This referral code is invalid. Please check the code.");
-   }
+if(s.empty){
+throw new Error("This referral code is invalid. Please check the code.");
+}
 
-   const refDoc=s.docs[0];
-   const refData=refDoc.data();
+const refDoc=s.docs[0];
+const refData=refDoc.data();
 
-   referrerUid=refData.uid||refDoc.id;
-   referrerEmail=refData.email||"";
-   referrerCode=refData.referralCode||code;
+referrerUid=refData.uid||refDoc.id;
+referrerEmail=refData.email||"";
+referrerCode=refData.referralCode||code;
 
-   if(!referrerUid){
-    throw new Error("The referral account could not be verified.");
-   }
-  }
+if(!referrerUid){
+throw new Error("The referral account could not be verified.");
+}
+}
 
-  btn.textContent="Creating Account...";
+btn.textContent="Creating Account...";
 
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  const uid=result.user.uid;
+const result=await createUserWithEmailAndPassword(auth,email,password);
+const uid=result.user.uid;
 
-  if(referrerUid===uid){
-   throw new Error("You cannot use your own referral code.");
-  }
+if(referrerUid===uid){
+throw new Error("You cannot use your own referral code.");
+}
 
-  // Save the new member profile.
-  await setDoc(doc(db,"users",uid),{
-   uid,
-   email,
-   balance:0,
-   role:"user",
-   referralCode:referralCode(uid),
-   referredByUid:referrerUid,
-   referredByEmail:referrerEmail,
-   referredByCode:referrerCode,
-   createdAt:serverTimestamp()
-  });
+await setDoc(doc(db,"users",uid),{
+uid,
+email,
+balance:0,
+role:"user",
+referralCode:referralCode(uid),
+referredByUid:referrerUid,
+referredByEmail:referrerEmail,
+referredByCode:referrerCode,
+createdAt:serverTimestamp()
+});
 
-  // Use the new member UID as the referral document ID.
-  // This prevents a second referral record for the same new member.
-  if(referrerUid){
-   await setDoc(doc(db,"referrals",uid),{
-    referrerUid,
-    referrerEmail,
-    referrerCode,
-    referredUid:uid,
-    referredEmail:email,
-    bonus:REFERRAL_BONUS,
-    status:"Pending",
-    credited:false,
-    createdAt:serverTimestamp()
-   });
-  }
+if(referrerUid){
+await setDoc(doc(db,"referrals",uid),{
+referrerUid,
+referrerEmail,
+referrerCode,
+referredUid:uid,
+referredEmail:email,
+bonus:REFERRAL_BONUS,
+status:"Pending",
+credited:false,
+createdAt:serverTimestamp()
+});
+}
 
-  message(
-   "authMessage",
-   referrerUid
-    ?"Account created successfully! Your referral has been recorded."
-    :"Account created successfully. Welcome to StoryVerse!"
-  );
+message(
+"authMessage",
+referrerUid?
+"Account created successfully! Your referral has been recorded.":
+"Account created successfully. Welcome to StoryVerse!"
+);
 
- }catch(e){
-  console.error("REGISTRATION ERROR:",e);
-  message("authMessage","Registration error: "+e.message,"error");
- }finally{
-  btn.disabled=false;
-  btn.textContent="Create Account";
- }
+}catch(e){
+console.error("REGISTRATION ERROR:",e);
+message("authMessage","Registration error: "+e.message,"error");
+}finally{
+btn.disabled=false;
+btn.textContent="Create Account";
+}
 };
+
+/* LOGIN */
 
 window.loginUser=async()=>{
- const email=$("authEmail").value.trim();
- const password=$("authPassword").value;
- if(!email||!password)return message("authMessage","Enter your email and password.","error");
- try{await signInWithEmailAndPassword(auth,email,password)}
- catch(e){message("authMessage","Login failed: "+e.message,"error")}
+const email=$("authEmail").value.trim().toLowerCase();
+const password=$("authPassword").value;
+
+if(!email||!password)
+return message("authMessage","Enter your email and password.","error");
+
+const btn=$("loginButton");
+
+try{
+btn.disabled=true;
+btn.textContent="Logging in...";
+
+await signInWithEmailAndPassword(auth,email,password);
+
+}catch(e){
+console.error("LOGIN ERROR:",e);
+message("authMessage","Login failed: "+e.message,"error");
+}finally{
+btn.disabled=false;
+btn.textContent="Login to Account";
+}
 };
 
+/* PASSWORD RESET */
+
 window.forgotPassword=async()=>{
- const email=$("authEmail").value.trim();
- if(!email)return message("authMessage","Enter your email address first.","error");
- try{
-  await sendPasswordResetEmail(auth,email);
-  message("authMessage","Password reset email sent. Check your inbox.")
- }catch(e){message("authMessage",e.message,"error")}
+const email=$("authEmail").value.trim().toLowerCase();
+
+if(!email)
+return message("authMessage","Enter your email address first.","error");
+
+try{
+await sendPasswordResetEmail(auth,email);
+message("authMessage","Password reset email sent. Check your inbox.");
+}catch(e){
+message("authMessage",e.message,"error");
+}
 };
 
 function stopSupportChat(){
- if(supportUnsubscribe){supportUnsubscribe();supportUnsubscribe=null}
+if(supportUnsubscribe){
+supportUnsubscribe();
+supportUnsubscribe=null;
 }
+}
+
 window.logoutUser=async()=>{
- if(notificationUnsubscribe){notificationUnsubscribe();notificationUnsubscribe=null}
- stopSupportChat();
- await signOut(auth);
- $("authPassword").value="";
+if(notificationUnsubscribe){
+notificationUnsubscribe();
+notificationUnsubscribe=null;
+}
+
+stopSupportChat();
+
+try{
+await signOut(auth);
+$("authPassword").value="";
+}catch(e){
+alert("Logout error: "+e.message);
+}
 };
+
+/* AUTHENTICATION STATE */
 
 onAuthStateChanged(auth,async user=>{
- if(user){
-  $("authScreen").style.display="none";
-  $("app").style.display="block";
-  $("userEmail").textContent=user.email||"";
-  $("headerEmail").textContent=user.email||"";
-  $("userId").textContent=user.uid;
-  await loadAllData();
-  loadNotifications();
- }else{
-  stopSupportChat();
-  if(notificationUnsubscribe){notificationUnsubscribe();notificationUnsubscribe=null}
-  $("authScreen").style.display="block";
-  $("app").style.display="none";
- }
+if(user){
+$("authScreen").style.display="none";
+$("app").style.display="block";
+
+$("userEmail").textContent=user.email||"";
+$("headerEmail").textContent=user.email||"";
+$("userId").textContent=user.uid;
+
+try{
+await loadAllData();
+}catch(e){
+console.error("ACCOUNT LOADING ERROR:",e);
+alert("Your account is logged in, but some information could not load: "+e.message);
+}
+
+}else{
+stopSupportChat();
+
+if(notificationUnsubscribe){
+notificationUnsubscribe();
+notificationUnsubscribe=null;
+}
+
+$("authScreen").style.display="block";
+$("app").style.display="none";
+}
 });
 
+/* NAVIGATION */
+
 window.showSection=(name,button)=>{
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- $(name)?.classList.add("active");
- document.querySelectorAll(".appNav button").forEach(b=>b.classList.remove("navActive"));
- if(button)button.classList.add("navActive");
- else document.querySelectorAll(".appNav button").forEach(b=>{
-  if(b.getAttribute("onclick")?.includes("'"+name+"'"))b.classList.add("navActive")
- });
- if(name==="notifications")loadNotifications();
- if(name==="support")startSupportChat();
- window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+
+$(name)?.classList.add("active");
+
+document.querySelectorAll(".appNav button").forEach(b=>b.classList.remove("navActive"));
+
+if(button){
+button.classList.add("navActive");
+}else{
+document.querySelectorAll(".appNav button").forEach(b=>{
+if(b.getAttribute("onclick")?.includes("'"+name+"'")){
+b.classList.add("navActive");
+}
+});
+}
+
+if(name==="notifications")loadNotifications();
+if(name==="support")startSupportChat();
+
+window.scrollTo({top:0,behavior:"smooth"});
 };
 
+/* USER PROFILE */
+
 async function getUserDocument(){
- const u=auth.currentUser;if(!u)return null;
- const s=await getDoc(doc(db,"users",u.uid));
- return s.exists()?s.data():null;
+const u=auth.currentUser;
+if(!u)return null;
+
+const s=await getDoc(doc(db,"users",u.uid));
+return s.exists()?s.data():null;
 }
 
 async function loadUserData(){
- const u=auth.currentUser;if(!u)return;
- let d=await getUserDocument();
+const u=auth.currentUser;
+if(!u)return;
 
- if(!d){
-  await setDoc(doc(db,"users",u.uid),{
-   uid:u.uid,
-   email:u.email||"",
-   balance:0,
-   role:"user",
-   referralCode:referralCode(u.uid),
-   referredByUid:"",
-   referredByEmail:"",
-   referredByCode:"",
-   createdAt:serverTimestamp()
-  },{merge:true});
-  d=await getUserDocument();
- }
+let d=await getUserDocument();
 
- const code=d.referralCode||referralCode(u.uid);
- const link=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
+if(!d){
+await setDoc(doc(db,"users",u.uid),{
+uid:u.uid,
+email:u.email||"",
+balance:0,
+role:"user",
+referralCode:referralCode(u.uid),
+referredByUid:"",
+referredByEmail:"",
+referredByCode:"",
+createdAt:serverTimestamp()
+},{merge:true});
 
- $("referralId").textContent=code;
- $("homeReferralCode").textContent=code;
- $("accountReferral").textContent=code;
- $("referralLinkDisplay").textContent=link;
- $("homeReferralLink").textContent=link;
- $("accountReferredBy").textContent=d.referredByCode||"None";
+d=await getUserDocument();
 }
+
+const code=d.referralCode||referralCode(u.uid);
+const link=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
+
+$("referralId").textContent=code;
+$("homeReferralCode").textContent=code;
+$("accountReferral").textContent=code;
+$("referralLinkDisplay").textContent=link;
+$("homeReferralLink").textContent=link;
+$("accountReferredBy").textContent=d.referredByCode||"None";
+}
+
+/* BALANCE */
 
 async function loadBalance(){
- const d=await getUserDocument();
- const v=Number(d?.balance||0).toLocaleString();
- $("balance").textContent=v;
- $("earningBalance").textContent=v;
- $("withdrawBalance").textContent=v;
+const d=await getUserDocument();
+const v=Number(d?.balance||0).toLocaleString();
+
+$("balance").textContent=v;
+$("earningBalance").textContent=v;
+$("withdrawBalance").textContent=v;
 }
 
+/* LOAD ALL ACCOUNT DATA */
+
 window.loadAllData=async()=>{
- await loadUserData();
- await loadBalance();
- await loadTasks();
- await loadSubmissions();
- await loadWithdrawals();
- await loadPromotionOrders();
- await loadReferralData();
- loadNotifications();
+await loadUserData();
+await loadBalance();
+await loadTasks();
+await loadSubmissions();
+await loadWithdrawals();
+await loadPromotionOrders();
+await loadReferralData();
+loadNotifications();
 };
 
+/* NOTIFICATIONS */
+
 window.loadNotifications=()=>{
- const u=auth.currentUser;if(!u)return;
- const list=$("notificationList");if(!list)return;
- if(notificationUnsubscribe)notificationUnsubscribe();
+const u=auth.currentUser;
+if(!u)return;
 
- notificationUnsubscribe=onSnapshot(
-  query(collection(db,"notifications"),where("uid","==",u.uid)),
-  snap=>{
-   list.innerHTML="";
-   let items=[];
-   snap.forEach(d=>items.push({id:d.id,...d.data()}));
-   items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+const list=$("notificationList");
+if(!list)return;
 
-   if(!items.length){
-    list.innerHTML="<div class='empty'>No notifications yet.</div>";
-    $("homeWarningArea").innerHTML="";
-    return;
-   }
+if(notificationUnsubscribe)notificationUnsubscribe();
 
-   let warnings="";
-   items.forEach(n=>{
-    const title=safe(n.title||"StoryVerse Notification");
-    const body=safe(n.message||n.body||"");
-    const div=document.createElement("div");
-    div.className="notification";
-    div.innerHTML=`<strong>${title}</strong><p>${body}</p><p class="small">${formatDate(n.createdAt)}</p>${n.read===true?"<span class='status approved'>Read</span>":`<button class="btn green" onclick="markNotificationRead('${n.id}')">Mark as Read</button>`}`;
-    list.appendChild(div);
-    if(["warning","admin_warning"].includes(String(n.type||"").toLowerCase()))
-     warnings+=`<div class="card"><strong>⚠️ ${title}</strong><p>${body}</p></div>`;
-   });
-   $("homeWarningArea").innerHTML=warnings;
-  },
-  e=>{list.textContent="Could not load notifications: "+e.message}
- );
+notificationUnsubscribe=onSnapshot(
+query(collection(db,"notifications"),where("uid","==",u.uid)),
+snap=>{
+list.innerHTML="";
+let items=[];
+
+snap.forEach(d=>items.push({id:d.id,...d.data()}));
+
+items.sort((a,b)=>
+(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
+);
+
+if(!items.length){
+list.innerHTML="<div class='empty'>No notifications yet.</div>";
+$("homeWarningArea").innerHTML="";
+return;
+}
+
+let warnings="";
+
+items.forEach(n=>{
+const title=safe(n.title||"StoryVerse Notification");
+const body=safe(n.message||n.body||"");
+const div=document.createElement("div");
+
+div.className="notification";
+
+div.innerHTML=`
+<strong>${title}</strong>
+<p>${body}</p>
+<p class="small">${formatDate(n.createdAt)}</p>
+${n.read===true?
+"<span class='status approved'>Read</span>":
+`<button class="btn green" onclick="markNotificationRead('${n.id}')">Mark as Read</button>`}
+`;
+
+list.appendChild(div);
+
+if(["warning","admin_warning"].includes(String(n.type||"").toLowerCase())){
+warnings+=`<div class="card"><strong>⚠️ ${title}</strong><p>${body}</p></div>`;
+}
+});
+
+$("homeWarningArea").innerHTML=warnings;
+
+},
+e=>{
+console.error("NOTIFICATION ERROR:",e);
+list.textContent="Could not load notifications: "+e.message;
+}
+);
 };
 
 window.markNotificationRead=async id=>{
- const s=await getDoc(doc(db,"notifications",id));
- if(!s.exists()||s.data().uid!==auth.currentUser?.uid)return alert("Notification not found.");
- await updateDoc(doc(db,"notifications",id),{read:true,readAt:serverTimestamp()});
+try{
+const s=await getDoc(doc(db,"notifications",id));
+
+if(!s.exists()||s.data().uid!==auth.currentUser?.uid){
+return alert("Notification not found.");
+}
+
+await updateDoc(doc(db,"notifications",id),{
+read:true,
+readAt:serverTimestamp()
+});
+
+}catch(e){
+alert("Could not update notification: "+e.message);
+}
 };
 
+/* TASKS */
+
 window.loadTasks=async()=>{
- const u=auth.currentUser;if(!u)return;
- const list=$("taskList");list.innerHTML="Loading tasks...";
- try{
-  const tasks=await getDocs(query(collection(db,"tasks"),where("active","==",true)));
-  const subs=await getDocs(query(collection(db,"taskSubmissions"),where("uid","==",u.uid)));
-  const done=new Set();
-  subs.forEach(d=>done.add(d.data().taskId));
-  list.innerHTML="";
-  if(tasks.empty){list.innerHTML="<div class='empty'>No tasks available right now.</div>";return}
-  tasks.forEach(d=>{
-   const t=d.data(),div=document.createElement("div");
-   div.className="task";
-   div.innerHTML=`<h3>${safe(t.title||"Task")}</h3><p>${safe(t.description||"Complete this task.")}</p><span class="reward">Reward: ₦${Number(t.reward||0).toLocaleString()}</span>${done.has(d.id)?"<p>Already submitted</p>":`<button class="btn" onclick="openTask('${encodeURIComponent(t.link||"#")}')">Open Task</button><input type="file" id="proof_${d.id}" accept="image/*"><textarea id="proofText_${d.id}" placeholder="Optional explanation"></textarea><button class="btn green" onclick="submitProof('${d.id}')">Submit Image Proof</button>`}`;list.appendChild(div);
+const u=auth.currentUser;
+if(!u)return;
+
+const list=$("taskList");
+list.innerHTML="Loading tasks...";
+
+try{
+const tasks=await getDocs(query(
+collection(db,"tasks"),
+where("active","==",true)
+));
+
+const subs=await getDocs(query(
+collection(db,"taskSubmissions"),
+where("uid","==",u.uid)
+));
+
+const done=new Set();
+subs.forEach(d=>done.add(d.data().taskId));
+
+list.innerHTML="";
+
+if(tasks.empty){
+list.innerHTML="<div class='empty'>No tasks available right now.</div>";
+return;
+}
+
+tasks.forEach(d=>{
+const t=d.data();
+const div=document.createElement("div");
+
+div.className="task";
+
+div.innerHTML=`
+<h3>${safe(t.title||"Task")}</h3>
+<p>${safe(t.description||"Complete this task.")}</p>
+<span class="reward">Reward: ₦${Number(t.reward||0).toLocaleString()}</span>
+${done.has(d.id)?
+"<p>Already submitted</p>":
+`<button class="btn" onclick="openTask('${encodeURIComponent(t.link||"#")}')">Open Task</button>
+<input type="file" id="proof_${d.id}" accept="image/*">
+<textarea id="proofText_${d.id}" placeholder="Optional explanation"></textarea><button class="btn green" onclick="submitProof('${d.id}')">Submit Image Proof</button>"} ";
+
+list.appendChild(div);
 });
-}catch(e){list.textContent="Could not load tasks: "+e.message}
+
+}catch(e){
+console.error("TASK ERROR:",e);
+list.textContent="Could not load tasks: "+e.message;
+}
 };
 
 window.openTask=encoded=>{
 try{
 const u=new URL(decodeURIComponent(encoded));
-if(["http:","https:"].includes(u.protocol))window.open(u.href,"_blank","noopener");
-else alert("Invalid task link");
-}catch(e){alert("Invalid task link")}
+
+if(["http:","https:"].includes(u.protocol)){
+window.open(u.href,"_blank","noopener");
+}else{
+alert("Invalid task link");
+}
+
+}catch(e){
+alert("Invalid task link");
+}
 };
+
+/* IMAGE COMPRESSION */
 
 function compressImage(file){
 return new Promise((resolve,reject)=>{
 const r=new FileReader();
+
 r.onload=e=>{
 const img=new Image();
+
 img.onload=()=>{
-let w=img.width,h=img.height,max=1200;
-if(w>max){h=Math.round(hmax/w);w=max}
-if(h>max){w=Math.round(wmax/h);h=max}
+let w=img.width;
+let h=img.height;
+const max=1200;
+
+if(w>max){
+h=Math.round(h*max/w);
+w=max;
+}
+
+if(h>max){
+w=Math.round(w*max/h);
+h=max;
+}
+
 const c=document.createElement("canvas");
-c.width=w;c.height=h;
+c.width=w;
+c.height=h;
+
 c.getContext("2d").drawImage(img,0,0,w,h);
+
 resolve(c.toDataURL("image/jpeg",.65));
 };
+
 img.onerror=reject;
 img.src=e.target.result;
 };
+
 r.onerror=reject;
 r.readAsDataURL(file);
 });
 }
 
+/* SUBMIT TASK PROOF */
+
 window.submitProof=async taskId=>{
-const u=auth.currentUser,file=$("proof_"+taskId)?.files[0];
+const u=auth.currentUser;
+const file=$("proof_"+taskId)?.files[0];
+
 if(!file)return alert("Select a proof image.");
+
 try{
 const t=await getDoc(doc(db,"tasks",taskId));
+
 if(!t.exists())throw Error("Task not found");
+
 const d=t.data();
+
 await addDoc(collection(db,"taskSubmissions"),{
-uid:u.uid,email:u.email||"",taskId,
+uid:u.uid,
+email:u.email||"",
+taskId,
 taskTitle:d.title||"Task",
 reward:Number(d.reward||0),
 proofImage:await compressImage(file),
@@ -565,32 +911,72 @@ proofText:$("proofText_"+taskId).value.trim(),
 status:"Pending",
 submittedAt:serverTimestamp()
 });
+
 alert("Proof submitted. Waiting for admin approval.");
-loadTasks();loadSubmissions();
-}catch(e){alert("Could not submit proof: "+e.message)}
+
+loadTasks();
+loadSubmissions();
+
+}catch(e){
+console.error(e);
+alert("Could not submit proof: "+e.message);
+}
 };
+
+/* MY SUBMISSIONS */
 
 window.loadSubmissions=async()=>{
-const u=auth.currentUser;if(!u)return;
+const u=auth.currentUser;
+if(!u)return;
+
 const list=$("submissionList");
+
 try{
-const s=await getDocs(query(collection(db,"taskSubmissions"),where("uid","==",u.uid)));
-let a=[];s.forEach(d=>a.push(d.data()));
-a.sort((x,y)=>(y.submittedAt?.seconds||0)-(x.submittedAt?.seconds||0));
+const s=await getDocs(query(
+collection(db,"taskSubmissions"),
+where("uid","==",u.uid)
+));
+
+let a=[];
+s.forEach(d=>a.push(d.data()));
+
+a.sort((x,y)=>
+(y.submittedAt?.seconds||0)-(x.submittedAt?.seconds||0)
+);
+
 list.innerHTML=a.length?"":"<div class='empty'>No task submissions yet.</div>";
-a.forEach(d=>list.innerHTML+="<div class="task"><h3>${safe(d.taskTitle)}</h3><p>Reward: ₦${Number(d.reward||0).toLocaleString()}</p><p class="small">${formatDate(d.submittedAt)}</p><span class="status ${statusClass(d.status)}">${safe(d.status||"Pending")}</span></div>");
-}catch(e){list.textContent=e.message}
+
+a.forEach(d=>{
+list.innerHTML+=`
+
+<div class="task">
+<h3>${safe(d.taskTitle)}</h3>
+<p>Reward: ₦${Number(d.reward||0).toLocaleString()}</p>
+<p class="small">${formatDate(d.submittedAt)}</p>
+<span class="status ${statusClass(d.status)}">${safe(d.status||"Pending")}</span>
+</div>`;
+});}catch(e){
+list.textContent=e.message;
+}
 };
 
+/* PAYMENT RECEIPT PREVIEW */
+
 window.previewPaymentProof=event=>{
-const f=event.target.files[0];if(!f)return;
+const f=event.target.files[0];
+if(!f)return;
+
 const r=new FileReader();
+
 r.onload=e=>{
 $("paymentProofPreview").src=e.target.result;
 $("paymentProofPreview").style.display="block";
 };
+
 r.readAsDataURL(f);
 };
+
+/* PROMOTION SUBMISSION */
 
 window.submitPromotion=async()=>{
 const u=auth.currentUser;
@@ -598,136 +984,277 @@ const link=$("promotionLink").value.trim();
 const file=$("paymentProofImage").files[0];
 const amount=Number($("promotionPackage").value);
 
-if(!link||!file)return message("promotionMessage","Enter your link and upload payment proof.","error");
+if(!link||!file){
+return message("promotionMessage","Enter your link and upload payment proof.","error");
+}
+
 try{
 const url=new URL(link);
 if(!["http:","https:"].includes(url.protocol))throw Error();
-}catch(e){return message("promotionMessage","Enter a valid http or https link.","error")}
+}catch(e){
+return message("promotionMessage","Enter a valid http or https link.","error");
+}
 
 const b=$("promotionSubmitButton");
+
 try{
-b.disabled=true;b.textContent="Submitting...";
+b.disabled=true;
+b.textContent="Submitting...";
+
 await addDoc(collection(db,"promotionOrders"),{
-uid:u.uid,email:u.email||"",
+uid:u.uid,
+email:u.email||"",
 promotionType:$("promotionType").value,
-promotionLink:link,amount,
+promotionLink:link,
+amount,
 paymentProof:await compressImage(file),
 paymentProofNote:$("paymentProofNote").value.trim(),
-paymentStatus:"Pending",promotionStatus:"Pending",
+paymentStatus:"Pending",
+promotionStatus:"Pending",
 createdAt:serverTimestamp()
 });
+
 message("promotionMessage","Promotion submitted successfully. Waiting for admin review.");
+
 $("promotionLink").value="";
 $("paymentProofImage").value="";
 $("paymentProofNote").value="";
 $("paymentProofPreview").style.display="none";
+
 loadPromotionOrders();
-}catch(e){message("promotionMessage",e.message,"error")}
-finally{b.disabled=false;b.textContent="Submit Promotion Request"}
+
+}catch(e){
+console.error(e);
+message("promotionMessage",e.message,"error");
+}finally{
+b.disabled=false;
+b.textContent="Submit Promotion Request";
+}
 };
 
+/* PROMOTION HISTORY */
+
 window.loadPromotionOrders=async()=>{
-const u=auth.currentUser;if(!u)return;
+const u=auth.currentUser;
+if(!u)return;
+
 const list=$("promotionOrders");
+
 try{
-const s=await getDocs(query(collection(db,"promotionOrders"),where("uid","==",u.uid)));
-let a=[];s.forEach(d=>a.push(d.data()));
-a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+const s=await getDocs(query(
+collection(db,"promotionOrders"),
+where("uid","==",u.uid)
+));
+
+let a=[];
+s.forEach(d=>a.push(d.data()));
+
+a.sort((x,y)=>
+(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)
+);
+
 list.innerHTML=a.length?"":"<div class='empty'>No promotion orders yet.</div>";
-a.forEach(d=>list.innerHTML+="<div class="task"><h3>${safe(d.promotionType)}</h3><p>Amount: ₦${Number(d.amount||0).toLocaleString()}</p><p>${safe(d.promotionLink)}</p><p>Payment: <span class="status ${statusClass(d.paymentStatus)}">${safe(d.paymentStatus||"Pending")}</span></p><p>Promotion: <span class="status ${statusClass(d.promotionStatus)}">${safe(d.promotionStatus||"Pending")}</span></p><p class="small">${formatDate(d.createdAt)}</p></div>");
-}catch(e){list.textContent=e.message}
+
+a.forEach(d=>{
+list.innerHTML+=`
+
+<div class="task">
+<h3>${safe(d.promotionType)}</h3>
+<p>Amount: ₦${Number(d.amount||0).toLocaleString()}</p>
+<p>${safe(d.promotionLink)}</p>
+<p>Payment: <span class="status ${statusClass(d.paymentStatus)}">${safe(d.paymentStatus||"Pending")}</span></p>
+<p>Promotion: <span class="status ${statusClass(d.promotionStatus)}">${safe(d.promotionStatus||"Pending")}</span></p>
+<p class="small">${formatDate(d.createdAt)}</p>
+</div>`;
+});}catch(e){
+list.textContent=e.message;
+}
 };
+
+/* WITHDRAWAL REQUEST */
 
 window.submitWithdrawal=async()=>{
 const u=auth.currentUser;
+
 const amount=Number($("withdrawAmount").value);
 const bank=$("bankName").value.trim();
 const account=$("accountNumber").value.trim();
 const name=$("accountName").value.trim();
 
-if(!amount||!bank||!name||!/^\d{10}$/.test(account))
+if(!amount||!bank||!name||!/^\d{10}$/.test(account)){
 return message("withdrawMessage","Complete all fields and enter a valid 10-digit account number.","error");
-if(amount<100)return message("withdrawMessage","Minimum withdrawal is ₦100.","error");
+}
+
+if(amount<100){
+return message("withdrawMessage","Minimum withdrawal is ₦100.","error");
+}
 
 try{
 const ref=doc(db,"users",u.uid);
 const s=await getDoc(ref);
 const balance=Number(s.data()?.balance||0);
-if(amount>balance)return message("withdrawMessage","Insufficient balance.","error");
+
+if(amount>balance){
+return message("withdrawMessage","Insufficient balance.","error");
+}
 
 await addDoc(collection(db,"withdrawals"),{
-uid:u.uid,email:u.email||"",amount,
-bankName:bank,accountNumber:account,
-accountName:name,status:"Pending",createdAt:serverTimestamp()
+uid:u.uid,
+email:u.email||"",
+amount,
+bankName:bank,
+accountNumber:account,
+accountName:name,
+status:"Pending",
+createdAt:serverTimestamp()
 });
+
 message("withdrawMessage","Withdrawal request submitted. Waiting for review.");
+
 $("withdrawAmount").value="";
 $("bankName").value="";
 $("accountNumber").value="";
 $("accountName").value="";
+
 loadWithdrawals();
-}catch(e){message("withdrawMessage",e.message,"error")}
+
+}catch(e){
+message("withdrawMessage",e.message,"error");
+}
 };
+
+/* WITHDRAWAL HISTORY */
 
 window.loadWithdrawals=async()=>{
-const u=auth.currentUser;if(!u)return;
+const u=auth.currentUser;
+if(!u)return;
+
 try{
-const s=await getDocs(query(collection(db,"withdrawals"),where("uid","==",u.uid)));
-let a=[];s.forEach(d=>a.push(d.data()));
-a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+const s=await getDocs(query(
+collection(db,"withdrawals"),
+where("uid","==",u.uid)
+));
+
+let a=[];
+s.forEach(d=>a.push(d.data()));
+
+a.sort((x,y)=>
+(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)
+);
+
 $("withdrawalList").innerHTML=a.length?"":"<div class='empty'>No withdrawals yet.</div>";
-a.forEach(d=>$("withdrawalList").innerHTML+="<div class="task"><h3>₦${Number(d.amount||0).toLocaleString()}</h3><p>${safe(d.bankName)} • ${safe(d.accountNumber)}</p><p>${safe(d.accountName)}</p><span class="status ${statusClass(d.status)}">${safe(d.status||"Pending")}</span><p class="small">${formatDate(d.createdAt)}</p></div>");
-}catch(e){$("withdrawalList").textContent=e.message}
+
+a.forEach(d=>{
+$("withdrawalList").innerHTML+=`
+
+<div class="task">
+<h3>₦${Number(d.amount||0).toLocaleString()}</h3>
+<p>${safe(d.bankName)} • ${safe(d.accountNumber)}</p>
+<p>${safe(d.accountName)}</p>
+<span class="status ${statusClass(d.status)}">${safe(d.status||"Pending")}</span>
+<p class="small">${formatDate(d.createdAt)}</p>
+</div>`;
+});}catch(e){
+$("withdrawalList").textContent=e.message;
+}
 };
 
+/* REFERRAL HISTORY */
+
 window.loadReferralData=async()=>{
-const u=auth.currentUser;if(!u)return;
+const u=auth.currentUser;
+if(!u)return;
+
 try{
 const d=await getUserDocument();
-$("myReferrer").textContent=d?.referredByCode||"You did not register with a referral code.";
+
+$("myReferrer").textContent=
+d?.referredByCode||"You did not register with a referral code.";
 
 const s=await getDocs(query(
 collection(db,"referrals"),
 where("referrerUid","==",u.uid)
 ));
 
-let a=[];s.forEach(x=>a.push(x.data()));
-a.sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+let a=[];
+s.forEach(x=>a.push(x.data()));
+
+a.sort((x,y)=>
+(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)
+);
 
 $("myReferralsList").innerHTML=a.length?"":"<div class='empty'>No referrals yet.</div>";
-a.forEach(x=>$("myReferralsList").innerHTML+="<div class="task"><p>${safe(x.referredEmail||"New User")}</p><p>Bonus: ₦${Number(x.bonus||200).toLocaleString()}</p><span class="status ${statusClass(x.status)}">${safe(x.status||"Pending")}</span></div>");
-}catch(e){$("myReferralsList").textContent=e.message}
+
+a.forEach(x=>{
+$("myReferralsList").innerHTML+=`
+
+<div class="task">
+<p>${safe(x.referredEmail||"New User")}</p>
+<p>Bonus: ₦${Number(x.bonus||200).toLocaleString()}</p>
+<span class="status ${statusClass(x.status)}">${safe(x.status||"Pending")}</span>
+</div>`;
+});}catch(e){
+$("myReferralsList").textContent=e.message;
+}
 };
 
+/* COPY REFERRAL LINK */
+
 window.copyReferral=async()=>{
+try{
 const d=await getUserDocument();
 const code=d?.referralCode||referralCode(auth.currentUser.uid);
 const link=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
+
 try{
 await navigator.clipboard.writeText(link);
 alert("Referral link copied!\n"+link);
-}catch(e){prompt("Copy referral link:",link)}
+}catch(e){
+prompt("Copy referral link:",link);
+}
+
+}catch(e){
+alert("Could not get referral link: "+e.message);
+}
 };
 
+/* SHARE REFERRAL LINK */
+
 window.shareReferral=async()=>{
+try{
 const d=await getUserDocument();
 const code=d?.referralCode||referralCode(auth.currentUser.uid);
 const link=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
+
 const text="Join StoryVerse Promotion & Earning Hub!\nPromote • Earn • Grow\n"+link;
-if(navigator.share)await navigator.share({title:"StoryVerse",text,url:link});
-else{
-try{await navigator.clipboard.writeText(text);alert("Referral message copied")}
-catch(e){prompt("Copy this message:",text)}
+
+if(navigator.share){
+await navigator.share({title:"StoryVerse",text,url:link});
+}else{
+try{
+await navigator.clipboard.writeText(text);
+alert("Referral message copied");
+}catch(e){
+prompt("Copy this message:",text);
+}
+}
+
+}catch(e){
+alert("Could not share referral link: "+e.message);
 }
 };
 
 /* REAL-TIME SUPPORT CHAT */
+
 function startSupportChat(){
-const u=auth.currentUser;if(!u)return;
+const u=auth.currentUser;
+if(!u)return;
+
 stopSupportChat();
 
 const box=$("supportMessages");
 const status=$("supportChatStatus");
+
 box.innerHTML="<div class='empty'>Loading messages...</div>";
 status.textContent="Connecting to StoryVerse support...";
 
@@ -735,60 +1262,89 @@ const ref=collection(db,"supportChats",u.uid,"messages");
 
 supportUnsubscribe=onSnapshot(ref,snap=>{
 let messages=[];
+
 snap.forEach(d=>messages.push({id:d.id,...d.data()}));
-messages.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+
+messages.sort((a,b)=>
+(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)
+);
+
 box.innerHTML="";
 
-if(!messages.length)
+if(!messages.length){
 box.innerHTML="<div class='empty'>💬 Welcome to StoryVerse Support.<br><br>Send your first message to start a conversation.</div>";
+}
 
 messages.forEach(m=>{
 const admin=m.sender==="admin";
 const div=document.createElement("div");
+
 div.className="chatMessage "+(admin?"admin":"member");
-div.innerHTML="<div class="chatSender">${admin?"StoryVerse Support":"You"}</div><div>${safe(m.text||"")}</div><div class="chatTime">${formatDate(m.createdAt)}</div>";
-box.appendChild(div);
+
+div.innerHTML=`
+
+<div class="chatSender">${admin?"StoryVerse Support":"You"}</div>
+<div>${safe(m.text||"")}</div>
+<div class="chatTime">${formatDate(m.createdAt)}</div>
+`;box.appendChild(div);
 });
 
 box.scrollTop=box.scrollHeight;
 status.textContent="● Connected to StoryVerse Support";
+
 },error=>{
 console.error("SUPPORT CHAT ERROR",error);
+
 status.textContent="Unable to connect to support.";
-box.innerHTML="<div class="msg error" style="display:block">Could not load messages: ${safe(error.message)}</div>";
+
+box.innerHTML=`
+
+<div class="msg error" style="display:block">
+Could not load messages: ${safe(error.message)}
+</div>`;
 });
-}
+}/* SEND SUPPORT MESSAGE */
 
 window.sendSupportMessage=async()=>{
 const u=auth.currentUser;
+
 if(!u)return alert("Please login first.");
 
 const input=$("supportMessageInput");
 const button=$("supportSendButton");
 const text=input.value.trim();
 
-if(!text)return message("supportMessageNotice","Please type a message.","error");
-if(text.length>2000)return message("supportMessageNotice","Message is too long.","error");
+if(!text){
+return message("supportMessageNotice","Please type a message.","error");
+}
+
+if(text.length>2000){
+return message("supportMessageNotice","Message is too long.","error");
+}
 
 try{
 button.disabled=true;
 button.textContent="Sending...";
 
 await setDoc(doc(db,"supportChats",u.uid),{
-uid:u.uid,email:u.email||"",
+uid:u.uid,
+email:u.email||"",
 lastMessage:text,
 updatedAt:serverTimestamp(),
 status:"open"
 },{merge:true});
 
 await addDoc(collection(db,"supportChats",u.uid,"messages"),{
-uid:u.uid,email:u.email||"",
-sender:"user",text,
+uid:u.uid,
+email:u.email||"",
+sender:"user",
+text,
 createdAt:serverTimestamp()
 });
 
 input.value="";
 $("supportMessageNotice").style.display="none";
+
 }catch(e){
 console.error(e);
 message("supportMessageNotice","Message could not be sent: "+e.message,"error");
@@ -796,8 +1352,8 @@ message("supportMessageNotice","Message could not be sent: "+e.message,"error");
 button.disabled=false;
 button.textContent="Send ➤";
 }
-};
-</script>
 
-</body>
+};
+
+</script></body>
 </html>
