@@ -81,7 +81,7 @@ h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 9px}.muted{color:
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-import {getFirestore,collection,doc,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+import {getFirestore,collection,doc,getDocs,addDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp,runTransaction} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyAkDGP6ML77vHL9dmt4iZChaKg-7fbMceE",
@@ -97,6 +97,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 let allUsers=[],allTasks=[],allProofs=[],allReferrals=[],allPromotions=[],allWithdrawals=[],allNotifications=[],allTickets=[],currentAdmin=null;
 const ADMIN_UID="Jz496mxO0kNk6a9Xsyy0a4T9XrS2",ADMIN_EMAIL="storyverseinternational@gmail.com";
+let stopTicketsListener=null,ticketFirstSnapshot=true;
 const PROMOTION_LINK="https://storyversetvearnhub-hue.github.io/Story-Verse-promotion-earning-hub/";
 
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -147,10 +148,10 @@ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$(
 $("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(e){showMessage(e.message,true);}});
 onAuthStateChanged(auth,async user=>{
 currentAdmin=null;
-if(!user){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("adminIdentity").textContent="Sign in with your administrator account";$("loginButton").disabled=false;$("loginButton").textContent="Sign in";return;}
+if(!user){if(stopTicketsListener){stopTicketsListener();stopTicketsListener=null;}$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("adminIdentity").textContent="Sign in with your administrator account";$("loginButton").disabled=false;$("loginButton").textContent="Sign in";return;}
 if(user.uid!==ADMIN_UID||(user.email||"").toLowerCase()!==ADMIN_EMAIL){await signOut(auth);$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logoutBtn").classList.add("hidden");setLoginMessage("Access denied. This account is not the authorised StoryVerse administrator.",true);return;}
 currentAdmin=user;$("adminIdentity").textContent="Signed in: "+user.email;setLoginMessage("Administrator verified. Loading dashboard...");
-try{await loadAllData();$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");setLoginMessage("");}
+try{await loadAllData();startTicketsListener();$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");setLoginMessage("");}
 catch(err){currentAdmin=null;$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logoutBtn").classList.add("hidden");setLoginMessage("Dashboard loading failed: "+err.message,true);await signOut(auth);}
 });
 
@@ -207,32 +208,19 @@ async function loadSupport(){
 requireAdmin();$("supportChatsList").innerHTML='<div class="empty">Loading member conversations...</div>';$("supportTicketsList").innerHTML='<div class="empty">Loading advertiser tickets...</div>';
 await Promise.all([loadSupportTickets(),loadSupportChats()]);
 }
-async function loadSupportTickets(){
+function renderSupportTickets(){
 const box=$("supportTicketsList");
-try{
-const snap=await getDocs(collection(db,"supportTickets"));
-allTickets=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
-$("statTickets").textContent=allTickets.filter(t=>!["Resolved","Closed"].includes(t.status)).length;
+allTickets.sort((a,b)=>toMillis(b.createdAt)-toMillis(a.createdAt));
+$("statTickets").textContent=allTickets.filter(t=>!['Resolved','Closed'].includes(t.status||'Open')).length;
 if(!allTickets.length){box.innerHTML='<div class="empty">No StoryVerse Ads support tickets found yet.</div>';return;}
 box.innerHTML=allTickets.map(t=>{
-const email=t.email||t.userEmail||"",status=t.status||"Open";
-const subject=t.subject||"Advertiser support request";
-const replySubject=encodeURIComponent("Re: "+subject);
-const replyBody=encodeURIComponent("\n\nStoryVerse Support Team");
-const mail=email?`<a href="mailto:${encodeURIComponent(email)}?subject=${replySubject}&body=${replyBody}"><button type="button" class="small secondary">Reply by email</button></a>`:"";
-return `<article class="item"><div class="item-top"><strong>${esc(subject)}</strong>${statusBadge(status)}</div>
-<p><b>Advertiser email:</b> ${email?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:"Not provided"}<br>
-<b>Category:</b> ${esc(t.category||"General support")}<br><b>User UID:</b> ${esc(t.uid||"Not provided")}<br><b>Submitted:</b> ${dateText(t.createdAt)}</p>
-<p class="ticket-message"><b>Message:</b><br>${esc(t.message||"No message text")}</p>
-${t.adminReply?`<div class="notice ok"><b>Admin reply:</b><br>${esc(t.adminReply)}</div>`:""}
-<div class="actions">${mail}
-<button type="button" class="small secondary" data-action="ticket-status" data-id="${esc(t.id)}" data-status="Open">Mark Open</button>
-<button type="button" class="small warning" data-action="ticket-status" data-id="${esc(t.id)}" data-status="In Progress">In Progress</button>
-<button type="button" class="small success" data-action="ticket-status" data-id="${esc(t.id)}" data-status="Resolved">Resolve ticket</button>
-</div></article>`;
+const email=t.email||t.userEmail||"",status=t.status||"Open",subject=t.subject||"Advertiser support request";
+const mail=email?`<a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Re: '+subject)}"><button type="button" class="small secondary">Reply by email</button></a>`:"";
+return `<article class="item"><div class="item-top"><strong>${esc(subject)}</strong>${statusBadge(status)}</div><p><b>Advertiser email:</b> ${email?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:"Not provided"}<br><b>Category:</b> ${esc(t.category||"General support")}<br><b>User UID:</b> ${esc(t.uid||"Not provided")}<br><b>Submitted:</b> ${dateText(t.createdAt)}</p><p class="ticket-message"><b>Message:</b><br>${esc(t.message||"No message text")}</p>${t.adminReply?`<div class="notice ok"><b>Admin reply:</b><br>${esc(t.adminReply)}</div>`:""}<div class="field"><label>Reply visible to advertiser</label><textarea data-ticket-reply="${esc(t.id)}" maxlength="2000" placeholder="Write a reply the advertiser can see on StoryVerse Ads...">${esc(t.adminReply||"")}</textarea></div><div class="actions">${mail}<button type="button" class="small secondary" data-action="ticket-status" data-id="${esc(t.id)}" data-status="Open">Mark Open</button><button type="button" class="small warning" data-action="ticket-status" data-id="${esc(t.id)}" data-status="In Progress">In Progress</button><button type="button" class="small success" data-action="ticket-status" data-id="${esc(t.id)}" data-status="Resolved">Resolve ticket</button></div></article>`;
 }).join("");
-}catch(err){box.innerHTML=`<div class="notice error">Could not load StoryVerse Ads tickets: ${esc(err.message)}. Confirm that your Firestore rules allow the admin to read supportTickets.</div>`;}
 }
+function startTicketsListener(){requireAdmin();if(stopTicketsListener)stopTicketsListener();ticketFirstSnapshot=true;stopTicketsListener=onSnapshot(collection(db,"supportTickets"),snap=>{const oldIds=new Set(allTickets.map(t=>t.id));allTickets=snap.docs.map(d=>({id:d.id,...d.data()}));renderSupportTickets();if(!ticketFirstSnapshot){const fresh=snap.docChanges().filter(c=>c.type==="added"&&!oldIds.has(c.doc.id));if(fresh.length)showMessage(`${fresh.length} new StoryVerse Ads support ticket(s) received.`);}ticketFirstSnapshot=false;},err=>showMessage("Live support notification error: "+err.message,true));}
+async function loadSupportTickets(){requireAdmin();if(!stopTicketsListener)startTicketsListener();else renderSupportTickets();}
 async function loadSupportChats(){
 const container=$("supportChatsList");
 try{
@@ -285,7 +273,7 @@ if(action==="ticket-status"){
 const next=btn.dataset.status;
 if(!confirm("Change this advertiser support ticket status to "+next+"?"))return;
 btn.disabled=true;
-try{await updateDoc(doc(db,"supportTickets",id),{status:next,updatedAt:serverTimestamp(),processedBy:currentAdmin.uid});await loadSupportTickets();showMessage("Support ticket updated to "+next+".");}
+try{const replyField=document.querySelector(`[data-ticket-reply="${CSS.escape(id)}"]`);const adminReply=replyField?replyField.value.trim():"";await updateDoc(doc(db,"supportTickets",id),{status:next,adminReply,updatedAt:serverTimestamp(),processedBy:currentAdmin.uid,repliedAt:adminReply?serverTimestamp():null});showMessage("Support ticket updated to "+next+". The advertiser will see the change automatically.");}
 catch(err){showMessage("Could not update support ticket: "+err.message,true);btn.disabled=false;}
 return;
 }
